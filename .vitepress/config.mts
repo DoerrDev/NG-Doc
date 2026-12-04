@@ -39,6 +39,7 @@ export default defineConfig({
         { text: '按键序列', link: '/guide/actions/key-sequence' },
         { text: '启动程序', link: '/guide/actions/launch-app' },
         { text: '打开网址', link: '/guide/actions/open-url' },
+        { text: 'HTTP 请求', link: '/guide/actions/http-request' },
         { text: '区域截图', link: '/guide/actions/screenshot' },
         { text: '贴图', link: '/guide/actions/pin' },
         { text: '区域录屏', link: '/guide/actions/record' },
@@ -54,6 +55,7 @@ export default defineConfig({
         { text: 'Global 配置组', link: '/guide/profiles/global' },
         { text: '程序配置组', link: '/guide/profiles/apps' },
         { text: '交给程序自带手势', link: '/guide/profiles/passthrough' },
+        { text: '导入与导出配置', link: '/guide/profiles/import-export' },
       ] },
       { text: '设置', items: [
         { text: '开关手势与快捷键', link: '/guide/settings/toggle' },

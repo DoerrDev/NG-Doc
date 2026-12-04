@@ -12,10 +12,12 @@ const more = [
   { text: '发送按键', link: '/guide/actions/hotkey' },
   { text: '按键序列', link: '/guide/actions/key-sequence' },
   { text: '贴图', link: '/guide/actions/pin' },
+  { text: 'HTTP 请求', link: '/guide/actions/http-request' },
   { text: '自定义 AI 动作', link: '/guide/ai/custom' },
   { text: '马上执行 / 松手执行', link: '/guide/timing/immediate' },
   { text: '按程序配置', link: '/guide/profiles/apps' },
   { text: '交给程序自带手势', link: '/guide/profiles/passthrough' },
+  { text: '导入与导出配置', link: '/guide/profiles/import-export' },
   { text: '开关手势与快捷键', link: '/guide/settings/toggle' },
 ]
 </script>
@@ -158,7 +160,7 @@ const more = [
             <div class="ng-stage">
               <svg viewBox="0 0 320 200" role="img" aria-label="演示：选中英文句子，卡片中逐字出现中文译文">
                 <defs>
-                  <clipPath id="ng-d-clip"><rect class="d-type" x="30" y="108" width="196" height="30" /></clipPath>
+                  <clipPath id="ng-d-clip"><rect class="d-type" x="30" y="128" width="196" height="30" /></clipPath>
                 </defs>
                 <rect class="d-hl d-hl1" x="18" y="22" width="184" height="24" />
                 <rect class="d-hl d-hl2" x="18" y="48" width="140" height="24" />
@@ -167,12 +169,14 @@ const more = [
                 <g class="d-pop">
                   <rect class="d-shadow" x="24" y="96" width="280" height="90" />
                   <rect class="d-card" x="20" y="92" width="280" height="90" />
-                  <text class="d-zh" x="34" y="130" textLength="190" lengthAdjust="spacingAndGlyphs" clip-path="url(#ng-d-clip)">最近的地铁站在哪里？</text>
-                  <text class="d-small d-busy" x="34" y="168">正在处理 · Esc 取消</text>
-                  <g class="d-done">
-                    <rect class="d-ink" x="246" y="155" width="42" height="20" rx="3" />
-                    <text class="d-btn" x="267" y="169" text-anchor="middle">复制</text>
+                  <circle class="d-busy d-pulse" cx="38" cy="111" r="3.5" />
+                  <text class="d-small" x="48" y="115">AI 翻译</text>
+                  <text class="d-small d-done" x="92" y="115">· 点击复制</text>
+                  <g class="d-skel">
+                    <rect class="d-line" x="34" y="132" width="200" height="8" rx="4" />
+                    <rect class="d-line" x="34" y="150" width="140" height="8" rx="4" />
                   </g>
+                  <text class="d-zh" x="34" y="152" textLength="190" lengthAdjust="spacingAndGlyphs" clip-path="url(#ng-d-clip)">最近的地铁站在哪里？</text>
                 </g>
               </svg>
             </div>

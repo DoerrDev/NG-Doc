@@ -1,6 +1,6 @@
 # 快速上手
 
-NextGestures 是一个常驻托盘的 Windows 鼠标手势工具。按住鼠标按键画一笔、在屏幕边角滚一下滚轮，或者按一个快捷键，就能打开程序、按下组合键、打开网页、截图贴图，或者把选中的文字交给 AI 处理。
+NextGestures 是一个常驻托盘的 Windows 鼠标手势工具。按住鼠标按键画一笔、在屏幕边角滚一下滚轮，或者按一个快捷键，就能打开程序、按下组合键、打开网页、发送 HTTP 请求、截图贴图录屏，或者把选中的文字交给 AI 处理。
 
 下面用「关闭浏览器当前标签页」做第一个例子，几分钟就能完成。
 
@@ -35,7 +35,7 @@ NextGestures 是一个常驻托盘的 Windows 鼠标手势工具。按住鼠标�
 | 组成部分 | 说明 | 详细介绍 |
 | --- | --- | --- |
 | 触发方式 | 怎样让它执行：画轨迹、滚滚轮、在屏幕边角单击或停留、按快捷键 | [手势](./triggers/gesture)、[滚轮](./triggers/wheel)、[中键与侧键](./triggers/middle-button)、[边角](./triggers/edge)、[快捷键](./triggers/hotkey) |
-| 动作 | 触发后做什么 | [发送按键](./actions/hotkey)、[启动程序](./actions/launch-app)、[区域截图](./actions/screenshot)、[AI 动作](./ai/) 等 |
+| 动作 | 触发后做什么 | [发送按键](./actions/hotkey)、[启动程序](./actions/launch-app)、[HTTP 请求](./actions/http-request)、[区域截图](./actions/screenshot)、[AI 动作](./ai/) 等 |
 | 执行时机 | 画到就执行，还是松开按键再执行 | [松手执行](./timing/on-release)、[马上执行](./timing/immediate) |
 | 配置组 | 这条手势在哪些程序里生效 | [Global](./profiles/global)、[程序配置组](./profiles/apps) |
 
@@ -45,5 +45,6 @@ NextGestures 是一个常驻托盘的 Windows 鼠标手势工具。按住鼠标�
 - 想让同一个手势在不同软件里做不同的事：看[程序配置组](./profiles/apps)。
 - 想截图、贴图或录屏：看[区域截图](./actions/screenshot)、[贴图](./actions/pin)、[区域录屏](./actions/record)，这些功能装好就能用。
 - 想让 AI 帮你翻译、润色选中的文字：先在「AI 动作」页配置 AI 服务，见 [AI 动作：配置与使用](./ai/)。
+- 换电脑、分享或导入别人的手势：看[导入与导出配置](./profiles/import-export)。
 - 临时不想用手势：看[开关手势与快捷键](./settings/toggle)。
 - 遇到问题或有新想法：通过[快速反馈](./settings/feedback)直接发给开发者。

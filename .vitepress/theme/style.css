@@ -403,18 +403,21 @@
 @keyframes c-pin { 0%, 44% { opacity: 0; transform: none; } 48% { opacity: 1; transform: none; } 62%, 90% { opacity: 1; transform: translate(80px, -36px); } 97%, 100% { opacity: 0; transform: translate(80px, -36px); } }
 @keyframes c-bar { 0%, 63% { opacity: 0; } 68%, 90% { opacity: 1; } 97%, 100% { opacity: 0; } }
 
-/* 04 AI 翻译：选中两行，卡片弹出，译文逐字出现，最后出现复制按钮 */
+/* 04 AI 翻译：选中两行，卡片带占位条弹出，译文逐字出现，最后提示点击复制 */
 .d-hl1 { transform: scaleX(0); animation-name: d-hl1; }
 .d-hl2 { transform: scaleX(0); animation-name: d-hl2; }
 .d-pop { opacity: 0; animation-name: d-pop; }
 .d-type { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation-name: d-type; }
 .d-busy { animation-name: d-busy; }
 .d-done { opacity: 0; animation-name: d-done; }
+.d-skel { animation-name: d-skel; }
+.d-pulse { fill: var(--ng-accent); }
 @keyframes d-hl1 { 0%, 6% { transform: scaleX(0); } 16%, 92% { transform: scaleX(1); } 98%, 100% { transform: scaleX(0); } }
 @keyframes d-hl2 { 0%, 16% { transform: scaleX(0); } 24%, 92% { transform: scaleX(1); } 98%, 100% { transform: scaleX(0); } }
 @keyframes d-pop { 0%, 30% { opacity: 0; transform: translateY(8px); } 35%, 92% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
 @keyframes d-type { 0%, 40% { transform: scaleX(0); animation-timing-function: steps(10, end); } 68%, 92% { transform: scaleX(1); } 98%, 100% { transform: scaleX(0); } }
 @keyframes d-busy { 0%, 67% { opacity: 1; } 70%, 100% { opacity: 0; } }
+@keyframes d-skel { 0%, 39% { opacity: 1; } 41%, 100% { opacity: 0; } }
 @keyframes d-done { 0%, 69% { opacity: 0; } 73%, 92% { opacity: 1; } 98%, 100% { opacity: 0; } }
 
 /* 05 选中就搜：选词、画手势、浏览器打开并填好搜索词 */
