@@ -6,6 +6,12 @@ import { site } from './site'
 import AppWindow from './components/AppWindow.vue'
 import FeatureCard from './components/FeatureCard.vue'
 import Keys from './components/Keys.vue'
+import EdgeDemo from './components/demos/EdgeDemo.vue'
+import WheelDemo from './components/demos/WheelDemo.vue'
+import ScreenshotDemo from './components/demos/ScreenshotDemo.vue'
+import AiDemo from './components/demos/AiDemo.vue'
+import SearchDemo from './components/demos/SearchDemo.vue'
+import RecordDemo from './components/demos/RecordDemo.vue'
 import { icons } from './components/icons'
 
 const more = [
@@ -57,26 +63,32 @@ const more = [
         </div>
         <div class="cards">
           <FeatureCard icon="corner" title="边角触发" tag="触发方式" link="/guide/triggers/edge">
+            <template #stage><EdgeDemo /></template>
             鼠标顶到屏幕边角，滚一下滚轮、单击或停一会儿就能执行，不用按住任何键。
             <template #eg>左边 · 滚轮 → <Keys k="Ctrl+Tab" size="sm" /></template>
           </FeatureCard>
           <FeatureCard icon="wheel" title="滚轮触发" tag="触发方式" link="/guide/triggers/wheel">
+            <template #stage><WheelDemo /></template>
             按住触发键再滚动滚轮。上滚、下滚、先上后下，各是一个手势，也能和轨迹组合。
             <template #eg>右键 + 下滚 → <Keys k="Win+↓" size="sm" /></template>
           </FeatureCard>
           <FeatureCard icon="cut" kind="tool" title="截图与贴图" tag="工具" link="/guide/actions/screenshot">
+            <template #stage><ScreenshotDemo /></template>
             拖选或单击吸附一块区域，标注后复制、保存，或贴成浮在所有窗口上方的贴图。
             <template #eg>→ 右边 · 滚轮↑ → 区域截图</template>
           </FeatureCard>
           <FeatureCard icon="ai" kind="ai" title="AI 处理选中文字" tag="AI 动作" link="/guide/ai/">
+            <template #stage><AiDemo /></template>
             选中文字画个手势，交给 AI 翻译、润色或标注粤拼；还能写自己的 Prompt，做成专属动作。
             <template #eg>右键 →↓ → AI 翻译</template>
           </FeatureCard>
           <FeatureCard icon="url" kind="url" title="选中就搜" tag="网址" link="/guide/actions/open-url">
+            <template #stage><SearchDemo /></template>
             网址里写上 <code>{selection}</code>，选中的文字会被自动带进去，一笔打开搜索结果。
             <template #eg>右键 ↑↓ → google.com</template>
           </FeatureCard>
           <FeatureCard icon="rec" kind="tool" title="区域录屏" tag="工具" link="/guide/actions/record">
+            <template #stage><RecordDemo /></template>
             框选区域就能录，结束后导出 MP4 或 GIF。不用另装 ffmpeg，只录画面不录声音。
             <template #eg>→ 右边 · 滚轮↓ 或 <Keys k="F4" size="sm" /></template>
           </FeatureCard>
