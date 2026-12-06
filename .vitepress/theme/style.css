@@ -1,605 +1,421 @@
-:root {
-  --vp-font-family-base: 'Inter', 'Microsoft YaHei UI', 'PingFang SC', system-ui, sans-serif;
-  --vp-c-brand-1: #c8431f;
-  --vp-c-brand-2: #a9371a;
-  --vp-c-brand-3: #e5532d;
-  --vp-c-brand-soft: #fbe9e2;
-  --ng-hand: 'Caveat', 'Ma Shan Zheng', cursive;
-  --ng-zh-hand: 'Ma Shan Zheng', 'Caveat', 'KaiTi', cursive;
+/* =========================================================
+   文档站外壳：方案 A · Mica 原生
+   令牌见 tokens.css；首页样式在 Home.vue；组件样式各自 scoped。
+   覆盖 VitePress 默认主题时统一用 `.VPxxx` 前缀提高优先级，不用 !important。
+   ========================================================= */
+
+/* ---------- 底色：与应用窗口一样的 Mica 渐变 ---------- */
+body {
+  background:
+    radial-gradient(1100px 700px at -5% -10%, var(--mica-a), transparent 65%),
+    radial-gradient(900px 700px at 105% 110%, var(--mica-b), transparent 65%),
+    var(--mica);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* 顶栏站名使用手写字体，与应用内的手写标题一致 */
+::selection {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+/* ---------- 顶栏：毛玻璃 ---------- */
+.VPNav .VPNavBar,
+.VPNav .VPNavBar.home.top {
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border-bottom: 1px solid var(--line);
+}
+
+.VPNav .VPNavBar .title,
+.VPNav .VPNavBar .content-body,
+.VPNav .VPNavBar.has-sidebar .title,
+.VPNav .VPNavBar:not(.home.top) .content-body {
+  background: transparent;
+}
+
+.VPNav .VPNavBar .divider {
+  display: none;
+}
+
 .VPNavBarTitle .title {
-  font-family: var(--ng-hand);
+  gap: 2px;
+  border-bottom: 0;
+  font-family: var(--hand);
   font-size: 25px;
   font-weight: 700;
 }
 
-/* 文档配图也用这套墨色 */
-:root {
-  --ng-ink: #1c1b19;
-  --ng-paper: #f4f1ea;
-  --ng-accent: #e5532d;
-  --ng-muted: #6b665d;
-  --ng-rule: #bdb6a8;
+.VPNavBarMenuLink.VPNavBarMenuLink {
+  margin: 0 2px;
+  padding: 0 12px;
+  height: 32px;
+  line-height: 32px;
+  border-radius: 6px;
+  color: var(--text-2);
+  font-size: 13.5px;
+  font-weight: 500;
 }
 
-.ng-home {
-  --ng-ink: #1c1b19;
-  --ng-paper: #f4f1ea;
-  --ng-accent: #e5532d;
-  --ng-muted: #6b665d;
-  --ng-rule: #bdb6a8;
-  color: var(--ng-ink);
-  background: var(--ng-paper);
+.VPNavBarMenuLink.VPNavBarMenuLink:hover {
+  background: var(--subtle);
+  color: var(--text);
 }
 
-.ng-shell {
-  width: min(100% - 96px, 1160px);
-  margin-inline: auto;
-}
-
-/* ---------- 首屏 ---------- */
-.ng-hero {
-  display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-  align-items: center;
-  gap: 24px;
-  padding-block: clamp(40px, 7vw, 96px) clamp(48px, 6vw, 80px);
-}
-
-.ng-intro h1 {
-  position: relative;
-  z-index: 0;
-  margin: 0;
-  font-size: clamp(44px, 6.4vw, 92px);
-  line-height: 1.08;
-  font-weight: 900;
-  letter-spacing: -.06em;
-}
-
-.ng-intro h1 em {
-  position: relative;
-  font-style: normal;
-  white-space: nowrap;
-}
-
-.ng-intro h1 em::after {
-  position: absolute;
-  z-index: -1;
-  left: -2%;
-  right: -4%;
-  bottom: .06em;
-  height: .2em;
-  border-radius: 40% 60% 50% 40%;
-  background: var(--ng-accent);
-  opacity: .85;
-  transform: rotate(-1.5deg);
-  content: '';
-}
-
-.ng-lede {
-  max-width: 400px;
-  margin: 26px 0 0;
-  color: var(--ng-muted);
-  font-size: 17px;
-  line-height: 1.85;
-}
-
-.ng-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 18px;
-  margin-top: 34px;
-}
-
-.ng-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  height: 50px;
-  padding: 0 22px;
-  border-radius: 3px;
-  background: var(--ng-ink);
-  color: var(--ng-paper);
-  font-size: 15px;
-  font-weight: 700;
-  transition: transform .15s;
-}
-
-.ng-primary:hover {
-  transform: translateY(-2px);
-}
-
-.ng-secondary {
-  padding-bottom: 2px;
-  border-bottom: 2px solid var(--ng-ink);
-  font-weight: 700;
-}
-
-.ng-build {
-  margin-top: 20px;
-  color: var(--ng-muted);
-  font-size: 12.5px;
-}
-
-.ng-home a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.ng-home a.ng-primary {
-  color: var(--ng-paper);
-}
-
-/* ---------- 手绘轨迹演示 ---------- */
-.ng-sketch {
-  position: relative;
-  margin: 0;
-  cursor: pointer;
-}
-
-.ng-sketch svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.ng-stroke,
-.ng-arrow {
-  fill: none;
-  stroke: var(--ng-ink);
-  stroke-width: 13;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.ng-stroke {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: ng-draw 5.2s infinite cubic-bezier(.45, .05, .4, 1);
-}
-
-.ng-arrow {
-  opacity: 0;
-  animation: ng-arrow 5.2s infinite;
-}
-
-.ng-dot {
-  fill: var(--ng-accent);
-  animation: ng-dot 5.2s infinite;
-}
-
-.ng-note {
-  fill: var(--ng-muted);
-  font-family: var(--ng-zh-hand);
-  font-size: 30px;
-  opacity: 0;
-}
-
-.ng-n1 { animation: ng-n1 5.2s infinite; }
-.ng-n2 { animation: ng-n2 5.2s infinite; }
-.ng-n3 { animation: ng-n3 5.2s infinite; }
-
-.ng-callout {
-  position: absolute;
-  right: 0;
-  bottom: -6%;
-  padding: 14px 18px;
-  border: 2px solid var(--ng-ink);
-  border-radius: 4px;
-  background: #fffdf8;
-  box-shadow: 5px 5px 0 var(--ng-ink);
-  opacity: 0;
-  transform: rotate(-1.5deg);
-  animation: ng-callout 5.2s infinite;
-}
-
-.ng-callout small {
-  display: block;
-  color: var(--ng-muted);
-  font-size: 12px;
-}
-
-.ng-callout strong {
-  display: block;
-  margin: 3px 0 8px;
-  font-size: 18px;
-}
-
-.ng-callout kbd {
-  display: inline-block;
-  margin-right: 4px;
-  padding: 3px 8px;
-  border: 1.5px solid var(--ng-ink);
-  border-radius: 3px;
-  background: var(--ng-paper);
-  font: 12px var(--vp-font-family-mono);
-}
-
-@keyframes ng-dot { 0%, 3% { opacity: 0; } 6%, 88% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes ng-n1 { 0%, 4% { opacity: 0; } 9%, 88% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes ng-draw { 0%, 10% { stroke-dashoffset: 1; opacity: 1; } 46% { stroke-dashoffset: 0; } 88% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes ng-n2 { 0%, 20% { opacity: 0; } 25%, 88% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes ng-n3 { 0%, 36% { opacity: 0; } 41%, 88% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes ng-arrow { 0%, 45% { opacity: 0; } 48%, 88% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes ng-callout {
-  0%, 52% { opacity: 0; transform: rotate(-1.5deg) translateY(8px); }
-  57%, 88% { opacity: 1; transform: rotate(-1.5deg); }
-  100% { opacity: 0; transform: rotate(-1.5deg); }
-}
-
-/* ---------- 功能动画卡片 ---------- */
-.ng-features {
-  padding-bottom: 56px;
-  border-top: 2px solid var(--ng-ink);
-}
-
-.ng-sect-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 30px 0 22px;
-}
-
-.ng-sect-head h2,
-.ng-more h2 {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: -.03em;
-}
-
-.ng-sect-head span {
-  color: var(--ng-muted);
-  font-family: var(--ng-zh-hand);
-  font-size: 22px;
-}
-
-.ng-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 34px 28px;
-}
-
-.ng-demo {
-  display: block;
-  min-width: 0;
-}
-
-.ng-stage {
-  --ng-loop: 6.4s;
-  margin-bottom: 16px;
-  border: 2px solid var(--ng-ink);
-  border-radius: 4px;
-  background: #fffdf8;
-  box-shadow: 5px 5px 0 var(--ng-ink);
-  overflow: hidden;
-  transition: transform .15s, box-shadow .15s;
-}
-
-.ng-demo:hover .ng-stage {
-  transform: translate(-2px, -2px);
-  box-shadow: 7px 7px 0 var(--ng-accent);
-}
-
-.ng-stage svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.ng-tag {
-  color: var(--ng-accent);
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: .04em;
-}
-
-.ng-demo h3 {
-  margin: 2px 0 6px;
-  font-size: 19px;
-  font-weight: 750;
-}
-
-.ng-demo p {
-  margin: 0;
-  color: var(--ng-muted);
-  font-size: 14.5px;
-  line-height: 1.7;
-}
-
-.ng-demo code {
-  padding: 1px 5px;
-  border-radius: 3px;
-  background: #ece7dc;
-  color: var(--ng-ink);
-  font-size: 13px;
-}
-
-/* 舞台里的通用图元 */
-.d-chrome { fill: #ebe6da; }
-.d-tab { fill: #f8f5ee; stroke: var(--ng-ink); stroke-width: 1.5; }
-.d-line { fill: #d9d3c6; }
-.d-link { fill: #8aa6d6; }
-.d-bar { fill: #c9c2b3; }
-.d-bar.is-hot { fill: var(--ng-accent); }
-.d-ink { fill: var(--ng-ink); }
-.d-paper { fill: #f4f1ea; }
-.d-dot { fill: var(--ng-accent); }
-.d-shadow { fill: var(--ng-ink); }
-.d-card { fill: #fffdf8; stroke: var(--ng-ink); stroke-width: 2; }
-.d-addr { fill: #fff; stroke: #bdb6a8; stroke-width: 1.2; }
-.d-mouse { fill: #fffdf8; stroke: var(--ng-ink); stroke-width: 2.4; }
-.d-thin { fill: none; stroke: var(--ng-ink); stroke-width: 2; stroke-linecap: round; }
-.d-chev { fill: none; stroke: var(--ng-accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.d-cur { fill: #fff; stroke: var(--ng-ink); stroke-width: 1.6; stroke-linejoin: round; }
-.d-hl { fill: #f9d3c5; transform-box: fill-box; transform-origin: left center; }
-.d-hand { fill: var(--ng-muted); font-family: var(--ng-zh-hand); font-size: 17px; }
-.d-key { fill: var(--ng-ink); font-family: var(--ng-zh-hand); font-size: 18px; }
-.d-text { fill: var(--ng-ink); font-size: 17px; font-weight: 600; }
-.d-zh { fill: var(--ng-ink); font-size: 19px; font-weight: 700; }
-.d-small { fill: var(--ng-muted); font-size: 11.5px; }
-.d-btn { fill: #f4f1ea; font-size: 11.5px; font-weight: 700; }
-.d-mono { fill: var(--ng-ink); font: 11px var(--vp-font-family-mono); }
-.d-file { fill: var(--ng-ink); font-size: 13px; font-weight: 700; }
-
-.ng-stage :is(g, rect, path, circle, text) {
-  animation-duration: var(--ng-loop);
-  animation-iteration-count: infinite;
-}
-
-/* 01 边角触发：光标移到左边，滚两格，标签页依次切换 */
-.a-cur { animation-name: a-cur; animation-timing-function: cubic-bezier(.5, 0, .3, 1); transform: translate(190px, 122px); }
-.a-edge { fill: var(--ng-accent); opacity: 0; animation-name: a-edge; }
-.a-wheel { opacity: 0; animation-name: a-wheel; }
-.a-ind { fill: var(--ng-accent); animation-name: a-ind; }
-@keyframes a-cur { 0%, 10% { transform: translate(190px, 122px); } 30%, 90% { transform: translate(3px, 112px); } 100% { transform: translate(190px, 122px); } }
-@keyframes a-edge { 0%, 29% { opacity: 0; } 33%, 88% { opacity: .9; } 95%, 100% { opacity: 0; } }
-@keyframes a-wheel {
-  0%, 36% { opacity: 0; transform: translateY(-4px); }
-  40% { opacity: 1; transform: translateY(0); }
-  48%, 56% { opacity: 0; transform: translateY(6px); }
-  57% { opacity: 0; transform: translateY(-4px); }
-  61% { opacity: 1; transform: translateY(0); }
-  69%, 100% { opacity: 0; transform: translateY(6px); }
-}
-@keyframes a-ind { 0%, 41% { transform: translateX(0); } 45%, 62% { transform: translateX(78px); } 66%, 92% { transform: translateX(156px); } 98%, 100% { transform: translateX(0); } }
-
-/* 02 滚轮触发：右键按住，滚轮向下，窗口最小化到任务栏 */
-.b-rb { fill: var(--ng-accent); opacity: 0; animation-name: b-rb; }
-.b-wh { opacity: 0; animation-name: b-wh; }
-.b-win { transform-box: fill-box; transform-origin: 50% 100%; animation-name: b-win; animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
-.b-ico { fill: #f8f5ee; stroke: var(--ng-ink); stroke-width: 1.5; animation-name: b-ico; }
-.b-key { opacity: 0; animation-name: b-key; }
-@keyframes b-rb { 0%, 10% { opacity: 0; } 14%, 86% { opacity: 1; } 92%, 100% { opacity: 0; } }
-@keyframes b-wh {
-  0%, 26% { opacity: 0; transform: translateY(-6px); }
-  32% { opacity: 1; transform: translateY(0); }
-  42%, 100% { opacity: 0; transform: translateY(10px); }
-}
-@keyframes b-win {
-  0%, 42% { opacity: 1; transform: none; }
-  56%, 88% { opacity: 0; transform: translate(21px, 40px) scale(.12); }
-  89% { opacity: 0; transform: none; }
-  100% { opacity: 1; transform: none; }
-}
-@keyframes b-ico { 0%, 54% { fill: #f8f5ee; } 58%, 88% { fill: var(--ng-accent); } 94%, 100% { fill: #f8f5ee; } }
-@keyframes b-key { 0%, 40% { opacity: 0; transform: translateY(6px); } 46%, 88% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; } }
-
-/* 03 截图：变暗、拖选、生成贴图并挪开、出现工具栏 */
-.c-dim { fill: var(--ng-ink); opacity: 0; animation-name: c-dim; }
-.c-sel { fill: rgb(255 255 255 / .3); stroke: var(--ng-accent); stroke-width: 2.5; transform-box: fill-box; transform-origin: 0 0; animation-name: c-sel; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-.c-pin { opacity: 0; animation-name: c-pin; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-.c-bar,
-.c-note { opacity: 0; animation-name: c-bar; }
-@keyframes c-dim { 0%, 8% { opacity: 0; } 14%, 42% { opacity: .42; } 48%, 100% { opacity: 0; } }
-@keyframes c-sel { 0%, 16% { opacity: 1; transform: scale(0); } 36%, 44% { opacity: 1; transform: scale(1); } 48%, 100% { opacity: 0; transform: scale(1); } }
-@keyframes c-pin { 0%, 44% { opacity: 0; transform: none; } 48% { opacity: 1; transform: none; } 62%, 90% { opacity: 1; transform: translate(80px, -36px); } 97%, 100% { opacity: 0; transform: translate(80px, -36px); } }
-@keyframes c-bar { 0%, 63% { opacity: 0; } 68%, 90% { opacity: 1; } 97%, 100% { opacity: 0; } }
-
-/* 04 AI 翻译：选中两行，卡片带占位条弹出，译文逐字出现，最后提示点击复制 */
-.d-hl1 { transform: scaleX(0); animation-name: d-hl1; }
-.d-hl2 { transform: scaleX(0); animation-name: d-hl2; }
-.d-pop { opacity: 0; animation-name: d-pop; }
-.d-type { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation-name: d-type; }
-.d-busy { animation-name: d-busy; }
-.d-done { opacity: 0; animation-name: d-done; }
-.d-skel { animation-name: d-skel; }
-.d-pulse { fill: var(--ng-accent); }
-@keyframes d-hl1 { 0%, 6% { transform: scaleX(0); } 16%, 92% { transform: scaleX(1); } 98%, 100% { transform: scaleX(0); } }
-@keyframes d-hl2 { 0%, 16% { transform: scaleX(0); } 24%, 92% { transform: scaleX(1); } 98%, 100% { transform: scaleX(0); } }
-@keyframes d-pop { 0%, 30% { opacity: 0; transform: translateY(8px); } 35%, 92% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
-@keyframes d-type { 0%, 40% { transform: scaleX(0); animation-timing-function: steps(10, end); } 68%, 92% { transform: scaleX(1); } 98%, 100% { transform: scaleX(0); } }
-@keyframes d-busy { 0%, 67% { opacity: 1; } 70%, 100% { opacity: 0; } }
-@keyframes d-skel { 0%, 39% { opacity: 1; } 41%, 100% { opacity: 0; } }
-@keyframes d-done { 0%, 69% { opacity: 0; } 73%, 92% { opacity: 1; } 98%, 100% { opacity: 0; } }
-
-/* 05 选中就搜：选词、画手势、浏览器打开并填好搜索词 */
-.e-hl { transform: scaleX(0); animation-name: e-hl; }
-.e-stroke { fill: none; stroke: var(--ng-ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation-name: e-stroke; }
-.e-dot { fill: var(--ng-accent); opacity: 0; animation-name: e-dot; }
-.e-br { opacity: 0; animation-name: e-br; }
-.e-type { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation-name: e-type; }
-.e-res { opacity: 0; animation-name: e-res; }
-@keyframes e-hl { 0%, 4% { transform: scaleX(0); } 14%, 92% { transform: scaleX(1); } 98%, 100% { transform: scaleX(0); } }
-@keyframes e-dot { 0%, 18% { opacity: 0; } 21%, 46% { opacity: 1; } 50%, 100% { opacity: 0; } }
-@keyframes e-stroke { 0%, 22% { stroke-dashoffset: 1; opacity: 1; } 42%, 46% { stroke-dashoffset: 0; opacity: 1; } 50%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes e-br { 0%, 48% { opacity: 0; transform: translateY(10px); } 53%, 92% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
-@keyframes e-type { 0%, 54% { transform: scaleX(0); animation-timing-function: steps(14, end); } 72%, 92% { transform: scaleX(1); } 98%, 100% { transform: scaleX(0); } }
-@keyframes e-res { 0%, 73% { opacity: 0; } 78%, 92% { opacity: 1; } 98%, 100% { opacity: 0; } }
-
-/* 06 区域录屏：蓝框 → 开始录制变红框计时 → 导出 MP4 / GIF */
-.f-ball { fill: var(--ng-accent); animation-name: f-ball; animation-timing-function: ease-in-out; }
-.f-rec { animation-name: f-rec; }
-.f-sel { fill: none; stroke-width: 3; stroke-dasharray: 8 5; animation-name: f-sel; }
-.f-start { animation-name: f-start; }
-.f-stop,
-.f-time { opacity: 0; animation-name: f-stop; }
-.ng-stage .f-red { fill: #e03b2b; animation-name: f-blink; animation-duration: 1s; }
-.f-t1 { animation-name: f-t1; }
-.f-t2 { opacity: 0; animation-name: f-t2; }
-.f-t3 { opacity: 0; animation-name: f-t3; }
-.f-files { opacity: 0; animation-name: f-files; }
-@keyframes f-ball { 0%, 30% { transform: none; } 45% { transform: translate(60px, -6px); } 60% { transform: translate(120px, 4px); } 72%, 100% { transform: translate(140px, 0); } }
-@keyframes f-rec { 0%, 4% { opacity: 0; } 10%, 74% { opacity: 1; } 79%, 100% { opacity: 0; } }
-@keyframes f-sel { 0%, 26% { stroke: #2f6fdc; } 28%, 100% { stroke: #e03b2b; } }
-@keyframes f-start { 0%, 26% { opacity: 1; } 28%, 100% { opacity: 0; } }
-@keyframes f-stop { 0%, 26% { opacity: 0; } 28%, 100% { opacity: 1; } }
-@keyframes f-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: .15; } }
-@keyframes f-t1 { 0%, 43% { opacity: 1; } 44%, 100% { opacity: 0; } }
-@keyframes f-t2 { 0%, 43% { opacity: 0; } 44%, 59% { opacity: 1; } 60%, 100% { opacity: 0; } }
-@keyframes f-t3 { 0%, 59% { opacity: 0; } 60%, 100% { opacity: 1; } }
-@keyframes f-files { 0%, 78% { opacity: 0; transform: translateY(10px); } 83%, 93% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
-
-/* ---------- 更多入口 ---------- */
-.ng-more {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 22px;
-  padding: 28px 0 64px;
-  border-top: 1px dashed var(--ng-rule);
-}
-
-.ng-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.ng-chip {
-  padding: 7px 14px;
-  border: 1.5px solid var(--ng-ink);
-  border-radius: 999px;
-  font-size: 14px;
+.VPNavBarMenuLink.VPNavBarMenuLink.active {
+  background: var(--subtle-2);
+  color: var(--text);
   font-weight: 600;
-  transition: background .15s, color .15s;
 }
 
-.ng-home a.ng-chip:hover {
-  background: var(--ng-ink);
-  color: var(--ng-paper);
-}
+@media (min-width: 768px) {
+  .VPNavBarSearch .DocSearch-Button {
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    background: var(--surface);
+  }
 
-.ng-footer {
-  display: flex;
-  justify-content: space-between;
-  padding: 22px 0;
-  border-top: 2px solid var(--ng-ink);
-  color: var(--ng-muted);
-  font-size: 13px;
-}
-
-.ng-home :is(a, figure):focus-visible {
-  outline: 2px solid var(--ng-accent);
-  outline-offset: 4px;
-}
-
-/* ---------- 响应式 ---------- */
-@media (max-width: 1080px) and (min-width: 861px) {
-  .ng-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .VPNavBarSearch .DocSearch-Button:hover {
+    border-color: var(--accent-line);
   }
 }
 
-@media (max-width: 860px) {
-  .ng-shell {
-    width: min(100% - 48px, 600px);
-  }
+.VPLocalNav.VPLocalNav {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom-color: var(--line);
+}
 
-  .ng-hero {
-    grid-template-columns: minmax(0, 1fr);
-  }
+/* ---------- 侧栏：照搬应用左侧导航 ---------- */
+.VPSidebar.VPSidebar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
 
-  .ng-sketch {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-  }
-
-  .ng-callout {
-    position: static;
-    margin: -12% 6px 0 0;
-  }
-
-  .ng-grid {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 959px) {
+  .VPSidebar.VPSidebar {
+    background: var(--mica);
   }
 }
 
-@media (max-width: 420px) {
-  .ng-shell {
-    width: calc(100% - 32px);
-  }
+.VPSidebar .nav .VPSidebarItem.level-0 {
+  padding-bottom: 14px;
+}
 
-  .ng-sect-head span {
-    display: none;
-  }
+.VPSidebar .nav .VPSidebarItem.level-0 > .item .text {
+  padding: 2px 0;
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 600;
+}
 
-  .ng-callout {
-    padding: 10px 13px;
-  }
+.VPSidebar .nav .VPSidebarItem.level-1 > .item {
+  margin: 1px -10px;
+  padding: 0 10px;
+  border-radius: 6px;
+  transition: background 0.12s;
+}
 
-  .ng-callout strong {
-    font-size: 15px;
+.VPSidebar .nav .VPSidebarItem.level-1 > .item:hover {
+  background: var(--subtle);
+}
+
+.VPSidebar .nav .VPSidebarItem.level-1 .text {
+  padding: 4px 0;
+  color: var(--text-2);
+  font-size: 13.5px;
+  font-weight: 400;
+}
+
+.VPSidebar .nav .VPSidebarItem.level-1.is-link > .item > .link:hover .text {
+  color: var(--text);
+}
+
+.VPSidebar .nav .VPSidebarItem.level-1.is-active > .item {
+  background: var(--subtle-2);
+}
+
+.VPSidebar .nav .VPSidebarItem.level-1.is-active > .item .link > .text {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.VPSidebar .nav .VPSidebarItem.level-1 > .item > .indicator {
+  top: 9px;
+  bottom: 9px;
+  left: 0;
+  width: 3px;
+  border-radius: 3px;
+}
+
+.VPSidebar .nav .VPSidebarItem.level-1.is-active > .item > .indicator {
+  background: var(--accent);
+}
+
+/* ---------- 内容面板：像应用主区一样浮在 Mica 上 ---------- */
+@media (min-width: 960px) {
+  .VPContent.has-sidebar .VPDoc {
+    min-height: calc(100vh - var(--vp-nav-height) - 10px);
+    margin-top: 10px;
+    padding-bottom: 72px;
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+    background: var(--bg);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  /* 功能卡片停在一个能看懂的画面上，而不是全部隐藏 */
-  .ng-stage * {
-    animation-delay: calc(var(--ng-loop) * -.8) !important;
-    animation-play-state: paused !important;
-  }
-
-  .ng-home *:not(.ng-stage *) {
-    animation: none !important;
-    transition: none !important;
-  }
-
-  .ng-stroke { stroke-dashoffset: 0; }
-  .ng-arrow,
-  .ng-note,
-  .ng-callout { opacity: 1; }
+/* ---------- 正文排版 ---------- */
+.vp-doc {
+  font-size: 15px;
 }
 
-/* ---------- 文档配图 ---------- */
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.8;
+}
+
+.vp-doc h1 {
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.vp-doc h2 {
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top-color: var(--line);
+  font-family: var(--display);
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.vp-doc h3 {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.vp-doc a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.vp-doc a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.vp-doc :not(pre) > code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--subtle);
+  color: var(--text);
+  font-size: 0.86em;
+}
+
+.vp-doc kbd {
+  display: inline-block;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  font: 500 12px/19px var(--mono);
+  text-align: center;
+  vertical-align: 1px;
+}
+
+.vp-doc div[class*='language-'] {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+
+/* 表格 */
+.vp-doc table {
+  display: table;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--r);
+  background: var(--surface);
+  overflow: hidden;
+  font-size: 14px;
+}
+
+.vp-doc tr {
+  border: 0;
+  background: transparent;
+}
+
+.vp-doc tr:nth-child(2n) {
+  background: transparent;
+}
+
+.vp-doc th,
+.vp-doc td {
+  padding: 9px 14px;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.vp-doc thead th {
+  border-top: 0;
+  background: var(--surface-2);
+  color: var(--text-3);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .vp-doc table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* 提示块：和应用里的提示条一样，带图标 */
+.vp-doc .custom-block {
+  padding: 12px 16px 4px 46px;
+  border-radius: var(--r);
+  position: relative;
+}
+
+.vp-doc .custom-block.details {
+  padding-left: 16px;
+}
+
+.vp-doc .custom-block p {
+  color: var(--text-2);
+  line-height: 1.75;
+}
+
+.vp-doc .custom-block .custom-block-title {
+  margin-bottom: 2px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.vp-doc .custom-block:not(.details)::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background-color: var(--surface);
+  background-image: var(--block-icon);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 14px;
+}
+
+.vp-doc .custom-block.tip,
+.vp-doc .custom-block.info {
+  --block-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f6fec' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5M12 8h.01'/%3E%3C/svg%3E");
+}
+
+.vp-doc .custom-block.warning {
+  --block-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d97706' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01'/%3E%3C/svg%3E");
+}
+
+.vp-doc .custom-block.danger {
+  --block-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dc2626' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M15 9l-6 6M9 9l6 6'/%3E%3C/svg%3E");
+}
+
+/* 上一篇 / 下一篇 */
+.VPDocFooter .pager-link {
+  border-color: var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+
+.VPDocFooter .pager-link:hover {
+  border-color: var(--accent-line);
+}
+
+/* 右侧目录 */
+.VPDocAsideOutline .outline-title {
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------- 文档配图与截图 ----------
+   diagrams/*.vue 统一包在 <figure class="ng-fig"> 里。 */
 .vp-doc .ng-fig {
   margin: 20px 0 24px;
   padding: 14px 14px 10px;
-  border: 1.5px solid var(--ng-ink);
-  border-radius: 8px;
-  background: var(--ng-paper);
-  box-shadow: 3px 3px 0 var(--ng-ink);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
-.vp-doc .ng-fig svg { display: block; width: 100%; height: auto; }
+
+.vp-doc .ng-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 窄屏下宽配图不再等比缩到看不清，保留可读宽度、横向滑动；本身就窄的配图加 .narrow */
+@media (max-width: 640px) {
+  .vp-doc .ng-fig {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  .vp-doc .ng-fig:not(.narrow) svg {
+    min-width: 540px;
+  }
+
+  /* 图注固定在可视区域内，不随宽图滚走 */
+  .vp-doc .ng-fig figcaption {
+    position: sticky;
+    left: 0;
+    max-width: calc(100vw - 80px);
+    text-align: left;
+  }
+}
+
 .vp-doc .ng-fig figcaption,
 .vp-doc .shot-cap {
   margin-top: 8px;
+  color: var(--text-3);
   font-size: 13px;
   line-height: 1.6;
-  color: var(--ng-muted);
   text-align: center;
 }
+
 .vp-doc img.shot {
   display: block;
   margin: 18px auto 6px;
-  border: 1px solid var(--ng-rule);
-  border-radius: 6px;
-  box-shadow: 0 6px 18px rgba(28, 27, 25, .12);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
   cursor: zoom-in;
 }
+
 .vp-doc img.shot.narrow { max-width: min(360px, 100%); }
 .vp-doc img.shot.mid { max-width: min(520px, 100%); }
 .vp-doc img.shot.small { max-width: min(300px, 100%); }
 .vp-doc .shot-cap { margin-bottom: 20px; }
+
 @media (prefers-reduced-motion: reduce) {
-  /* 停在一帧能看清结果的位置 */
-  .vp-doc .ng-fig * { animation-play-state: paused !important; animation-delay: -4.2s !important; }
+  /* 配图停在一帧能看清结果的位置 */
+  .vp-doc .ng-fig * {
+    animation-play-state: paused !important;
+  }
+
+  .vp-doc .ng-fig[data-animated] * {
+    animation-delay: var(--diagram-pause) !important;
+    animation-duration: var(--diagram-loop) !important;
+  }
 }

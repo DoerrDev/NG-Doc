@@ -1,6 +1,13 @@
+import { h } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import Home from './Home.vue'
+import ActIcon from './components/ActIcon.vue'
+import AppWindow from './components/AppWindow.vue'
+import DemoStage from './components/DemoStage.vue'
+import FeatureCard from './components/FeatureCard.vue'
+import Keys from './components/Keys.vue'
+import NavDownload from './components/NavDownload.vue'
 import AiModes from './diagrams/AiModes.vue'
 import EdgeZones from './diagrams/EdgeZones.vue'
 import FireTiming from './diagrams/FireTiming.vue'
@@ -8,12 +15,24 @@ import PinOps from './diagrams/PinOps.vue'
 import ProfileResolve from './diagrams/ProfileResolve.vue'
 import ScreenshotFlow from './diagrams/ScreenshotFlow.vue'
 import WheelSequence from './diagrams/WheelSequence.vue'
+import './tokens.css'
 import './style.css'
 
 export default {
   extends: DefaultTheme,
+  Layout: () =>
+    h(DefaultTheme.Layout, null, {
+      'nav-bar-content-after': () => h(NavDownload),
+    }),
   enhanceApp({ app }) {
     app.component('NgHome', Home)
+    // Markdown 里可直接使用的通用组件
+    app.component('ActIcon', ActIcon)
+    app.component('AppWindow', AppWindow)
+    app.component('DemoStage', DemoStage)
+    app.component('FeatureCard', FeatureCard)
+    app.component('Keys', Keys)
+    // 文档配图
     app.component('AiModes', AiModes)
     app.component('EdgeZones', EdgeZones)
     app.component('FireTiming', FireTiming)

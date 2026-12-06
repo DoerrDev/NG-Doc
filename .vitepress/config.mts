@@ -1,5 +1,7 @@
 import { defineConfig } from 'vitepress'
 
+const releases = 'https://github.com/DoerrDev/NextGestures/releases'
+
 const base = '/NG-Doc/'
 
 export default defineConfig({
@@ -8,18 +10,22 @@ export default defineConfig({
   lang: 'zh-CN',
   title: 'NextGestures',
   description: '轻量、可自由定制的 Windows 鼠标手势工具',
-  appearance: false,
+  // 与应用一致支持深色；默认跟随系统
+  appearance: true,
   head: [
     ['link', { rel: 'icon', type: 'image/png', href: `${base}icon.png` }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
-    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Ma+Shan+Zheng&display=swap' }],
+    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Ma+Shan+Zheng&display=swap' }],
   ],
   themeConfig: {
     logo: '/icon.png',
     siteTitle: 'NextGestures',
     nav: [
-      { text: '使用文档', link: '/guide/', activeMatch: '/guide/' },
+      { text: '首页', link: '/', activeMatch: '^/$' },
+      { text: '使用指南', link: '/guide/', activeMatch: '^/guide/(?!ai/)' },
+      { text: 'AI 动作', link: '/guide/ai/', activeMatch: '^/guide/ai/' },
+      { text: '更新日志', link: releases },
     ],
     socialLinks: [{ icon: 'github', link: 'https://github.com/DoerrDev/NextGestures' }],
     sidebar: { '/guide/': [
@@ -67,6 +73,9 @@ export default defineConfig({
     outline: { level: [2, 3], label: '本页目录' },
     docFooter: { prev: '上一篇', next: '下一篇' },
     returnToTopLabel: '返回顶部',
+    darkModeSwitchLabel: '外观',
+    lightModeSwitchTitle: '切换到浅色',
+    darkModeSwitchTitle: '切换到深色',
     sidebarMenuLabel: '文档目录',
     search: {
       provider: 'local',

@@ -1,0 +1,165 @@
+/* =========================================================
+   设计令牌：与应用 src/styles.css 保持一致（方案 A · Mica 原生）
+   改颜色先改应用，再同步到这里。
+   ========================================================= */
+:root {
+  --bg: #f5f6f8;
+  --surface: #fff;
+  --surface-2: #fafbfc;
+  --hover: #f2f5fa;
+  --line: #e6e8ec;
+  --line-strong: #d4d8df;
+  --text: #1b1f27;
+  --text-2: #5b6472;
+  --text-3: #9aa2ae;
+  --text-4: #c5cad2;
+  --accent: #2f6fec;
+  --accent-soft: #eaf1fe;
+  --accent-line: #bcd2fb;
+  --on-accent: #fff;
+  --ok: #16a34a;
+  --warn: #d97706;
+  --danger: #dc2626;
+  --danger-soft: #fdeeee;
+  --warn-soft: #fff6e6;
+  /* 动作分类色：按键 / 网址 / 程序 / AI / 工具 */
+  --c-key: #2f6fec;
+  --c-url: #0891b2;
+  --c-app: #7c3aed;
+  --c-ai: #db2777;
+  --c-tool: #ea580c;
+  --r: 8px;
+  --r-lg: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+  --shadow-lg: 0 12px 32px -8px rgba(16, 24, 40, 0.18);
+  --mica: #eef0f4;
+  --mica-a: rgba(166, 196, 242, 0.5);
+  --mica-b: rgba(218, 204, 238, 0.42);
+  --subtle: rgba(16, 24, 40, 0.05);
+  --subtle-2: rgba(16, 24, 40, 0.085);
+  --grid: rgba(16, 24, 40, 0.035);
+  --grid-2: rgba(16, 24, 40, 0.06);
+  --glass: rgba(255, 255, 255, 0.72);
+  --sans: 'Segoe UI Variable Text', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Microsoft YaHei UI', 'PingFang SC',
+    system-ui, sans-serif;
+  --display: 'Segoe UI Variable Display', 'Segoe UI Variable Text', 'Segoe UI', -apple-system, 'Microsoft YaHei UI',
+    sans-serif;
+  --mono: 'Cascadia Code', 'JetBrains Mono', ui-monospace, Consolas, 'Microsoft YaHei', monospace;
+  /* 手写体只用于站名和少量批注 */
+  --hand: Caveat, 'Ma Shan Zheng', cursive;
+  --hand-zh: 'Ma Shan Zheng', Caveat, 'KaiTi', cursive;
+}
+
+.dark {
+  --bg: #0f1115;
+  --surface: #16191f;
+  --surface-2: #1b1f26;
+  --hover: #1f242c;
+  --line: #262b34;
+  --line-strong: #333a45;
+  --text: #e7eaf0;
+  --text-2: #a3abb8;
+  --text-3: #6b7380;
+  --text-4: #3e4550;
+  --accent: #5b8ff9;
+  --accent-soft: #1a2740;
+  --accent-line: #2c4677;
+  --ok: #3ccf74;
+  --warn: #f0a43a;
+  --danger: #f26b6b;
+  --danger-soft: #3a1d22;
+  --warn-soft: #2f2412;
+  --c-key: #6f9bff;
+  --c-url: #2cc4dc;
+  --c-app: #a78bfa;
+  --c-ai: #f472b6;
+  --c-tool: #fb923c;
+  --shadow: none;
+  --shadow-lg: 0 12px 32px -8px rgba(0, 0, 0, 0.6);
+  --mica: #0b0d11;
+  --mica-a: rgba(44, 74, 128, 0.34);
+  --mica-b: rgba(86, 50, 108, 0.26);
+  --subtle: rgba(255, 255, 255, 0.055);
+  --subtle-2: rgba(255, 255, 255, 0.095);
+  --grid: rgba(255, 255, 255, 0.025);
+  --grid-2: rgba(255, 255, 255, 0.05);
+  --glass: rgba(15, 17, 21, 0.72);
+}
+
+/* ---------- 映射到 VitePress 变量 ---------- */
+:root,
+.dark {
+  --vp-font-family-base: var(--sans);
+  --vp-font-family-mono: var(--mono);
+
+  --vp-c-bg: var(--bg);
+  --vp-c-bg-alt: var(--surface-2);
+  --vp-c-bg-elv: var(--surface);
+  --vp-c-bg-soft: var(--surface-2);
+
+  --vp-c-text-1: var(--text);
+  --vp-c-text-2: var(--text-2);
+  --vp-c-text-3: var(--text-3);
+
+  --vp-c-divider: var(--line);
+  --vp-c-border: var(--line-strong);
+  --vp-c-gutter: var(--line);
+
+  --vp-c-brand-1: var(--accent);
+  --vp-c-brand-2: color-mix(in srgb, var(--accent) 88%, #000);
+  --vp-c-brand-3: var(--accent);
+  --vp-c-brand-soft: var(--accent-soft);
+
+  --vp-c-default-soft: var(--subtle);
+  --vp-c-tip-1: var(--accent);
+  --vp-c-tip-soft: var(--accent-soft);
+  --vp-c-warning-1: var(--warn);
+  --vp-c-warning-soft: var(--warn-soft);
+  --vp-c-danger-1: var(--danger);
+  --vp-c-danger-soft: var(--danger-soft);
+
+  --vp-button-brand-bg: var(--accent);
+  --vp-button-brand-border: var(--accent);
+  --vp-button-brand-text: var(--on-accent);
+  --vp-button-brand-hover-bg: color-mix(in srgb, var(--accent) 92%, #fff);
+  --vp-button-brand-hover-border: var(--accent);
+  --vp-button-brand-hover-text: var(--on-accent);
+
+  --vp-code-bg: var(--subtle);
+  --vp-code-color: var(--text);
+  --vp-code-block-bg: var(--surface-2);
+
+  --vp-nav-bg-color: var(--glass);
+  --vp-nav-screen-bg-color: var(--mica);
+  --vp-sidebar-bg-color: transparent;
+  --vp-local-nav-bg-color: var(--glass);
+
+  --vp-custom-block-font-size: 14px;
+  --vp-custom-block-tip-bg: var(--accent-soft);
+  --vp-custom-block-tip-border: var(--accent-line);
+  --vp-custom-block-tip-code-bg: var(--surface);
+  --vp-custom-block-info-bg: var(--surface);
+  --vp-custom-block-info-border: var(--line);
+  --vp-custom-block-warning-bg: var(--warn-soft);
+  --vp-custom-block-warning-border: color-mix(in srgb, var(--warn) 35%, var(--line));
+  --vp-custom-block-warning-code-bg: var(--surface);
+  --vp-custom-block-danger-bg: var(--danger-soft);
+  --vp-custom-block-danger-border: color-mix(in srgb, var(--danger) 35%, var(--line));
+  --vp-custom-block-danger-code-bg: var(--surface);
+
+  --vp-home-hero-name-color: var(--text);
+  --vp-sidebar-width: 264px;
+}
+
+/* ---------- 旧令牌（纸墨风）兼容别名 ----------
+   diagrams/*.vue 还在引用。配图全部迁移到新令牌后删除这一段。 */
+:root,
+.dark {
+  --ng-ink: var(--text);
+  --ng-paper: var(--surface-2);
+  --ng-accent: var(--accent);
+  --ng-muted: var(--text-2);
+  --ng-rule: var(--line-strong);
+  --ng-hand: var(--hand);
+  --ng-zh-hand: var(--hand-zh);
+}
