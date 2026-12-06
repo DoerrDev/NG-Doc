@@ -1,5 +1,5 @@
 <template>
-  <figure class="ng-fig">
+  <figure class="ng-fig" data-animated>
     <svg viewBox="0 0 640 250" role="img" aria-label="贴图操作：滚轮缩放，单按 Ctrl 折叠成小块再恢复，空格打开编辑工具栏">
       <rect class="desk" x="10" y="10" width="620" height="200" rx="6" />
       <rect class="doc" x="40" y="34" width="250" height="150" />
@@ -8,7 +8,7 @@
       <g class="pin-wrap">
         <g class="pin">
           <rect class="glow" x="-92" y="-56" width="184" height="112" rx="3" />
-          <rect class="img" x="-90" y="-54" width="180" height="108" />
+          <rect class="img" x="-90" y="-54" width="180" height="108" rx="6" />
           <path class="chart" d="M-70 30 L-40 4 L-10 16 L22 -20 L60 -8" />
           <circle class="dot" cx="22" cy="-20" r="4" />
           <rect class="ann" x="6" y="-36" width="34" height="30" rx="2" />
@@ -22,34 +22,36 @@
 
       <g class="caps">
         <text class="cap c1" x="320" y="236" text-anchor="middle">滚轮：以鼠标为中心缩放</text>
-        <text class="cap c2" x="320" y="236" text-anchor="middle">单按 Ctrl：折叠成 64 × 64 的小块</text>
-        <text class="cap c3" x="320" y="236" text-anchor="middle">再按 Ctrl：恢复</text>
-        <text class="cap c4" x="320" y="236" text-anchor="middle">空格：打开编辑工具栏（Esc 完成）</text>
+        <text class="cap c2" x="320" y="236" text-anchor="middle">单按 <tspan class="key">Ctrl</tspan>：折叠成 <tspan class="key">64 × 64</tspan> 的小块</text>
+        <text class="cap c3" x="320" y="236" text-anchor="middle">再按 <tspan class="key">Ctrl</tspan>：恢复</text>
+        <text class="cap c4" x="320" y="236" text-anchor="middle">空格：打开编辑工具栏（<tspan class="key">Esc</tspan> 完成）</text>
       </g>
     </svg>
+    <figcaption>贴图支持滚轮缩放、按 Ctrl 折叠与恢复，以及按空格打开编辑工具栏。</figcaption>
   </figure>
 </template>
 
 <style scoped>
-.desk { fill: #fbfaf6; stroke: var(--ng-ink); stroke-width: 1.8; }
-.doc { fill: #fff; stroke: var(--ng-rule); stroke-width: 1.2; }
-.txt { fill: #e6e1d6; }
+.desk { fill: var(--surface-2); stroke: var(--line-strong); }
+.doc { fill: var(--surface); stroke: var(--line-strong); }
+.txt { fill: var(--subtle); }
 .pin-wrap { transform: translate(450px, 104px); }
-.pin { animation: pin 10s ease-in-out infinite; }
-.glow { fill: none; stroke: #8fd3ff; stroke-width: 4; opacity: .7; }
-.img { fill: #fff; stroke: var(--ng-ink); stroke-width: 1.5; filter: drop-shadow(0 4px 6px rgba(0,0,0,.18)); }
-.chart { fill: none; stroke: #4d4dff; stroke-width: 3; stroke-linejoin: round; }
-.dot { fill: #4d4dff; }
-.ann { fill: none; stroke: #e0312b; stroke-width: 2.4; }
-.zoom { font: 700 12px ui-monospace, Consolas, monospace; fill: #fff; paint-order: stroke; stroke: var(--ng-ink); stroke-width: 8px; stroke-linejoin: round; opacity: 0; animation: zoom 10s ease infinite; }
-.bar rect { fill: var(--ng-ink); }
-.bar circle { fill: #fff; opacity: .85; }
-.bar { opacity: 0; animation: bar 10s ease infinite; }
-.cap { font: 17px var(--ng-zh-hand); fill: var(--ng-ink); opacity: 0; }
-.c1 { animation: c1 10s ease infinite; }
-.c2 { animation: c2 10s ease infinite; }
-.c3 { animation: c3 10s ease infinite; }
-.c4 { animation: c4 10s ease infinite; }
+.pin { animation: pin var(--diagram-loop) ease-in-out infinite; }
+.glow { fill: none; stroke: var(--c-tool); stroke-width: 2; opacity: .65; }
+.img { fill: var(--surface); stroke: var(--line-strong); }
+.chart { fill: none; stroke: var(--c-tool); stroke-width: 3; stroke-linejoin: round; }
+.dot { fill: var(--c-tool); }
+.ann { fill: none; stroke: var(--danger); stroke-width: 2.4; }
+.zoom { font: 700 12px var(--mono); fill: var(--text); paint-order: stroke; stroke: var(--surface); stroke-width: 8px; stroke-linejoin: round; opacity: 0; animation: zoom var(--diagram-loop) ease infinite; }
+.bar rect { fill: var(--surface); stroke: var(--line-strong); }
+.bar circle { fill: var(--c-tool); opacity: .85; }
+.bar { opacity: 0; animation: bar var(--diagram-loop) ease infinite; }
+.key { font-family: var(--mono); }
+.cap { font: 17px var(--sans); fill: var(--text); opacity: 0; }
+.c1 { animation: c1 var(--diagram-loop) ease infinite; }
+.c2 { animation: c2 var(--diagram-loop) ease infinite; }
+.c3 { animation: c3 var(--diagram-loop) ease infinite; }
+.c4 { animation: c4 var(--diagram-loop) ease infinite; }
 @keyframes pin {
   0%, 4% { transform: scale(1); }
   14%, 22% { transform: scale(1.25); }
@@ -63,4 +65,5 @@
 @keyframes c2 { 0%, 30% { opacity: 0; } 33%, 50% { opacity: 1; } 53%, 100% { opacity: 0; } }
 @keyframes c3 { 0%, 53% { opacity: 0; } 56%, 68% { opacity: 1; } 71%, 100% { opacity: 0; } }
 @keyframes c4 { 0%, 71% { opacity: 0; } 74%, 94% { opacity: 1; } 97%, 100% { opacity: 0; } }
+.ng-fig { --diagram-loop: 7s; --diagram-pause: -5.8s; }
 </style>

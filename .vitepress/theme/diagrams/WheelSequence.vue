@@ -1,6 +1,6 @@
 <template>
   <figure class="ng-fig">
-    <svg viewBox="0 0 640 186" role="img" aria-label="滚轮只记录方向变化：上上上下下会被记录为先上后下两步">
+    <svg viewBox="0 0 640 186" role="img" aria-label="滚轮只记录方向变化：上上上上下下下会被记录为先上后下两步">
       <text class="lbl" x="20" y="44">实际滚动</text>
       <g v-for="(d, i) in ticks" :key="i" class="tick" :class="{ dup: d.dup }" :style="{ animationDelay: `${i * 0.35}s` }">
         <g :transform="`translate(${130 + i * 62} 22)`">
@@ -16,9 +16,10 @@
       <g class="result">
         <g transform="translate(223 100)"><rect width="46" height="34" rx="6" /><text x="23" y="24">↑</text></g>
         <g transform="translate(440 100)"><rect width="46" height="34" rx="6" /><text x="23" y="24">↓</text></g>
-        <text class="note" x="340" y="172">同方向连续滚多格只算一次，方向反转才多记一步</text>
+        <text class="note" x="340" y="172">同方向连续滚多格只算一次</text>
       </g>
     </svg>
+    <figcaption>滚轮每次改换方向时才记下新的一步。</figcaption>
   </figure>
 </template>
 
@@ -30,16 +31,16 @@ const ticks = [
 </script>
 
 <style scoped>
-.lbl { font: 700 15px var(--vp-font-family-base); fill: var(--ng-ink); }
-rect { fill: #fbfaf6; stroke: var(--ng-ink); stroke-width: 1.8; }
-text { font: 700 20px var(--vp-font-family-base); fill: var(--ng-ink); text-anchor: middle; }
+.lbl { font: 700 15px var(--sans); fill: var(--text); }
+rect { fill: var(--surface-2); stroke: var(--line-strong); }
+text { font: 700 20px var(--mono); fill: var(--text); text-anchor: middle; }
 .lbl { text-anchor: start; }
-.note { font: 15px var(--ng-zh-hand); fill: var(--ng-muted); text-anchor: middle; }
+.note { font: 15px var(--sans); fill: var(--text-2); text-anchor: middle; }
 .tick { opacity: 0; animation: tick 7s ease infinite; }
 .tick.dup { animation-name: tick-dup; }
-.brace { fill: none; stroke: var(--ng-rule); stroke-width: 1.5; opacity: 0; animation: result 7s ease infinite; }
+.brace { fill: none; stroke: var(--line-strong); stroke-width: 1.5; opacity: 0; animation: result 7s ease infinite; }
 .result { opacity: 0; animation: result 7s ease infinite; }
-.result rect { fill: #e8e8ff; stroke: #4d4dff; }
+.result rect { fill: var(--accent-soft); stroke: var(--accent-line); }
 @keyframes tick {
   0% { opacity: 0; transform: translateY(-6px); }
   6%, 88% { opacity: 1; transform: none; }
@@ -52,8 +53,12 @@ text { font: 700 20px var(--vp-font-family-base); fill: var(--ng-ink); text-anch
   96%, 100% { opacity: 0; }
 }
 @keyframes result {
-  0%, 50% { opacity: 0; }
-  58%, 88% { opacity: 1; }
+  0%, 36% { opacity: 0; }
+  42%, 88% { opacity: 1; }
   96%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tick, .brace, .result { animation: none !important; opacity: 1; }
+  .tick.dup { opacity: .45; }
 }
 </style>

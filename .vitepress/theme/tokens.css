@@ -150,16 +150,3 @@
   --vp-home-hero-name-color: var(--text);
   --vp-sidebar-width: 264px;
 }
-
-/* ---------- 旧令牌（纸墨风）兼容别名 ----------
-   diagrams/*.vue 还在引用。配图全部迁移到新令牌后删除这一段。 */
-:root,
-.dark {
-  --ng-ink: var(--text);
-  --ng-paper: var(--surface-2);
-  --ng-accent: var(--accent);
-  --ng-muted: var(--text-2);
-  --ng-rule: var(--line-strong);
-  --ng-hand: var(--hand);
-  --ng-zh-hand: var(--hand-zh);
-}
