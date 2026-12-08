@@ -25,9 +25,21 @@ export function humanize(pts: [number, number][], seed = 1): [number, number][] 
 
 interface Box { x: number; y: number; w: number; h: number }
 interface Timed { x: number; y: number; dt: number }
+interface Timing { min: number; max: number; cornerSlowdown: number }
 
-/** 把归一化路径放进像素方框，按「起手慢、中间快、收尾慢」给每个点排时间。speed 是平均速度（px/ms） */
-function layout(norm: [number, number][], box: Box, speed: number): Timed[] {
+/** 取前后约 18px 的方向，让急转弯前后都有一小段减速。 */
+function turnAt(points: number[][], i: number) {
+  const a = points[Math.max(0, i - 6)]
+  const p = points[i]
+  const b = points[Math.min(points.length - 1, i + 6)]
+  const ax = p[0] - a[0], ay = p[1] - a[1]
+  const bx = b[0] - p[0], by = b[1] - p[1]
+  const length = Math.hypot(ax, ay) * Math.hypot(bx, by)
+  return length ? Math.max(0, 1 - (ax * bx + ay * by) / length) : 0
+}
+
+/** 把归一化路径放进像素方框，按「起笔慢、行笔快、收笔慢」给每个点排时间。speed 的单位是 px/ms。 */
+function layout(norm: [number, number][], box: Box, speed: number, timing: Timing): Timed[] {
   const raw = norm.map(([x, y]) => [box.x + x * box.w, box.y + y * box.h])
   const dense: number[][] = []
   for (let i = 0; i < raw.length - 1; i++) {
@@ -38,15 +50,25 @@ function layout(norm: [number, number][], box: Box, speed: number): Timed[] {
   dense.push(raw[raw.length - 1])
   let len = 0
   const acc = [0]
-  for (let i = 1; i < dense.length; i++) acc.push((len += Math.hypot(dense[i][0] - dense[i - 1][0], dense[i][1] - dense[i - 1][1])))
-  // 接近真人画手势的速度：短手势至少 0.7 秒，长手势最多 1.8 秒
-  const dur = Math.max(700, Math.min(1800, len / speed))
+  for (let i = 1; i < dense.length; i++) {
+    const distance = Math.hypot(dense[i][0] - dense[i - 1][0], dense[i][1] - dense[i - 1][1])
+    const turn = timing.cornerSlowdown ? turnAt(dense, i - 1) : 0
+    len += distance * (1 + turn * timing.cornerSlowdown)
+    acc.push(len)
+  }
+  const dur = Math.max(timing.min, Math.min(timing.max, len / speed))
   return dense.map(([x, y], i) => {
-    const s = len ? acc[i] / len : 0
-    // 反解 ease-in-out：位置 s(t) = t - sin(2πt)/2π
-    let t = s
-    for (let k = 0; k < 6; k++) t -= (t - Math.sin(2 * Math.PI * t) / (2 * Math.PI) - s) / (1 - Math.cos(2 * Math.PI * t) + 1e-3)
-    return { x, y, dt: Math.max(0, Math.min(1, t)) * dur }
+    if (i === 0 || !len) return { x, y, dt: 0 }
+    if (i === dense.length - 1) return { x, y, dt: dur }
+    const s = acc[i] / len
+    // 二分反解缓动曲线，确保时间戳随路径单调递增。
+    let lo = 0, hi = 1
+    for (let k = 0; k < 16; k++) {
+      const mid = (lo + hi) / 2
+      if (mid * mid * (3 - 2 * mid) < s) lo = mid
+      else hi = mid
+    }
+    return { x, y, dt: (lo + hi) / 2 * dur }
   })
 }
 
@@ -62,6 +84,7 @@ export interface StageOptions {
   /** 自动演示的手势方框占短边的比例 */
   size?: number
   speed?: number
+  timing?: Timing
   startIndex?: number
   gestures?: Gesture[]
   onHit?: (g: Gesture, stage: TrailStage) => void
@@ -91,7 +114,7 @@ export class TrailStage {
   constructor(canvas: HTMLCanvasElement, opt: StageOptions) {
     this.cv = canvas
     this.ctx = canvas.getContext('2d')!
-    this.opt = { autoplay: true, interactive: false, gap: 1100, size: 0.6, speed: 0.42, gestures: GESTURES, ...opt }
+    this.opt = { autoplay: true, interactive: false, gap: 1100, size: 0.6, speed: 0.42, timing: { min: 700, max: 1800, cornerSlowdown: 0 }, gestures: GESTURES, ...opt }
     this.style = this.toStyle(opt.trail)
     this.gi = opt.startIndex ?? 0
     this.idleSince = performance.now() - this.opt.gap + 400
@@ -140,7 +163,7 @@ export class TrailStage {
   }
 
   private start(g: Gesture, box: Box, cb?: (g: Gesture) => void) {
-    const pts = layout(humanize(g.pts, this.gi * 7 + 3), box, this.opt.speed)
+    const pts = layout(humanize(g.pts, this.gi * 7 + 3), box, this.opt.speed, this.opt.timing)
     const now = performance.now()
     const stroke: Live = { points: [], down: true, end: 0, style: this.style }
     this.stack.begin(stroke, now, this.reduced)

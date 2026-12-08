@@ -91,7 +91,7 @@ const SCENES: Record<FeatureId, SceneDef> = {
     },
   },
   ai: {
-    trail: { brush: 'neon', color: '#ff4fd8', accent: '#ffffff', width: 5 },
+    trail: { brush: 'tube', color: '#ff4fd8', accent: '#ffffff', width: 5 },
     light: { color: '#d62fb0', accent: '#ff8be6' },
     html: () =>
       win('Messages', `<div class="msg"><i></i><div><p class="en"><mark class="sel">Where is the nearest subway station?</mark></p>${sk(60)}</div></div>${sk(50, 34)}`) +
@@ -117,7 +117,7 @@ const SCENES: Record<FeatureId, SceneDef> = {
     },
   },
   screenshot: {
-    trail: { brush: 'flow', color: '#fb923c', accent: '#ffe0a0', width: 5 },
+    trail: { brush: 'fiber', color: '#fb923c', accent: '#ffe0a0', width: 5 },
     light: { color: '#e8711a', accent: '#f4b400' },
     html: () =>
       win('销售报表.xlsx', `${sk(30)}${chart()}${sk(80, 66)}`, 'wide') +

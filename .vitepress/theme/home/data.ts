@@ -1,5 +1,5 @@
 // 首页数据：皮肤（取自应用 src/skins/presets.ts）、笔刷目录（取自 src/skins/prompt.ts）、演示手势、功能文案。
-import type { BrushId } from './brushes'
+import { BRUSH_IDS, type BrushId } from './brushes'
 
 export interface TrailSpec {
   brush: BrushId
@@ -38,17 +38,17 @@ export const SKINS: Skin[] = [
     hint: { bg: '#ffffffee', fg: '#1b1f27', border: '#d4d8df', font: 'inherit' },
   },
   {
-    id: 'paper', name: '纸墨', en: 'Paper', brushName: '飞白', desc: '米白纸面配赭石墨色，提示用衬线字。',
+    id: 'paper', name: '纸墨', en: 'Paper', brushName: '毛笔', desc: '米白纸面配赭石墨色，提示用衬线字。',
     t: { bg: '#f6f1e7', surface: '#fffcf5', surface2: '#f9f4ea', line: '#e6dccb', text: '#2b2620', text2: '#6b5f50', text3: '#a39684', accent: '#b5532f', accentSoft: '#f6e4d8', onAccent: '#fff', micaA: 'rgba(214,170,120,.35)', micaB: 'rgba(190,150,110,.28)', r: '4px' },
     c: C_LIGHT,
-    trail: { brush: 'ink', color: '#934b33', width: 4 },
+    trail: { brush: 'brush', color: '#934b33', width: 4 },
     hint: { bg: '#fff8e9', fg: '#30251b', border: '#cdbda6', font: SERIF },
   },
   {
-    id: 'sakura', name: '樱', en: 'Sakura', brushName: '落樱', desc: '粉白花瓣，背景里有缓缓上浮的气泡。',
+    id: 'sakura', name: '樱', en: 'Sakura', brushName: '樱枝', desc: '粉白花瓣，背景里有缓缓上浮的气泡。',
     t: { bg: '#fbf3f5', surface: '#ffffff', surface2: '#fdf7f9', line: '#f1dde4', text: '#2d1f25', text2: '#7a5866', text3: '#b394a1', accent: '#e0577f', accentSoft: '#fde6ee', onAccent: '#fff', micaA: 'rgba(244,170,196,.45)', micaB: 'rgba(210,180,240,.35)', r: '12px' },
     c: C_LIGHT,
-    trail: { brush: 'petal', color: '#e0577f', accent: '#ffe3a4', width: 4 },
+    trail: { brush: 'branch', color: '#e0577f', accent: '#ffe3a4', width: 4 },
     hint: { bg: '#fffffff0', fg: '#2d1f25', border: '#f4b5c9', font: 'inherit' },
   },
   {
@@ -59,17 +59,17 @@ export const SKINS: Skin[] = [
     hint: { bg: '#18221df0', fg: '#e3ece6', border: '#2f6a4c', font: 'inherit' },
   },
   {
-    id: 'neon', name: '霓虹', en: 'Neon', brushName: '霓虹灯管', desc: '赛博夜景，点击有涟漪，背景飘着粒子。',
+    id: 'neon', name: '霓虹', en: 'Neon', brushName: '霓虹', desc: '赛博夜景，点击有涟漪，背景飘着粒子。',
     t: { bg: '#0b0a14', surface: '#13111f', surface2: '#181528', line: '#2a2444', text: '#ecebff', text2: '#a8a4d6', text3: '#6c679a', accent: '#00e0d0', accentSoft: '#0f2c35', onAccent: '#05121a', micaA: 'rgba(0,200,210,.2)', micaB: 'rgba(255,60,200,.18)', r: '8px' },
     c: { ...C_DARK, ai: '#ff4fd8', key: '#7c6cff' },
-    trail: { brush: 'neon', color: '#00e0d0', accent: '#ffffff', width: 4 },
+    trail: { brush: 'tube', color: '#00e0d0', accent: '#ffffff', width: 4 },
     hint: { bg: '#141024', fg: '#ecebff', border: '#00e0d0', font: 'inherit' },
   },
   {
     id: 'kintsugi', name: '金缮', en: 'Kintsugi', brushName: '流光', desc: '黑釉与金线，金线只出现在被修补的地方。',
     t: { bg: '#151614', surface: '#1c1d1a', surface2: '#222320', line: '#2f302b', text: '#ece8dc', text2: '#aaa698', text3: '#7d7a6b', accent: '#d8b255', accentSoft: '#2c2714', onAccent: '#1b1505', micaA: 'rgba(216,178,85,.13)', micaB: 'rgba(70,96,84,.2)', r: '6px' },
     c: C_DARK,
-    trail: { brush: 'flow', color: '#b8891a', accent: '#fff0bd', width: 4, lifetime: 900 },
+    trail: { brush: 'fiber', color: '#b8891a', accent: '#fff0bd', width: 4, lifetime: 900 },
     hint: { bg: '#1c1d1aee', fg: '#f3e6bd', border: '#b8891a', font: SERIF },
   },
   {
@@ -98,34 +98,54 @@ export function skinStyle(s: Skin): Record<string, string> {
   }
 }
 
-/** 首屏笔刷栏：深色底上好看的顺序；墨色类笔刷换成亮色 */
-/** light：浅色页面用的 [主色, 高光]（深色版的白色高光在浅底上看不见） */
-export const HERO_BRUSHES: { id: BrushId; name: string; desc: string; color: string; accent: string; light: [string, string] }[] = [
-  { id: 'comet', name: '彗星', desc: '尾部随时间收细，亮点追随笔尖', color: '#6f9bff', accent: '#ffffff', light: ['#2f6fec', '#7aa5ff'] },
-  { id: 'petal', name: '落樱', desc: '五瓣小花沿轨迹绽开、缓缓飘落', color: '#ff7aa2', accent: '#ffe3a4', light: ['#e0457a', '#f2a33a'] },
-  { id: 'lightning', name: '电弧', desc: '不断重新放电，随机分叉', color: '#8f7bff', accent: '#ffffff', light: ['#6a4cf0', '#a78bfa'] },
-  { id: 'neon', name: '霓虹灯管', desc: '多层光晕包着灯芯，偶尔抖闪', color: '#00e0d0', accent: '#ffffff', light: ['#00a99c', '#2cc4dc'] },
-  { id: 'flow', name: '流光', desc: '双色沿线流动，亮光往复扫过', color: '#e0b040', accent: '#fff0bd', light: ['#c8901a', '#e8711a'] },
-  { id: 'lightpaint', name: '光绘', desc: '五根光丝，像长曝光照片', color: '#ff4b33', accent: '#ffd9a0', light: ['#e8351c', '#f29a2e'] },
-  { id: 'vine', name: '藤蔓', desc: '长出叶片、卷须，偶尔开花', color: '#6fd08c', accent: '#ff9ec7', light: ['#2f9e55', '#e0457a'] },
-  { id: 'firefly', name: '萤火', desc: '明灭的萤火虫从路径上飞出', color: '#9be37a', accent: '#fffbe0', light: ['#4c9e2c', '#c8a21a'] },
-  { id: 'flame', name: '火焰', desc: '一路燃起摇曳的火舌', color: '#ff5a1f', accent: '#ffd36b', light: ['#e8481a', '#f2a33a'] },
-  { id: 'ember', name: '余烬', desc: '火线带出上浮的火星', color: '#ff6a2b', accent: '#ffd36b', light: ['#e0521f', '#f2a33a'] },
-  { id: 'stars', name: '星尘', desc: '细金线散出四角星芒', color: '#d8b255', accent: '#ffe9a8', light: ['#b8892a', '#e0b040'] },
-  { id: 'ribbon', name: '丝带', desc: '缓缓翻转的立体丝带', color: '#e0577f', accent: '#ffd27f', light: ['#d23f6c', '#e89a2e'] },
-  { id: 'pearl', name: '珠链', desc: '大小珍珠交替串起', color: '#e8d9c4', accent: '#ffffff', light: ['#a08a6a', '#c8b08a'] },
-  { id: 'ripple', name: '水波', desc: '经过后留下扩散的圆环', color: '#2cc4dc', accent: '#ffffff', light: ['#0e9ab3', '#5b8ff9'] },
-  { id: 'laser', name: '激光扫描', desc: '虚线、刻度、准星和坐标读数', color: '#3cffa0', accent: '#ffffff', light: ['#119b5c', '#2f6fec'] },
-  { id: 'pixel', name: '像素', desc: '落在像素格上，三色轮替', color: '#4f7bff', accent: '#ffe14f', light: ['#3b63e8', '#e8a800'] },
-  { id: 'dust', name: '流沙', desc: '松手后碎成沙粒被风吹走', color: '#e0a85a', accent: '#fff3d6', light: ['#b77a2e', '#d8a85a'] },
-  { id: 'bubble', name: '气泡', desc: '上浮摇摆并破裂的泡泡', color: '#5ab8ff', accent: '#ffffff', light: ['#2a8ae0', '#7ab8f5'] },
-  { id: 'echo', name: '残影', desc: '两道逐层变淡的错位弧线', color: '#ff4fd8', accent: '#ffffff', light: ['#d22fb0', '#8f5bff'] },
-  { id: 'blade', name: '银刃', desc: '中段宽两端收尖，带内侧锋线', color: '#9fb4d8', accent: '#f4f8ff', light: ['#4f6488', '#8a9cc0'] },
-  { id: 'smoke', name: '烟雾', desc: '一缕缕上升膨胀的轻烟', color: '#b8c0d0', accent: '#ffffff', light: ['#6b7488', '#9aa3b5'] },
-  { id: 'inkbleed', name: '墨晕', desc: '水彩般向外晕开的色块', color: '#5b8ff9', accent: '#c8d8ff', light: ['#2f6fec', '#7aa5ff'] },
-  { id: 'sketch', name: '素描', desc: '抖动的铅笔线加斜向排线', color: '#cfd8e8', accent: '#9fb6d8', light: ['#4a5568', '#7b8aa3'] },
-  { id: 'ink', name: '飞白', desc: '几道墨丝随转折起伏，留出飞白', color: '#e9e4da', accent: '#ffffff', light: ['#2a2622', '#6b6358'] },
-]
+/** 浅色和深色页面使用不同配色，笔刷名称与桌面版一致。 */
+const HERO_BRUSH_INFO: Record<BrushId, {
+  name: string
+  desc: string
+  color: string
+  accent: string
+  light: [string, string]
+}> = {
+  solid: { name: '实线', desc: '普通实线', color: '#79a9ff', accent: '#b7d3ff', light: ['#295eb7', '#7399e3'] },
+  comet: { name: '彗星', desc: '发光的彗核带着逐渐收细的尾迹', color: '#6f9bff', accent: '#ffffff', light: ['#2f6fec', '#7aa5ff'] },
+  blade: { name: '刀光', desc: '月牙刀刃，松手后锋口扫过一道白光', color: '#9fb4d8', accent: '#f4f8ff', light: ['#4f6488', '#8a9cc0'] },
+  branch: { name: '樱枝', desc: '枝条开出樱花，松手后花瓣飘落', color: '#ff7aa2', accent: '#ffe3a4', light: ['#e0457a', '#f2a33a'] },
+  petalstorm: { name: '花吹雪', desc: '樱花瓣顺着划动方向翻飞', color: '#f697ce', accent: '#ffe3a4', light: ['#ac4278', '#d88627'] },
+  brush: { name: '毛笔', desc: '笔速改变墨线粗细，收笔带锋', color: '#eadfcf', accent: '#fff0d9', light: ['#47372f', '#8d6654'] },
+  wash: { name: '晕染', desc: '墨线沿纸纹渐渐晕开', color: '#beafd9', accent: '#eee0ff', light: ['#604e81', '#9b75ba'] },
+  nib: { name: '硬笔', desc: '斜切笔尖写出横细竖粗的笔画', color: '#b5d8ff', accent: '#e2f4ff', light: ['#274981', '#627db1'] },
+  drybrush: { name: '飞白', desc: '干笔鬃丝留下断续的飞白', color: '#e9e4da', accent: '#ffffff', light: ['#2a2622', '#6b6358'] },
+  ember: { name: '余烬', desc: '笔迹逐渐冷却，火星上浮熄灭', color: '#ff6a2b', accent: '#ffd36b', light: ['#e0521f', '#f2a33a'] },
+  lightning: { name: '电弧', desc: '电弧分叉放电，笔尖闪烁', color: '#8f7bff', accent: '#ffffff', light: ['#6a4cf0', '#a78bfa'] },
+  echo: { name: '残影', desc: '两道错位残影追随主线', color: '#ff4fd8', accent: '#ffffff', light: ['#d22fb0', '#8f5bff'] },
+  wake: { name: '航迹', desc: '划出向两侧散开的尾浪', color: '#2cc4dc', accent: '#ffffff', light: ['#0e9ab3', '#5b8ff9'] },
+  galaxy: { name: '星河', desc: '星尘汇成光带，再慢慢散开', color: '#d8b255', accent: '#ffe9a8', light: ['#b8892a', '#e0b040'] },
+  constellation: { name: '星座', desc: '亮星沿笔迹点亮，连成星座', color: '#cfd8ff', accent: '#f2c94c', light: ['#455c9e', '#ae740f'] },
+  tube: { name: '霓虹', desc: '玻璃灯管在通电与断电时闪烁', color: '#00e0d0', accent: '#ffffff', light: ['#00a99c', '#2cc4dc'] },
+  dual: { name: '双管霓虹', desc: '两根平行灯管沿笔迹依次点亮', color: '#ff81d9', accent: '#38ebda', light: ['#aa2478', '#138e84'] },
+  fiber: { name: '流光', desc: '缠绕的光纤把亮光送向笔尖', color: '#e0b040', accent: '#fff0bd', light: ['#c8901a', '#e8711a'] },
+  aurora: { name: '极光', desc: '色彩渐变的光幕轻轻起伏', color: '#5ef2b0', accent: '#b07cff', light: ['#137658', '#8547ad'] },
+  cutter: { name: '激光', desc: '白热笔尖喷出火花，切口逐渐冷却', color: '#3cffa0', accent: '#ffffff', light: ['#119b5c', '#2f6fec'] },
+  holo: { name: '全息', desc: '扫描线、色差和断续的故障切片', color: '#3fe0ff', accent: '#ff4f9a', light: ['#007b9d', '#c73e7e'] },
+  pixel: { name: '像素', desc: '笔迹落在像素格上，三色交替', color: '#4f7bff', accent: '#ffe14f', light: ['#3b63e8', '#e8a800'] },
+  blocks: { name: '积木', desc: '立体方块弹出，松手后逐个掉落', color: '#4fc3ff', accent: '#ffe14f', light: ['#276eb8', '#b27a14'] },
+  ribbon: { name: '丝带', desc: '翻转的丝带交替露出两面', color: '#e0577f', accent: '#ffd27f', light: ['#d23f6c', '#e89a2e'] },
+  lightpaint: { name: '光绘', desc: '发光的长曝光轨迹绕着三股光丝', color: '#ff4b33', accent: '#ffd9a0', light: ['#e8351c', '#f29a2e'] },
+  inkbleed: { name: '水彩', desc: '水彩色块随颜料颗粒向外晕开', color: '#5b8ff9', accent: '#c8d8ff', light: ['#2f6fec', '#7aa5ff'] },
+  sketch: { name: '素描', desc: '抖动的铅笔细线配斜向排线', color: '#cfd8e8', accent: '#9fb6d8', light: ['#4a5568', '#7b8aa3'] },
+  dust: { name: '流沙', desc: '松手后笔迹化成细沙，向外吹散', color: '#e0a85a', accent: '#fff3d6', light: ['#b77a2e', '#d8a85a'] },
+  vine: { name: '藤蔓', desc: '茎上长出叶片、卷须和小花', color: '#6fd08c', accent: '#ff9ec7', light: ['#2f9e55', '#e0457a'] },
+  firefly: { name: '萤火', desc: '明灭的萤火虫从笔迹上飞出', color: '#9be37a', accent: '#fffbe0', light: ['#4c9e2c', '#c8a21a'] },
+  flame: { name: '火焰', desc: '笔迹燃起摇曳的火焰', color: '#ff5a1f', accent: '#ffd36b', light: ['#e8481a', '#f2a33a'] },
+  smoke: { name: '轻烟', desc: '一缕缕轻烟上浮散开', color: '#b8c0d0', accent: '#ffffff', light: ['#6b7488', '#9aa3b5'] },
+  bubble: { name: '气泡', desc: '气泡摇摆上浮，随后破裂', color: '#5ab8ff', accent: '#ffffff', light: ['#2a8ae0', '#7ab8f5'] },
+  raindrop: { name: '雨珠', desc: '笔尖带出水痕，松手后水珠下滑', color: '#a8d7ff', accent: '#ffffff', light: ['#4e8cae', '#77a8c7'] },
+  waterfilm: { name: '水膜', desc: '水膜收缩为水珠，较大的水珠向下滑', color: '#9de5e5', accent: '#ecffff', light: ['#438e9c', '#76aebb'] },
+}
+
+// 首屏从彗星开始演示，其余笔刷随绘制模块的目录顺序排列。
+export const HERO_BRUSHES = (['comet', ...BRUSH_IDS.filter((id) => id !== 'comet')] as const)
+  .map((id) => ({ id, ...HERO_BRUSH_INFO[id] }))
 
 /* ---------------- 演示手势：归一化坐标（0..1） ---------------- */
 export interface Gesture {

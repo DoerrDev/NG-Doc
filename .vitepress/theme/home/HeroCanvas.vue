@@ -12,8 +12,11 @@ const cv = ref<HTMLCanvasElement>()
 const chips = ref<HTMLElement>()
 const cur = ref(0)
 const locked = ref(false)
+const paused = ref(false)
+const reducedMotion = ref(false)
 let stage: TrailStage | undefined
 let timer = 0
+let stopMarquee: (() => void) | undefined
 const { isDark } = useData()
 
 // 当前笔刷在当前深浅色下的 [主色, 高光]。模板里的颜色两套都给、交给 CSS 按 .dark 选，
@@ -28,28 +31,89 @@ const trailOf = (i: number) => {
 }
 watch(isDark, () => stage?.setTrail(trailOf(cur.value)))
 
-function select(i: number, byUser = false) {
+function select(i: number) {
   cur.value = i
   stage?.setTrail(trailOf(i))
-  if (byUser) {
-    locked.value = true
-    ;(chips.value?.children[i] as HTMLElement | undefined)?.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' })
+}
+
+function choose(i: number) {
+  clearTimeout(timer)
+  locked.value = true
+  select(i)
+}
+
+function startMarquee(list: HTMLElement, group: HTMLElement) {
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const canHover = window.matchMedia('(hover: hover)')
+  const syncMotion = () => { reducedMotion.value = motion.matches }
+  syncMotion()
+  motion.addEventListener('change', syncMotion)
+
+  let visible = false
+  let interactUntil = 0
+  let last = 0
+  let fraction = 0
+  let frame = 0
+  const defer = () => { interactUntil = performance.now() + 1800 }
+  const tick = (now: number) => {
+    const elapsed = Math.min(now - last, 50)
+    last = now
+    const focused = document.activeElement
+    const keyboardFocus = focused && list.contains(focused) && focused.matches(':focus-visible')
+    const hovered = canHover.matches && list.matches(':hover')
+    if (!paused.value && !motion.matches && !hovered && !keyboardFocus && now >= interactUntil) {
+      const loopWidth = group.offsetWidth
+      if (loopWidth > 0) {
+        fraction += elapsed * 0.035
+        const step = Math.floor(fraction)
+        fraction -= step
+        if (step) list.scrollLeft = (list.scrollLeft + step) % loopWidth
+      }
+    }
+    if (visible) frame = requestAnimationFrame(tick)
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    cancelAnimationFrame(frame)
+    if (visible) {
+      last = performance.now()
+      frame = requestAnimationFrame(tick)
+    }
+  })
+  observer.observe(list)
+  list.addEventListener('pointerdown', defer)
+  list.addEventListener('pointerup', defer)
+  list.addEventListener('pointercancel', defer)
+  list.addEventListener('wheel', defer, { passive: true })
+  return () => {
+    observer.disconnect()
+    cancelAnimationFrame(frame)
+    motion.removeEventListener('change', syncMotion)
+    list.removeEventListener('pointerdown', defer)
+    list.removeEventListener('pointerup', defer)
+    list.removeEventListener('pointercancel', defer)
+    list.removeEventListener('wheel', defer)
   }
 }
 
 onMounted(() => {
   stage = new TrailStage(cv.value!, {
-    trail: trailOf(0), interactive: true, size: 0.72, gap: 1100, speed: 0.55,
+    trail: trailOf(0), interactive: true, size: 0.72, gap: 1700, speed: 0.31,
+    timing: { min: 1400, max: 3200, cornerSlowdown: 1.3 },
     onHit: (g, s) => {
       const p = s.lastPoint()
       showHint(hero.value!, g.key, g.name, p && { x: Math.min(Math.max(p.x, 120), s.w - 120), y: Math.min(p.y + 36, s.h - 170) })
       if (!locked.value) timer = window.setTimeout(() => select((cur.value + 1) % HERO_BRUSHES.length), 600)
     },
   })
+  const list = chips.value
+  const group = list?.querySelector<HTMLElement>('.brush-group')
+  if (list && group) stopMarquee = startMarquee(list, group)
 })
 
 onBeforeUnmount(() => {
   clearTimeout(timer)
+  stopMarquee?.()
   stage?.destroy()
 })
 </script>
@@ -64,7 +128,7 @@ onBeforeUnmount(() => {
         <em :style="{ '--g1': HERO_BRUSHES[cur].color, '--g2': HERO_BRUSHES[cur].accent, '--g1l': HERO_BRUSHES[cur].light[0], '--g2l': HERO_BRUSHES[cur].light[1] }">这一笔，也要好看。</em>
       </h1>
       <p class="lede">
-        按住右键画一段轨迹，就能关标签、开程序、截图，或把选中的文字交给 AI。轨迹画成彗星、落樱还是电弧，界面穿哪套皮肤，你自己挑。
+        按住右键画一段轨迹，就能关标签、开程序、截图，或把选中的文字交给 AI。轨迹画成彗星、樱枝还是电弧，界面穿哪套皮肤，你自己挑。
       </p>
       <div class="acts">
         <a class="btn pri" :href="site.releases">
@@ -76,21 +140,38 @@ onBeforeUnmount(() => {
     </div>
     <div class="tip">在空白处按住鼠标画一笔试试 · 软件里是按住 <kbd>右键</kbd></div>
     <div class="dock">
-      <div class="cur"><span>当前笔刷</span><b>{{ HERO_BRUSHES[cur].name }}</b></div>
+      <div class="cur"><span>{{ HERO_BRUSHES.length }} 款笔刷</span><b>{{ HERO_BRUSHES[cur].name }}</b></div>
       <div ref="chips" class="list" role="group" aria-label="选择笔刷">
-        <button
-          v-for="(b, i) in HERO_BRUSHES"
-          :key="b.id"
-          class="chip"
-          :style="{ '--cd': b.color, '--cl': b.light[0] }"
-          :title="b.desc"
-          :aria-pressed="i === cur"
-          @click="select(i, true)"
+        <div
+          v-for="copy in 2"
+          :key="copy"
+          class="brush-group"
+          :aria-hidden="copy === 2 ? 'true' : undefined"
         >
-          <i />{{ b.name }}
-        </button>
+          <button
+            v-for="(b, i) in HERO_BRUSHES"
+            :key="b.id"
+            class="chip"
+            type="button"
+            :tabindex="copy === 2 ? -1 : undefined"
+            :data-brush="b.id"
+            :style="{ '--cd': b.color, '--cl': b.light[0] }"
+            :title="b.desc"
+            :aria-pressed="i === cur"
+            @click="choose(i)"
+          >
+            <i />{{ b.name }}
+          </button>
+        </div>
       </div>
-      <div class="lock">{{ locked ? '已选定 · 画一笔看看' : '自动轮换中' }}</div>
+      <button
+        v-if="!reducedMotion"
+        class="scroll-control"
+        type="button"
+        :aria-label="paused ? '继续滚动笔刷' : '暂停滚动笔刷'"
+        :title="paused ? '继续滚动笔刷' : '暂停滚动笔刷'"
+        @click="paused = !paused"
+      ><span aria-hidden="true" :class="{ paused }" /></button>
     </div>
   </section>
 </template>
@@ -201,7 +282,8 @@ html.dark h1 em {
   z-index: 3;
   left: 50%;
   bottom: 28px;
-  display: flex;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
   align-items: center;
   gap: 12px;
   width: min(100% - 32px, 980px);
@@ -215,8 +297,9 @@ html.dark h1 em {
 }
 
 .cur {
-  flex: none;
-  min-width: 104px;
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 70px;
   color: var(--h-text-3);
   font-size: 12px;
 }
@@ -228,16 +311,25 @@ html.dark h1 em {
 }
 
 .list {
+  grid-column: 2;
+  grid-row: 1;
   display: flex;
-  gap: 6px;
-  padding: 0 12px;
+  padding-block: 4px;
   overflow-x: auto;
-  scrollbar-width: none;
-  mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+  scrollbar-width: thin;
+  scrollbar-color: var(--h-line) transparent;
+  overscroll-behavior-x: contain;
 }
 
-.list::-webkit-scrollbar {
-  display: none;
+.list:focus-within {
+  scroll-padding-inline: 4px;
+}
+
+.brush-group {
+  display: flex;
+  flex: none;
+  gap: 6px;
+  padding-inline-end: 6px;
 }
 
 .chip {
@@ -253,6 +345,7 @@ html.dark h1 em {
   background: var(--h-fill);
   color: var(--h-text-2);
   font-size: 13px;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -261,6 +354,7 @@ html.dark .chip {
 }
 
 .chip i {
+  flex: none;
   width: 10px;
   height: 10px;
   border-radius: 50%;
@@ -279,21 +373,46 @@ html.dark .chip {
   color: var(--h-text);
 }
 
-.lock {
-  flex: none;
-  padding-right: 8px;
-  color: var(--h-text-3);
-  font-size: 12px;
-  white-space: nowrap;
+.scroll-control {
+  grid-column: 3;
+  grid-row: 1;
+  display: grid;
+  width: 36px;
+  min-height: 36px;
+  place-items: center;
+  border: 1px solid var(--h-line);
+  border-radius: 10px;
+  background: var(--h-fill);
+  color: var(--h-text);
+  cursor: pointer;
+}
+
+.scroll-control:hover {
+  background: var(--h-fill-2);
+}
+
+.scroll-control span {
+  width: 9px;
+  height: 12px;
+  border-inline: 2px solid currentColor;
+}
+
+.scroll-control span.paused {
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  border-left: 9px solid currentColor;
+  border-right: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brush-group[aria-hidden='true'] { display: none; }
 }
 
 @media (max-width: 760px) {
-  .lock {
-    display: none;
-  }
-
-  .cur {
-    min-width: 76px;
+  .dock {
+    gap: 8px;
+    padding-left: 10px;
   }
 
   .tip {
