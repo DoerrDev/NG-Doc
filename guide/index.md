@@ -45,6 +45,7 @@ NextGestures 是一个常驻托盘的 Windows 鼠标手势工具。按住鼠标�
 - 想让同一个手势在不同软件里做不同的事：看[程序配置组](./profiles/apps)。
 - 想截图、贴图或录屏：看[区域截图](./actions/screenshot)、[贴图](./actions/pin)、[区域录屏](./actions/record)，这些功能装好就能用。
 - 想让 AI 帮你翻译、润色选中的文字：先在「AI 动作」页配置 AI 服务，见 [AI 动作：配置与使用](./ai/)。
+- 想更换界面配色、轨迹笔刷或安装自己的皮肤，见[皮肤与自定义皮肤](./settings/skins)。
 - 换电脑、分享或导入别人的手势：看[导入与导出配置](./profiles/import-export)。
 - 临时不想用手势：看[开关手势与快捷键](./settings/toggle)。
 - 遇到问题或有新想法：通过[快速反馈](./settings/feedback)直接发给开发者。

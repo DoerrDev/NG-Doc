@@ -65,6 +65,7 @@ export default defineConfig({
       ] },
       { text: '设置', items: [
         { text: '开关手势与快捷键', link: '/guide/settings/toggle' },
+        { text: '皮肤与自定义皮肤', link: '/guide/settings/skins' },
         { text: '轨迹与提示外观', link: '/guide/settings/appearance' },
         { text: '版本与更新', link: '/guide/settings/update' },
         { text: '快速反馈', link: '/guide/settings/feedback' },

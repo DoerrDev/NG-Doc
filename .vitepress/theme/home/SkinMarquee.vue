@@ -84,7 +84,7 @@ onBeforeUnmount(() => {
         <article class="card make" :aria-hidden="copy === 2 ? 'true' : undefined">
           <b>还不够？自己做一套</b>
           <span>皮肤就是一个 CSS 文件，<br>也可以描述想要的风格，让 AI 来写。</span>
-          <a :href="withBase('/guide/settings/appearance')" :tabindex="copy === 2 ? -1 : undefined">了解外观设置 →</a>
+          <a :href="withBase('/guide/settings/skins')" :tabindex="copy === 2 ? -1 : undefined">查看皮肤使用指南 →</a>
         </article>
       </template>
     </div>
