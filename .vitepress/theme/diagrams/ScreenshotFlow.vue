@@ -1,6 +1,6 @@
 <template>
   <figure class="ng-fig narrow" data-animated>
-    <svg viewBox="0 0 366 342" role="img" aria-label="截图流程：触发后画面冻结，拖选或单击吸附选区，标注，最后复制、保存或贴到屏幕">
+    <svg viewBox="0 0 366 342" role="img" :aria-label="t('截图流程：触发后画面冻结，拖选或单击吸附选区，标注，最后复制、保存或贴到屏幕', 'The screen freezes when you start a capture. Drag to select an area or click to snap to a window, annotate, then copy, save, or pin the image.', '截圖流程：觸發後畫面凍結，拖曳選取範圍或點擊貼齊視窗，標註後即可複製、儲存或貼到螢幕。')">
       <g v-for="(s, i) in steps" :key="i" :transform="`translate(${14 + (i % 2) * 178} ${Math.floor(i / 2) * 175})`">
         <g class="step">
           <rect x="-1" y="10" width="18" height="19" rx="4" />
@@ -26,7 +26,7 @@
         <rect class="win soft" x="14" y="52" width="92" height="62" rx="4" />
         <rect class="sel grow" x="30" y="60" width="96" height="62" rx="4" />
         <path class="cursor-x" d="M0 -7 V7 M-7 0 H7" />
-        <text class="tiny" x="80" y="160" text-anchor="middle">拖选，或单击吸附窗口</text>
+        <text class="tiny" x="80" y="160" text-anchor="middle">{{ t('拖选，或单击吸附窗口', 'Drag or click to snap', '拖曳選取或點擊貼齊視窗') }}</text>
       </g>
 
       <!-- ③ 标注 + 工具栏 -->
@@ -38,7 +38,7 @@
         <g class="bar"><rect x="30" y="116" width="100" height="18" rx="3" />
           <circle v-for="k in 6" :key="k" :cx="36 + k * 13" cy="125" r="3.2" />
         </g>
-        <text class="tiny" x="80" y="160" text-anchor="middle">标注后选区锁定</text>
+        <text class="tiny" x="80" y="160" text-anchor="middle">{{ t('标注后选区锁定', 'Annotations lock the area', '標註後會鎖定範圍') }}</text>
       </g>
 
       <!-- ④ 输出 -->
@@ -48,21 +48,31 @@
           <text class="key" x="10" y="17">{{ o.k }}</text>
           <text class="what" x="132" y="17" text-anchor="end">{{ o.t }}</text>
         </g>
-        <text class="tiny" x="80" y="160" text-anchor="middle">任何时候按 Esc 退出截图</text>
+        <text class="tiny" x="80" y="160" text-anchor="middle">{{ t('任何时候按 Esc 退出截图', 'Esc exits capture', '隨時可按 Esc 結束截圖') }}</text>
       </g>
 
     </svg>
-    <figcaption>框选并标注后，可以保存、复制或把选区贴到屏幕上。</figcaption>
+    <figcaption>{{ t('框选并标注后，可以保存、复制或把选区贴到屏幕上。', 'After selecting and annotating an area, you can save it, copy it, or pin it to your screen.', '框選並標註後，可以儲存、複製或將選取的範圍貼到螢幕上。') }}</figcaption>
   </figure>
 </template>
 
 <script setup lang="ts">
-const steps = ['触发：画面冻结', '框选区域', '标注', '复制 / 保存 / 贴图']
-const outs = [
-  { k: 'Ctrl+C', t: '复制并退出' },
-  { k: 'Ctrl+S', t: '保存 PNG' },
-  { k: 'Ctrl+T', t: '贴到屏幕' },
-]
+import { computed } from 'vue'
+import { useLocale } from '../locale'
+
+const { t } = useLocale()
+
+const steps = computed(() => [
+  t('触发：画面冻结', 'Freeze screen', '觸發：畫面凍結'),
+  t('框选区域', 'Select an area', '框選範圍'),
+  t('标注', 'Annotate', '標註'),
+  t('复制 / 保存 / 贴图', 'Copy / Save / Pin', '複製／儲存／貼圖'),
+])
+const outs = computed(() => [
+  { k: 'Ctrl+C', t: t('复制并退出', 'Copy & exit', '複製並結束') },
+  { k: 'Ctrl+S', t: t('保存 PNG', 'Save PNG', '儲存 PNG') },
+  { k: 'Ctrl+T', t: t('贴到屏幕', 'Pin image', '貼到螢幕') },
+])
 </script>
 
 <style scoped>

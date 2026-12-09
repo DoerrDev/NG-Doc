@@ -18,6 +18,10 @@ body {
   background: color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
+:root:lang(zh-TW) {
+  --vp-code-copy-copied-text-content: '已複製';
+}
+
 /* ---------- 顶栏：毛玻璃 ---------- */
 .VPNav .VPNavBar,
 .VPNav .VPNavBar.home.top {

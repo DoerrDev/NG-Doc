@@ -1,9 +1,13 @@
 <script setup lang="ts">
 // 应用主窗口缩略图（左侧导航 + 手势列表），用 HTML 还原而不是截图，深浅色自动跟随。
 // 行数据和应用 preview.png 里的手势一致；要改展示内容只改 groups。
+import { computed } from 'vue'
+import { useLocale } from '../locale'
 import ActIcon from './ActIcon.vue'
 import Keys from './Keys.vue'
 import type { IconName, Kind } from './icons'
+
+const { t } = useLocale()
 
 interface Row {
   name: string
@@ -17,36 +21,36 @@ interface Row {
   on?: boolean
 }
 
-const groups: { title: string; rows: Row[] }[] = [
+const groups = computed<{ title: string; rows: Row[] }[]>(() => [
   {
-    title: '按键与快捷键',
+    title: t('按键与快捷键', 'Keys and hotkeys', '按鍵與快速鍵'),
     rows: [
-      { name: '关闭标签', glyph: 'M7 4v14h11M15 15l3 3-3 3', tags: ['右键 dir:↓→'], icon: 'key', kind: 'key', keys: 'ctrl+w', on: true },
-      { name: '上一个桌面', glyph: 'M20 12H4M8 8l-4 4 4 4', tags: ['中键 dir:←'], icon: 'key', kind: 'key', keys: 'ctrl+win+left' },
+      { name: t('关闭标签', 'Close tab', '關閉分頁'), glyph: 'M7 4v14h11M15 15l3 3-3 3', tags: [t('右键 dir:↓→', 'Right dir:↓→', '右鍵 dir:↓→')], icon: 'key', kind: 'key', keys: 'ctrl+w', on: true },
+      { name: t('上一个桌面', 'Previous desktop', '上一個桌面'), glyph: 'M20 12H4M8 8l-4 4 4 4', tags: [t('中键 dir:←', 'Middle dir:←', '中鍵 dir:←')], icon: 'key', kind: 'key', keys: 'ctrl+win+left' },
     ],
   },
   {
-    title: '网址与程序',
+    title: t('网址与程序', 'URLs and apps', '網址與程式'),
     rows: [
-      { name: '搜索', glyph: 'M12 4v16M8 16l4 4 4-4', tags: ['右键 dir:↑↓'], icon: 'url', kind: 'url', text: 'google.com/search?q={selection}', mono: true },
-      { name: '打开语雀', glyph: 'M8 5h8v14H8zM4 4h3M4 4v3', tags: ['↖ 左上角', '滚轮↓'], icon: 'app', kind: 'app', text: '语雀' },
+      { name: t('搜索', 'Search', '搜尋'), glyph: 'M12 4v16M8 16l4 4 4-4', tags: [t('右键 dir:↑↓', 'Right dir:↑↓', '右鍵 dir:↑↓')], icon: 'url', kind: 'url', text: 'google.com/search?q={selection}', mono: true },
+      { name: t('打开语雀', 'Open Yuque', '開啟語雀'), glyph: 'M8 5h8v14H8zM4 4h3M4 4v3', tags: [t('↖ 左上角', '↖ Top left', '↖ 左上角'), t('滚轮↓', 'Wheel ↓', '滾輪↓')], icon: 'app', kind: 'app', text: t('语雀', 'Yuque', '語雀') },
     ],
   },
   {
-    title: '截图与 AI',
+    title: t('截图与 AI', 'Capture and AI', '截圖與 AI'),
     rows: [
-      { name: '截图', glyph: 'M5 5h8v14H5zM19 4v16', tags: ['→ 右边', '滚轮↑'], icon: 'cut', kind: 'tool', text: '区域截图' },
-      { name: 'translate', glyph: 'M5 5h14L10 20', tags: ['右键 dir:→↓'], icon: 'ai', kind: 'ai', text: 'AI 翻译' },
+      { name: t('截图', 'Screenshot', '截圖'), glyph: 'M5 5h8v14H5zM19 4v16', tags: [t('→ 右边', '→ Right edge', '→ 右邊'), t('滚轮↑', 'Wheel ↑', '滾輪↑')], icon: 'cut', kind: 'tool', text: t('区域截图', 'Region screenshot', '區域截圖') },
+      { name: 'translate', glyph: 'M5 5h14L10 20', tags: [t('右键 dir:→↓', 'Right dir:→↓', '右鍵 dir:→↓')], icon: 'ai', kind: 'ai', text: t('AI 翻译', 'AI Translate', 'AI 翻譯') },
     ],
   },
-]
+])
 
-const nav = [
-  { text: '全局', n: 21, on: true, indent: true },
-  { cap: '程序专属配置' },
+const nav = computed(() => [
+  { text: t('全局', 'Global', '全域'), n: 21, on: true, indent: true },
+  { cap: t('程序专属配置', 'App profiles', '程式專屬設定') },
   { text: 'chrome', n: 2, indent: true },
-  { text: '语雀', n: 1, indent: true },
-]
+  { text: t('语雀', 'Yuque', '語雀'), n: 1, indent: true },
+])
 
 function splitTag(tag: string) {
   const i = tag.indexOf('dir:')
@@ -55,22 +59,22 @@ function splitTag(tag: string) {
 </script>
 
 <template>
-  <div class="ng-win" role="img" aria-label="NextGestures 主窗口：左侧是配置组导航，右侧是全局手势列表">
+  <div class="ng-win" role="img" :aria-label="t('NextGestures 主窗口：左侧是配置组导航，右侧是全局手势列表', 'NextGestures main window. Profile navigation is on the left and the Global gesture list is on the right.', 'NextGestures 主視窗。左側是設定群組導覽，右側是全域手勢清單。')">
     <aside class="nav">
       <span class="logo">NextGestures</span>
-      <span class="nv"><ActIcon icon="gesture" size="sm" class="bare" />手势</span>
+      <span class="nv"><ActIcon icon="gesture" size="sm" class="bare" />{{ t('手势', 'Gestures', '手勢') }}</span>
       <template v-for="(item, i) in nav" :key="i">
         <span v-if="item.cap" class="cap">{{ item.cap }}</span>
         <span v-else class="nv" :class="{ on: item.on, indent: item.indent }">{{ item.text }}<em>{{ item.n }}</em></span>
       </template>
-      <span class="nv"><ActIcon icon="ai" size="sm" class="bare" />AI 动作<em>5</em></span>
-      <span class="nv"><ActIcon icon="gear" size="sm" class="bare" />设置</span>
+      <span class="nv"><ActIcon icon="ai" size="sm" class="bare" />{{ t('AI 动作', 'AI Actions', 'AI 動作') }}<em>5</em></span>
+      <span class="nv"><ActIcon icon="gear" size="sm" class="bare" />{{ t('设置', 'Settings', '設定') }}</span>
     </aside>
 
     <div class="main">
       <div class="bar">
-        <b>全局手势</b><small>21 个 · 已启用</small>
-        <span class="add">＋ 新增手势</span>
+        <b>{{ t('全局手势', 'Global gestures', '全域手勢') }}</b><small>{{ t('21 个 · 已启用', '21 · Enabled', '21 個・已啟用') }}</small>
+        <span class="add">{{ t('＋ 新增手势', '＋ New Gesture', '＋ 新增手勢') }}</span>
       </div>
       <template v-for="g in groups" :key="g.title">
         <div class="grp">{{ g.title }}</div>

@@ -2,11 +2,12 @@
 // 皮肤走马灯：两份卡片首尾相接，匀速向左滚。
 // 鼠标移上去缓缓停下，方便在卡片窗口上画一笔；也可以按住卡片空白处拖动。
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { withBase } from 'vitepress'
-import { SKINS, skinStyle } from './data'
+import { useLocale } from '../locale'
+import { SKINS, brushName, skinStyle } from './data'
 import { TrailStage, prefersReduced, showHint } from './trail'
 import SkinWindow from './SkinWindow.vue'
 
+const { t, language, localPath } = useLocale()
 const SPEED = 88 // px/s
 const rail = ref<HTMLElement>()
 const track = ref<HTMLElement>()
@@ -32,7 +33,7 @@ onMounted(() => {
         const win = card.querySelector<HTMLElement>('.win')!
         stages.set(card, new TrailStage(card.querySelector('canvas')!, {
           trail: skin.trail, interactive: true, startIndex: index, size: 0.5, gap: 1600,
-          onHit: (g) => showHint(win, g.key, g.name),
+          onHit: (g) => showHint(win, g.key, t(...g.name)),
         }))
       }
     }
@@ -88,16 +89,16 @@ onBeforeUnmount(() => {
     <div ref="track" class="track">
       <template v-for="copy in 2" :key="copy">
         <article v-for="s in SKINS" :key="`${copy}-${s.id}`" class="card" :data-skin="s.id" :style="skinStyle(s)" :aria-hidden="copy === 2 ? 'true' : undefined">
-          <div class="win"><SkinWindow /><canvas :aria-label="`${s.name}皮肤的手势轨迹，可以按住鼠标画`" /></div>
+          <div class="win"><SkinWindow /><canvas :aria-label="t(`${s.name[0]}皮肤的手势轨迹，可以按住鼠标画`, `${s.name[1]} gesture preview. Hold a mouse button to draw.`, `${s.name[2]}的手勢軌跡。按住滑鼠按鍵即可繪製。`)" /></div>
           <div class="meta">
-            <b>{{ s.name }}</b><span>{{ s.en }}</span><em>笔刷 · {{ s.brushName }}</em>
+            <b>{{ t(...s.name) }}</b><span v-if="language !== 'en'">{{ s.name[1] }}</span><em>{{ t('笔刷', 'Brush', '筆刷') }} · {{ t(...brushName(s.trail.brush)) }}</em>
           </div>
-          <p>{{ s.desc }}</p>
+          <p>{{ t(...s.desc) }}</p>
         </article>
         <article class="card make" :aria-hidden="copy === 2 ? 'true' : undefined">
-          <b>还不够？自己做一套</b>
-          <span>皮肤就是一个 CSS 文件，<br>也可以描述想要的风格，让 AI 来写。</span>
-          <a :href="withBase('/guide/settings/skins')" :tabindex="copy === 2 ? -1 : undefined">查看皮肤使用指南 →</a>
+          <b>{{ t('还不够？自己做一套', 'Make your own skin', '還想要更多？做一套自己的主題') }}</b>
+          <span>{{ t('皮肤就是一个 CSS 文件，', 'Skins are CSS files.', '佈景主題就是一份 CSS 檔。') }}<br>{{ t('也可以描述想要的风格，让 AI 来写。', 'Describe the look you want and let AI write one.', '你也可以描述想要的風格，交給 AI 撰寫。') }}</span>
+          <a :href="localPath('/guide/settings/skins.html')" :tabindex="copy === 2 ? -1 : undefined">{{ t('查看皮肤使用指南 →', 'Read the skin guide →', '查看佈景主題指南 →') }}</a>
         </article>
       </template>
     </div>
@@ -162,8 +163,9 @@ onBeforeUnmount(() => {
 
 .meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 10px;
+  gap: 4px 10px;
   margin-top: 22px;
 }
 

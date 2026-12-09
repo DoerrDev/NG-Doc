@@ -3,7 +3,7 @@
 // 结构：首屏画布 → 功能滚动讲解 → 皮肤走马灯 → 下载 → 页脚
 // 深浅色跟随站点开关，首页自己的配色令牌在 home/home.css 顶部（.ng-home / .dark .ng-home）。
 // 轨迹由应用同一套笔刷代码绘制（home/brushes.ts），皮肤配色取自应用内置皮肤。
-import { withBase } from 'vitepress'
+import { useLocale } from './locale'
 import { site } from './site'
 import { icons } from './components/icons'
 import { MORE_LINKS, SKINS } from './home/data'
@@ -11,6 +11,8 @@ import HeroCanvas from './home/HeroCanvas.vue'
 import FeatureTour from './home/FeatureTour.vue'
 import SkinMarquee from './home/SkinMarquee.vue'
 import './home/home.css'
+
+const { t, localPath } = useLocale()
 </script>
 
 <template>
@@ -20,14 +22,13 @@ import './home/home.css'
     <section class="sect shell" aria-labelledby="ng-feat-title">
       <div class="sect-h center">
         <span class="eyebrow">WHAT IT DOES</span>
-        <h2 id="ng-feat-title">一笔，能办这些事</h2>
-        <p>往下滚，右边的演示台会一件件演给你看：先画一笔，再看它办成了什么。</p>
+        <h2 id="ng-feat-title">{{ t("一笔，能办这些事", "What you can do with a gesture", "一筆，能做這些事") }}</h2>
       </div>
       <FeatureTour />
       <div class="more">
-        <h3>还可以</h3>
+        <h3>{{ t("还可以", "More features", "還能做這些") }}</h3>
         <div class="chips">
-          <a v-for="m in MORE_LINKS" :key="m.link" :href="withBase(m.link)">{{ m.text }}</a>
+          <a v-for="m in MORE_LINKS" :key="m.link" :href="localPath(m.link)">{{ t(...m.text) }}</a>
           <span class="chip-note">简体 / 繁體 / English</span>
         </div>
       </div>
@@ -36,28 +37,27 @@ import './home/home.css'
     <section class="sect" aria-labelledby="ng-skin-title">
       <div class="sect-h shell">
         <span class="eyebrow">SKINS · {{ SKINS.length }}</span>
-        <h2 id="ng-skin-title">能干，也要好看</h2>
-        <p>{{ SKINS.length }} 套内置皮肤。换一套，软件的界面配色和桌面上的手势轨迹一起变。</p>
+        <h2 id="ng-skin-title">{{ t("能干，也要好看", "Make it yours", "好用，也要好看") }}</h2>
       </div>
       <SkinMarquee />
-      <p class="note">鼠标移到卡片上会停下，可以直接在窗口上画一笔</p>
+      <p class="note">{{ t("鼠标移到卡片上会停下，可以直接在窗口上画一笔", "Hover over a card to pause the gallery, then draw right on the window.", "滑鼠移到卡片上就會暫停，你可以直接在視窗上畫一筆。") }}</p>
     </section>
 
     <div class="shell">
       <section class="cta" aria-labelledby="ng-cta-title">
-        <h2 id="ng-cta-title">挑好皮肤，开始画第一笔</h2>
-        <p>免费、开源，支持 Windows 10 / 11。</p>
+        <h2 id="ng-cta-title">{{ t("挑好皮肤，开始画第一笔", "Pick a skin and draw your first gesture", "挑好佈景主題，畫出第一筆") }}</h2>
+        <p>{{ t("免费、开源，支持 Windows 10 / 11。", "Free and open source. Works on Windows 10 and 11.", "免費、開放原始碼，支援 Windows 10 和 11。") }}</p>
         <a class="btn pri" :href="site.releases">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" v-html="icons.download" />
-          下载 Windows 版
+          {{ t("下载 Windows 版", "Download for Windows", "下載 Windows 版") }}
         </a>
       </section>
 
       <footer class="foot">
         <span class="logo">NextGestures</span>
         <span class="links">
-          <a :href="withBase('/guide/')">使用文档</a>
-          <a :href="site.changelog">更新日志</a>
+          <a :href="localPath('/guide/')">{{ t("使用文档", "User guide", "使用指南") }}</a>
+          <a :href="site.changelog">{{ t("更新日志", "Changelog", "更新紀錄") }}</a>
           <a :href="site.repo">GitHub ↗</a>
         </span>
       </footer>
@@ -101,20 +101,8 @@ import './home/home.css'
   letter-spacing: -0.02em;
 }
 
-.sect-h p {
-  max-width: 600px;
-  margin: 12px 0 0;
-  color: var(--h-text-2);
-  font-size: 16px;
-  line-height: 1.75;
-}
-
 .sect-h.center {
   text-align: center;
-}
-
-.sect-h.center p {
-  margin-inline: auto;
 }
 
 .more {

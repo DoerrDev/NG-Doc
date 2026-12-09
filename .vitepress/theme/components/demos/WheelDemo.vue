@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import DemoStage from '../DemoStage.vue'
+import { useLocale } from '../../locale'
+
+const { t } = useLocale()
 </script>
 
 <template>
   <DemoStage grid>
-    <svg viewBox="0 0 320 200" role="img" aria-label="演示：按住右键向下滚动滚轮，最小化当前窗口">
+    <svg viewBox="0 0 320 200" role="img" :aria-label="t('演示：按住右键向下滚动滚轮，最小化当前窗口', 'Demo: hold the right mouse button and scroll down to minimize the active window.', '示範：按住右鍵並向下滾動滾輪，將目前視窗最小化。')">
       <g transform="translate(36 30)">
         <rect class="d-mouse" x="0" y="0" width="76" height="118" rx="38" />
         <path class="b-rb" d="M38 0 A38 38 0 0 1 76 38 V46 H38 Z" />
@@ -12,7 +15,7 @@ import DemoStage from '../DemoStage.vue'
         <rect class="d-mouse" x="33" y="14" width="10" height="22" rx="5" />
         <g class="b-wh"><path class="d-chev" d="M32 58 l6 6 l6 -6 M32 68 l6 6 l6 -6" /></g>
       </g>
-      <text class="demo-label" x="22" y="186">按住右键 + 向下滚</text>
+      <text class="demo-label" x="22" y="186">{{ t('按住右键 + 向下滚', 'Right button + scroll ↓', '按住右鍵並向下滾') }}</text>
       <g class="b-win">
         <rect class="d-card" x="150" y="40" width="150" height="104" rx="4" />
         <rect class="d-chrome" x="151" y="41" width="148" height="16" rx="6" />
@@ -27,7 +30,7 @@ import DemoStage from '../DemoStage.vue'
           <text class="d-key" x="199" y="25" text-anchor="middle">Win</text>
           <rect class="d-card" x="221" y="10" width="22" height="22" rx="4" />
           <text class="d-key" x="232" y="25" text-anchor="middle">↓</text>
-          <text class="demo-label" x="251" y="25">最小化</text>
+          <text class="demo-label" x="251" y="25">{{ t('最小化', 'Minimize', '最小化') }}</text>
         </g>
     </svg>
   </DemoStage>

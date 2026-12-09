@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import DemoStage from '../DemoStage.vue'
+import { useLocale } from '../../locale'
+
+const { t } = useLocale()
 </script>
 
 <template>
   <DemoStage>
-    <svg viewBox="0 0 320 200" role="img" aria-label="演示：框选屏幕区域，变成置顶的贴图">
+    <svg viewBox="0 0 320 200" role="img" :aria-label="t('演示：框选屏幕区域，变成置顶的贴图', 'Demo: select a screen area and pin it above other windows.', '示範：框選螢幕上的區域，將它變成置頂的貼圖。')">
       <rect class="d-line" x="20" y="18" width="120" height="7" rx="3" />
       <rect class="d-line" x="20" y="34" width="80" height="7" rx="3" />
       <rect class="d-bar" x="92" y="100" width="18" height="40" rx="3" />
@@ -31,7 +34,7 @@ import DemoStage from '../DemoStage.vue'
           <rect class="d-tool" x="192" y="162" width="9" height="8" rx="6" />
         </g>
       </g>
-      <text class="demo-label c-note" x="20" y="186">浮在最上层，可标注</text>
+      <text class="demo-label c-note" x="20" y="186">{{ t('浮在最上层，可标注', 'Always on top · Ready to annotate', '置頂顯示，可加上標註') }}</text>
     </svg>
   </DemoStage>
 </template>

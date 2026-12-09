@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // 首屏：整块都是画布。手势轮流用不同笔刷画过标题，底部笔刷栏可以选定笔刷后自己画。
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useData, withBase } from 'vitepress'
+import { useData } from 'vitepress'
+import { useLocale } from '../locale'
 import { site } from '../site'
 import { icons } from '../components/icons'
 import { HERO_BRUSHES } from './data'
@@ -18,6 +19,7 @@ let stage: TrailStage | undefined
 let timer = 0
 let stopMarquee: (() => void) | undefined
 const { isDark } = useData()
+const { t, localPath, language } = useLocale()
 
 // 当前笔刷在当前深浅色下的 [主色, 高光]。模板里的颜色两套都给、交给 CSS 按 .dark 选，
 // 避免服务端渲染（不知道深浅色）和浏览器端不一致
@@ -102,7 +104,7 @@ onMounted(() => {
     timing: { min: 1400, max: 3200, cornerSlowdown: 1.3 },
     onHit: (g, s) => {
       const p = s.lastPoint()
-      showHint(hero.value!, g.key, g.name, p && { x: Math.min(Math.max(p.x, 120), s.w - 120), y: Math.min(p.y + 36, s.h - 170) })
+      showHint(hero.value!, g.key, t(...g.name), p && { x: Math.min(Math.max(p.x, 120), s.w - 120), y: Math.min(p.y + 36, s.h - 170) })
       if (!locked.value) timer = window.setTimeout(() => select((cur.value + 1) % HERO_BRUSHES.length), 600)
     },
   })
@@ -119,29 +121,29 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section ref="hero" class="hero">
-    <canvas ref="cv" aria-label="手势轨迹画布，可以按住鼠标在这里画" />
+  <section ref="hero" class="hero" :class="{ english: language === 'en' }">
+    <canvas ref="cv" :aria-label="t('手势轨迹画布，可以按住鼠标在这里画', 'Gesture canvas. Hold a mouse button to draw.', '手勢軌跡畫布。按住滑鼠按鍵即可繪製。')" />
     <div class="copy">
-      <div class="kicker">WINDOWS 鼠标手势 · v{{ site.version }}</div>
+      <div class="kicker">{{ t("WINDOWS 鼠标手势", "MOUSE GESTURES FOR WINDOWS", "WINDOWS 滑鼠手勢") }} · v{{ site.version }}</div>
       <h1>
-        画一笔，事就办了。<br>
-        <em :style="{ '--g1': HERO_BRUSHES[cur].color, '--g2': HERO_BRUSHES[cur].accent, '--g1l': HERO_BRUSHES[cur].light[0], '--g2l': HERO_BRUSHES[cur].light[1] }">这一笔，也要好看。</em>
+        {{ t("画一笔，事就办了。", "One gesture gets it done.", "畫一筆，事情就辦妥。") }}<br>
+        <em :style="{ '--g1': HERO_BRUSHES[cur].color, '--g2': HERO_BRUSHES[cur].accent, '--g1l': HERO_BRUSHES[cur].light[0], '--g2l': HERO_BRUSHES[cur].light[1] }">{{ t("这一笔，也要好看。", "Make it look good, too.", "這一筆，也要好看。") }}</em>
       </h1>
       <p class="lede">
-        按住右键画一段轨迹，就能关标签、开程序、截图，或把选中的文字交给 AI。轨迹画成彗星、樱枝还是电弧，界面穿哪套皮肤，你自己挑。
+        {{ t("按住右键画一段轨迹，就能关标签、开程序、截图，或把选中的文字交给 AI。轨迹画成彗星、樱枝还是电弧，界面穿哪套皮肤，你自己挑。", "Hold the right mouse button and draw to close tabs, launch apps, take screenshots, or send selected text to AI. Pick your own skin and trail, from a comet to a blossom branch or a bolt of lightning.", "按住滑鼠右鍵畫一筆，就能關閉分頁、啟動程式、擷取畫面，或把選取的文字交給 AI。軌跡可以是彗星、櫻枝或電弧，介面也能換成你喜歡的主題。") }}
       </p>
       <div class="acts">
         <a class="btn pri" :href="site.releases">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" v-html="icons.download" />
-          下载 Windows 版
+          {{ t("下载 Windows 版", "Download for Windows", "下載 Windows 版") }}
         </a>
-        <a class="btn" :href="withBase('/guide/')">五分钟上手 →</a>
+        <a class="btn" :href="localPath('/guide/')">{{ t("五分钟上手 →", "Get started →", "五分鐘上手 →") }}</a>
       </div>
     </div>
-    <div class="tip">在空白处按住鼠标画一笔试试 · 软件里是按住 <kbd>右键</kbd></div>
+    <div class="tip">{{ t("在空白处按住鼠标画一笔试试 · 软件里是按住", "Draw on the canvas · In the app, hold the", "在空白處按住滑鼠畫一筆 · 在程式中按住") }} <kbd>{{ t('右键', 'right mouse button', '滑鼠右鍵') }}</kbd></div>
     <div class="dock">
-      <div class="cur"><span>{{ HERO_BRUSHES.length }} 款笔刷</span><b>{{ HERO_BRUSHES[cur].name }}</b></div>
-      <div ref="chips" class="list" role="group" aria-label="选择笔刷">
+      <div class="cur"><span>{{ t(`${HERO_BRUSHES.length} 款笔刷`, `${HERO_BRUSHES.length} brushes`, `${HERO_BRUSHES.length} 款筆刷`) }}</span><b>{{ t(...HERO_BRUSHES[cur].name) }}</b></div>
+      <div ref="chips" class="list" role="group" :aria-label="t('选择笔刷', 'Choose a brush', '選擇筆刷')">
         <div
           v-for="copy in 2"
           :key="copy"
@@ -156,11 +158,11 @@ onBeforeUnmount(() => {
             :tabindex="copy === 2 ? -1 : undefined"
             :data-brush="b.id"
             :style="{ '--cd': b.color, '--cl': b.light[0] }"
-            :title="b.desc"
+            :title="t(...b.desc)"
             :aria-pressed="i === cur"
             @click="choose(i)"
           >
-            <i />{{ b.name }}
+            <i />{{ t(...b.name) }}
           </button>
         </div>
       </div>
@@ -168,8 +170,8 @@ onBeforeUnmount(() => {
         v-if="!reducedMotion"
         class="scroll-control"
         type="button"
-        :aria-label="paused ? '继续滚动笔刷' : '暂停滚动笔刷'"
-        :title="paused ? '继续滚动笔刷' : '暂停滚动笔刷'"
+        :aria-label="paused ? t('继续滚动笔刷', 'Resume brush scrolling', '繼續捲動筆刷') : t('暂停滚动笔刷', 'Pause brush scrolling', '暫停捲動筆刷')"
+        :title="paused ? t('继续滚动笔刷', 'Resume brush scrolling', '繼續捲動筆刷') : t('暂停滚动笔刷', 'Pause brush scrolling', '暫停捲動筆刷')"
         @click="paused = !paused"
       ><span aria-hidden="true" :class="{ paused }" /></button>
     </div>
@@ -226,6 +228,10 @@ h1 {
   font: 800 clamp(36px, 6.4vw, 76px) / 1.1 var(--display);
   letter-spacing: -0.03em;
   text-shadow: 0 2px 30px var(--h-halo);
+}
+
+.english h1 {
+  font-size: clamp(32px, 6vw, 70px);
 }
 
 h1 em {
@@ -410,13 +416,37 @@ html.dark .chip {
 }
 
 @media (max-width: 760px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: clamp(600px, calc(100vh - var(--vp-nav-height)), 860px);
+    padding: 48px 16px 28px;
+  }
+
+  .copy,
+  .tip,
+  .dock {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    transform: none;
+  }
+
+  .copy {
+    margin-block: auto;
+  }
+
   .dock {
     gap: 8px;
+    margin-top: 12px;
     padding-left: 10px;
   }
 
   .tip {
-    bottom: 104px;
+    margin-top: 30px;
+    text-align: center;
+    white-space: normal;
   }
 }
 </style>

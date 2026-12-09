@@ -1,6 +1,6 @@
 <template>
   <figure class="ng-fig" data-animated>
-    <svg viewBox="0 0 640 300" role="img" aria-label="对比松开后执行与画到即执行：同样画一个 L，画到即执行在拐弯后立刻触发，松开后执行要等松开右键">
+    <svg viewBox="0 0 640 300" role="img" :aria-label="t('对比松开后执行与画到即执行：同样画一个 L，画到即执行在拐弯后立刻触发，松开后执行要等松开右键', 'Draw the same L gesture in both modes. Run when drawn triggers after the turn. On release waits for the right mouse button to be released.', '比較放開後執行和畫到即執行。畫出相同的 L 手勢時，畫到即執行會在轉彎後立刻觸發；放開後執行會等到鬆開右鍵。')">
       <g v-for="(row, i) in rows" :key="row.key" :transform="`translate(0 ${i * 150})`" :class="row.key">
         <text class="title" x="20" y="34">{{ row.title }}</text>
         <text class="sub" x="20" y="56">{{ row.sub }}</text>
@@ -16,26 +16,31 @@
           <rect class="mouse" x="0" y="0" width="44" height="66" rx="22" />
           <path class="mouse-line" d="M22 0 V26 M0 26 H44" />
           <path class="rbtn" d="M22 0 A22 22 0 0 1 44 22 V26 H22 Z" />
-          <text class="state press" x="22" y="88" text-anchor="middle">按住右键</text>
-          <text class="state release" x="22" y="88" text-anchor="middle">松开</text>
+          <text class="state press" x="22" y="88" text-anchor="middle">{{ t('按住右键', 'Hold right button', '按住右鍵') }}</text>
+          <text class="state release" x="22" y="88" text-anchor="middle">{{ t('松开', 'Release', '鬆開') }}</text>
         </g>
 
         <g class="badge">
           <rect x="500" y="50" width="122" height="40" rx="6" />
-          <text x="561" y="76" text-anchor="middle">关闭标签页 ✓</text>
+          <text x="561" y="76" text-anchor="middle">{{ t('关闭标签页 ✓', 'Close tab ✓', '關閉分頁 ✓') }}</text>
         </g>
       </g>
       <line class="sep" x1="20" y1="148" x2="620" y2="148" />
     </svg>
-    <figcaption>同一条「L」手势：上面要等松开右键才执行；下面一画到足够相似就执行，之后继续画、松开都不会再执行。</figcaption>
+    <figcaption>{{ t('同一条「L」手势：上面要等松开右键才执行；下面一画到足够相似就执行，之后继续画、松开都不会再执行。', 'For the same L gesture, the top row waits for you to release the right button. The bottom row runs the action as soon as the stroke matches. Continuing to draw or releasing the button does not repeat the action.', '同一個 L 手勢，上方要等鬆開右鍵才執行；下方畫到足夠相似時就會執行，繼續畫或鬆開按鍵都不會重複執行。') }}</figcaption>
   </figure>
 </template>
 
 <script setup lang="ts">
-const rows = [
-  { key: 'rel', title: '松开后', sub: '默认 · 看完整轨迹' },
-  { key: 'imm', title: '画到即执行', sub: '更快 · 无法反悔' },
-]
+import { computed } from 'vue'
+import { useLocale } from '../locale'
+
+const { t } = useLocale()
+
+const rows = computed(() => [
+  { key: 'rel', title: t('松开后', 'On release', '放開後'), sub: t('默认 · 看完整轨迹', 'Default · Full stroke', '預設・比對完整軌跡') },
+  { key: 'imm', title: t('画到即执行', 'Run when drawn', '畫到即執行'), sub: t('更快 · 无法反悔', 'Faster · Triggers early', '更快・即時觸發') },
+])
 </script>
 
 <style scoped>

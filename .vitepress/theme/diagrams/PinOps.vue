@@ -1,6 +1,12 @@
+<script setup lang="ts">
+import { useLocale } from '../locale'
+
+const { t } = useLocale()
+</script>
+
 <template>
   <figure class="ng-fig" data-animated>
-    <svg viewBox="0 0 640 250" role="img" aria-label="贴图操作：滚轮缩放，单按 Ctrl 折叠成小块再恢复，空格打开编辑工具栏">
+    <svg viewBox="0 0 640 250" role="img" :aria-label="t('贴图操作：滚轮缩放，单按 Ctrl 折叠成小块再恢复，空格打开编辑工具栏', 'Use the wheel to zoom a pinned image, Ctrl to collapse or restore it, and Space to open the editing toolbar.', '貼圖操作：用滾輪縮放，單按 Ctrl 摺疊或還原，按空白鍵開啟編輯工具列。')">
       <rect class="desk" x="10" y="10" width="620" height="200" rx="6" />
       <rect class="doc" x="40" y="34" width="250" height="150" />
       <rect v-for="i in 6" :key="i" class="txt" x="58" :y="40 + i * 20" :width="i % 3 ? 200 : 140" height="7" />
@@ -21,13 +27,13 @@
       </g>
 
       <g class="caps">
-        <text class="cap c1" x="320" y="236" text-anchor="middle">滚轮：以鼠标为中心缩放</text>
-        <text class="cap c2" x="320" y="236" text-anchor="middle">单按 <tspan class="key">Ctrl</tspan>：折叠成 <tspan class="key">64 × 64</tspan> 的小块</text>
-        <text class="cap c3" x="320" y="236" text-anchor="middle">再按 <tspan class="key">Ctrl</tspan>：恢复</text>
-        <text class="cap c4" x="320" y="236" text-anchor="middle">空格：打开编辑工具栏（<tspan class="key">Esc</tspan> 完成）</text>
+        <text class="cap c1" x="320" y="236" text-anchor="middle">{{ t('滚轮：以鼠标为中心缩放', 'Scroll to zoom around the pointer', '滾輪：以滑鼠指標為中心縮放') }}</text>
+        <text class="cap c2" x="320" y="236" text-anchor="middle">{{ t('单按 ', 'Press ', '單按 ') }}<tspan class="key">Ctrl</tspan>{{ t('：折叠成 ', ' to collapse to ', '：摺疊成 ') }}<tspan class="key">64 × 64</tspan>{{ t(' 的小块', '', ' 的小區塊') }}</text>
+        <text class="cap c3" x="320" y="236" text-anchor="middle">{{ t('再按 ', 'Press ', '再按 ') }}<tspan class="key">Ctrl</tspan>{{ t('：恢复', ' again to restore', '：還原') }}</text>
+        <text class="cap c4" x="320" y="236" text-anchor="middle">{{ t('空格：打开编辑工具栏（', 'Space opens the editing toolbar (', '空白鍵開啟編輯工具列（') }}<tspan class="key">Esc</tspan>{{ t(' 完成）', ' to finish)', ' 完成）') }}</text>
       </g>
     </svg>
-    <figcaption>贴图支持滚轮缩放、按 Ctrl 折叠与恢复，以及按空格打开编辑工具栏。</figcaption>
+    <figcaption>{{ t('贴图支持滚轮缩放、按 Ctrl 折叠与恢复，以及按空格打开编辑工具栏。', 'Scroll to zoom the pinned image, press Ctrl to collapse or restore it, and press Space to open the editing toolbar.', '用滾輪縮放貼圖，按 Ctrl 摺疊或還原，按空白鍵開啟編輯工具列。') }}</figcaption>
   </figure>
 </template>
 

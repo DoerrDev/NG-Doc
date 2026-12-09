@@ -2,7 +2,8 @@
 // 功能区（滚动讲解）：左边文字逐段滚过，右边演示台固定在视野中央，跟着切换场景。
 // 窄屏没有演示台，每段文字下面自带一个小场景。
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useData, withBase } from 'vitepress'
+import { useData } from 'vitepress'
+import { useLocale } from '../locale'
 import { FEATURES } from './data'
 import { mountScene, type SceneHandle } from './scenes'
 
@@ -15,6 +16,7 @@ let big: SceneHandle[] = []
 let small: SceneHandle[] = []
 let io: IntersectionObserver | undefined
 const { isDark } = useData()
+const { t, localPath } = useLocale()
 
 function activate(i: number) {
   if (i === active.value && big[i]) return
@@ -29,8 +31,8 @@ function jump(i: number) {
 onMounted(() => {
   // 演示台的场景平时都暂停，只播当前那个；小场景只在窄屏可见时才会播
   const dark = isDark.value
-  big = FEATURES.map((f, i) => mountScene(bigs[i], f.id, { paused: true, dark }))
-  small = FEATURES.map((f, i) => mountScene(minis[i], f.id, { dark }))
+  big = FEATURES.map((f, i) => mountScene(bigs[i], f.id, { paused: true, dark, t, localPath }))
+  small = FEATURES.map((f, i) => mountScene(minis[i], f.id, { dark, t, localPath }))
   io = new IntersectionObserver(
     (es) => {
       for (const e of es) if (e.isIntersecting) activate(steps.indexOf(e.target as HTMLElement))
@@ -60,17 +62,17 @@ onBeforeUnmount(() => {
         :class="{ on: i === active }"
         :style="{ '--k': `var(--c-${f.kind})` }"
       >
-        <div class="head"><span class="no">{{ f.no }}</span><span class="bar" /><span class="sub">{{ f.sub }}</span></div>
-        <h3>{{ f.title }}</h3>
-        <p class="body" v-html="f.body" />
+        <div class="head"><span class="no">{{ f.no }}</span><span class="bar" /><span class="sub">{{ t(...f.sub) }}</span></div>
+        <h3>{{ t(...f.title) }}</h3>
+        <p class="body" v-html="t(...f.body)" />
         <ul class="points">
-          <li v-for="p in f.points" :key="p">{{ p }}</li>
+          <li v-for="p in f.points" :key="p[0]">{{ t(...p) }}</li>
         </ul>
         <div class="foot">
-          <span class="eg">{{ f.eg }}</span>
-          <a class="link" :href="withBase(f.link)">详细说明 →</a>
+          <span class="eg">{{ t(...f.eg) }}</span>
+          <a class="link" :href="localPath(f.link)">{{ t('详细说明 →', 'Read the guide →', '詳細說明 →') }}</a>
         </div>
-        <div :ref="(el) => (minis[i] = el as HTMLElement)" class="mini" role="img" :aria-label="`演示：${f.title}`" />
+        <div :ref="(el) => (minis[i] = el as HTMLElement)" class="mini" role="img" :aria-label="t(`演示：${f.title[0]}`, `Demo: ${f.title[1]}`, `示範：${f.title[2]}`)" />
       </article>
     </div>
     <div class="console" :style="{ '--k': `var(--c-${FEATURES[active].kind})` }">
@@ -82,7 +84,7 @@ onBeforeUnmount(() => {
           class="slot"
           :class="{ on: i === active }"
           role="img"
-          :aria-label="`演示：${f.title}`"
+          :aria-label="t(`演示：${f.title[0]}`, `Demo: ${f.title[1]}`, `示範：${f.title[2]}`)"
           :aria-hidden="i !== active"
         />
       </div>
@@ -94,7 +96,7 @@ onBeforeUnmount(() => {
           :style="{ '--k': `var(--c-${f.kind})` }"
           @click="jump(i)"
         >
-          <b>{{ f.no }}</b>{{ f.title }}
+          <b>{{ f.no }}</b>{{ t(...f.title) }}
         </button>
       </div>
     </div>

@@ -1,20 +1,23 @@
 <script setup lang="ts">
 import { useId } from 'vue'
 import DemoStage from '../DemoStage.vue'
+import { useLocale } from '../../locale'
+
+const { t } = useLocale()
 
 const clipId = 'search-url-' + useId()
 </script>
 
 <template>
   <DemoStage grid>
-    <svg viewBox="0 0 320 200" role="img" aria-label="演示：选中一个词再画手势，浏览器打开该词的搜索结果">
+    <svg viewBox="0 0 320 200" role="img" :aria-label="t('演示：选中一个词再画手势，浏览器打开该词的搜索结果', 'Demo: select a word and draw a gesture to open its search results in the browser.', '示範：選取文字後畫出手勢，瀏覽器就會開啟該詞的搜尋結果。')">
       <defs>
         <clipPath :id="clipId"><rect class="e-type" x="34" y="78" width="250" height="16" /></clipPath>
       </defs>
       <rect class="d-hl e-hl" x="56" y="24" width="128" height="24" rx="6" />
-      <text class="d-text" x="22" y="42">试试</text>
+      <text class="d-text" x="22" y="42">{{ t('试试', 'Try', '試試') }}</text>
       <text class="d-text" x="60" y="42" textLength="120" lengthAdjust="spacingAndGlyphs">NextGestures</text>
-      <text class="d-text" x="190" y="42">吧</text>
+      <text class="d-text" x="190" y="42">{{ t('吧', '!', '吧') }}</text>
       <path class="e-stroke" pathLength="1" d="M120 164 Q120 124 121 92 Q177 90 250 92" />
       <circle class="e-dot" cx="120" cy="164" r="4" />
         <circle class="e-turn" cx="121" cy="92" r="4" />

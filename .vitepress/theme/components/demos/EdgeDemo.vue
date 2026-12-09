@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import DemoStage from '../DemoStage.vue'
+import { useLocale } from '../../locale'
+
+const { t } = useLocale()
 </script>
 
 <template>
   <DemoStage grid>
-    <svg viewBox="0 0 320 200" role="img" aria-label="演示：鼠标移到屏幕左边滚动滚轮，切换浏览器标签页">
+    <svg viewBox="0 0 320 200" role="img" :aria-label="t('演示：鼠标移到屏幕左边滚动滚轮，切换浏览器标签页', 'Demo: scroll at the left edge of the screen to switch browser tabs.', '示範：滑鼠移到螢幕左邊後滾動滾輪，切換瀏覽器分頁。')">
       <rect class="d-chrome" x="0" y="0" width="320" height="34" rx="6" />
       <rect class="d-tab" x="34" y="9" width="72" height="25" rx="4" />
       <rect class="d-tab" x="112" y="9" width="72" height="25" rx="4" />
@@ -20,7 +23,7 @@ import DemoStage from '../DemoStage.vue'
       <rect class="a-edge" x="0" y="34" width="6" height="166" />
       <g class="a-wheel"><path class="d-chev" d="M22 118 l6 6 l6 -6 M22 128 l6 6 l6 -6" /></g>
       <g class="a-cur"><path class="d-cur" d="M0 0 V17 L4.6 12.8 L7.6 19.6 L10.4 18.4 L7.4 11.8 L13 11.6 Z" /></g>
-      <text class="demo-label" x="306" y="186" text-anchor="end">左边 · 滚轮 → 切换标签</text>
+      <text class="demo-label" x="306" y="186" text-anchor="end">{{ t('左边 · 滚轮 → 切换标签', 'Scroll at left edge to switch tabs', '左邊・滾輪 → 切換分頁') }}</text>
     </svg>
   </DemoStage>
 </template>

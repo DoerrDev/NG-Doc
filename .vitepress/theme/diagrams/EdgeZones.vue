@@ -1,6 +1,12 @@
+<script setup lang="ts">
+import { useLocale } from '../locale'
+
+const { language, t } = useLocale()
+</script>
+
 <template>
   <figure class="ng-fig" data-animated>
-    <svg viewBox="0 0 640 300" role="img" aria-label="屏幕的 8 个边角区域示意，鼠标移到右上角停留 600 毫秒后执行显示桌面">
+    <svg viewBox="0 0 640 300" role="img" :aria-label="t('屏幕的 8 个边角区域示意，鼠标移到右上角停留 600 毫秒后执行显示桌面', 'Eight edge and corner zones. Hold the pointer at the top-right corner for 600 ms to show the desktop.', '螢幕的 8 個邊角區域示意圖。將滑鼠移到右上角並停留 600 毫秒，即可顯示桌面。')">
       <!-- 显示器 -->
       <rect class="bezel" x="80" y="30" width="480" height="226" rx="10" />
       <rect class="screen" x="92" y="42" width="456" height="196" />
@@ -19,18 +25,18 @@
       <path class="corner" d="M132 235 H95 V198" />
 
       <!-- 标签 -->
-      <text class="lbl" x="70" y="28" text-anchor="end">左上角</text>
-      <text class="lbl" x="320" y="22" text-anchor="middle">上边</text>
-      <text class="lbl hot" x="572" y="28">右上角</text>
-      <text class="lbl" x="572" y="146">右边</text>
-      <text class="lbl" x="572" y="256">右下角</text>
-      <text class="lbl" x="200" y="292" text-anchor="middle">下边</text>
-      <text class="lbl" x="70" y="256" text-anchor="end">左下角</text>
-      <text class="lbl" x="70" y="146" text-anchor="end">左边</text>
+      <text class="lbl" x="70" y="28" text-anchor="end">{{ t('左上角', 'Top left', '左上角') }}</text>
+      <text class="lbl" x="320" y="22" text-anchor="middle">{{ t('上边', 'Top edge', '上邊') }}</text>
+      <text class="lbl hot" x="572" y="28">{{ t('右上角', 'Top right', '右上角') }}</text>
+      <text class="lbl" :x="language === 'en' ? 562 : 572" y="146">{{ t('右边', 'Right edge', '右邊') }}</text>
+      <text class="lbl" :x="language === 'en' ? 552 : 572" y="256">{{ t('右下角', 'Bottom right', '右下角') }}</text>
+      <text class="lbl" x="200" y="292" text-anchor="middle">{{ t('下边', 'Bottom edge', '下邊') }}</text>
+      <text class="lbl" :x="language === 'en' ? 88 : 70" y="256" text-anchor="end">{{ t('左下角', 'Bottom left', '左下角') }}</text>
+      <text class="lbl" x="70" y="146" text-anchor="end">{{ t('左边', 'Left edge', '左邊') }}</text>
 
       <!-- 尺寸注释 -->
-      <text class="note" x="320" y="70" text-anchor="middle">边：最外侧约 <tspan class="measure">3</tspan> 像素的细线</text>
-      <text class="note" x="320" y="92" text-anchor="middle">角：沿两条边各延伸约 <tspan class="measure">32</tspan> 像素</text>
+      <text class="note" x="320" y="70" text-anchor="middle">{{ t('边：最外侧约 ', 'Edge: about ', '邊：最外側約 ') }}<tspan class="measure">3</tspan>{{ t(' 像素的细线', ' px wide', ' 像素寬的細線') }}</text>
+      <text class="note" x="320" y="92" text-anchor="middle">{{ t('角：沿两条边各延伸约 ', 'Corner: extends about ', '角：沿兩條邊各延伸約 ') }}<tspan class="measure">32</tspan>{{ t(' 像素', ' px along each edge', ' 像素') }}</text>
 
       <!-- 鼠标移到右上角并停留 -->
       <g class="cur">
@@ -39,10 +45,10 @@
       <circle class="ring" cx="538" cy="52" r="15" />
       <g class="toast">
         <rect x="372" y="118" width="164" height="34" rx="6" />
-        <text x="454" y="140" text-anchor="middle">停留 <tspan class="measure">600 ms</tspan> → 显示桌面</text>
+        <text x="454" y="140" text-anchor="middle">{{ t('停留 ', '', '停留 ') }}<tspan class="measure">600 ms</tspan>{{ t(' → 显示桌面', ' → Show desktop', ' → 顯示桌面') }}</text>
       </g>
     </svg>
-    <figcaption>8 个边角区域（蓝色）。动画演示：鼠标顶到右上角停住，满 600 毫秒后触发。</figcaption>
+    <figcaption>{{ t('8 个边角区域（蓝色）。动画演示：鼠标顶到右上角停住，满 600 毫秒后触发。', 'The eight edge and corner zones are marked in blue. In the animation, leaving the pointer in the top-right corner for 600 ms triggers the action.', '8 個邊角區域以藍色標示。動畫中，滑鼠移至右上角並停留 600 毫秒後觸發動作。') }}</figcaption>
   </figure>
 </template>
 

@@ -1,11 +1,23 @@
 <script setup lang="ts">
 // 皮肤卡片里的应用窗口缩略：颜色全部读外层设置的皮肤变量（--bg、--accent…）
-import { GESTURES, type Gesture } from './data'
+import { useLocale } from '../locale'
+import { GESTURES, type Gesture, type HomeText } from './data'
 import { humanize } from './trail'
 
+const { t } = useLocale()
 const rows = [0, 1, 3, 2, 4].map((i) => GESTURES[i])
-const nav = ['手势', 'AI 动作', '截图与录屏', '外观', '设置']
-const profiles: [string, number][] = [['全局', 12], ['Chrome', 5], ['VS Code', 3]]
+const nav: HomeText[] = [
+  ['手势', 'Gestures', '手勢'],
+  ['AI 动作', 'AI Actions', 'AI 動作'],
+  ['截图与录屏', 'Capture & Record', '擷取與錄影'],
+  ['外观', 'Appearance', '外觀'],
+  ['设置', 'Settings', '設定'],
+]
+const profiles: [HomeText, number][] = [
+  [['全局', 'Global', '全域'], 12],
+  [['Chrome', 'Chrome', 'Chrome'], 5],
+  [['VS Code', 'VS Code', 'VS Code'], 3],
+]
 
 function glyph(g: Gesture) {
   const p = humanize(g.pts, 5).map(([x, y]) => [2 + x * 20, 2 + y * 20])
@@ -19,17 +31,17 @@ const glyphs = rows.map(glyph)
     <div class="bar"><span class="title">NextGestures</span><span class="ctl"><i /><i /><i /></span></div>
     <div class="body">
       <aside class="side">
-        <div v-for="(n, i) in nav" :key="n" class="nav" :class="{ on: i === 0 }">{{ n }}</div>
-        <div class="sep">配置组</div>
-        <div v-for="([n, c], i) in profiles" :key="n" class="prof" :class="{ on: i === 0 }">{{ n }}<b>{{ c }}</b></div>
+        <div v-for="(n, i) in nav" :key="n[1]" class="nav" :class="{ on: i === 0 }">{{ t(...n) }}</div>
+        <div class="sep">{{ t('配置组', 'Profiles', '設定組') }}</div>
+        <div v-for="([n, c], i) in profiles" :key="n[1]" class="prof" :class="{ on: i === 0 }">{{ t(...n) }}<b>{{ c }}</b></div>
       </aside>
       <main class="main">
-        <div class="h"><span>全局手势</span><span class="new">+ 新建手势</span></div>
+        <div class="h"><span>{{ t('全局手势', 'Global gestures', '全域手勢') }}</span><span class="new">+ {{ t('新建手势', 'New gesture', '新增手勢') }}</span></div>
         <div v-for="(g, i) in rows" :key="g.key" class="row" :class="{ sel: i === 1 }">
           <svg viewBox="0 0 24 24" class="glyph"><polyline :points="glyphs[i].points" /><circle :cx="glyphs[i].end[0]" :cy="glyphs[i].end[1]" r="1.8" /></svg>
-          <span class="name">{{ g.name }}</span>
+          <span class="name">{{ t(...g.name) }}</span>
           <span class="key">{{ g.key }}</span>
-          <span class="act" :style="{ '--k': `var(--c-${g.kind})` }">{{ g.act }}</span>
+          <span class="act" :style="{ '--k': `var(--c-${g.kind})` }">{{ t(...g.act) }}</span>
         </div>
       </main>
     </div>

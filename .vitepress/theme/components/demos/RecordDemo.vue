@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import DemoStage from '../DemoStage.vue'
+import { useLocale } from '../../locale'
+
+const { t } = useLocale()
 </script>
 
 <template>
   <DemoStage>
-    <svg viewBox="0 0 320 200" role="img" aria-label="演示：框选区域开始录屏，停止后导出 MP4 或 GIF">
+    <svg viewBox="0 0 320 200" role="img" :aria-label="t('演示：框选区域开始录屏，停止后导出 MP4 或 GIF', 'Demo: select an area to record, then stop and export it as MP4 or GIF.', '示範：框選區域後開始錄影，停止後匯出 MP4 或 GIF。')">
       <rect class="d-line" x="80" y="56" width="150" height="7" rx="3" />
       <rect class="d-line" x="80" y="74" width="110" height="7" rx="3" />
       <rect class="d-line" x="80" y="92" width="136" height="7" rx="3" />
@@ -12,8 +15,8 @@ import DemoStage from '../DemoStage.vue'
         <circle class="f-ball" cx="100" cy="122" r="9" />
         <rect class="f-sel" x="60" y="34" width="200" height="112" />
         <rect class="d-toolbar" x="96" y="154" width="128" height="24" rx="3" />
-        <text class="d-btn f-start" x="160" y="170" text-anchor="middle">开始录制</text>
-        <text class="d-btn f-stop" x="160" y="170" text-anchor="middle">停止录制</text>
+        <text class="d-btn f-start" x="160" y="170" text-anchor="middle">{{ t('开始录制', 'Start recording', '開始錄影') }}</text>
+        <text class="d-btn f-stop" x="160" y="170" text-anchor="middle">{{ t('停止录制', 'Stop recording', '停止錄影') }}</text>
         <g class="f-time">
           <circle class="f-red" cx="232" cy="22" r="5" />
           <text class="d-mono f-t1" x="242" y="26">00:01</text>
@@ -23,9 +26,9 @@ import DemoStage from '../DemoStage.vue'
       </g>
       <g class="f-files">
         <rect class="d-card export" x="64" y="72" width="84" height="40" rx="6" />
-        <text class="d-file" x="106" y="97" text-anchor="middle">录屏.mp4</text>
+        <text class="d-file" x="106" y="97" text-anchor="middle">{{ t('录屏.mp4', 'demo.mp4', '錄影.mp4') }}</text>
         <rect class="d-card export" x="168" y="72" width="84" height="40" rx="6" />
-        <text class="d-file" x="210" y="97" text-anchor="middle">录屏.gif</text>
+        <text class="d-file" x="210" y="97" text-anchor="middle">{{ t('录屏.gif', 'demo.gif', '錄影.gif') }}</text>
       </g>
     </svg>
   </DemoStage>
