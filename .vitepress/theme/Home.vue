@@ -6,7 +6,7 @@
 import { withBase } from 'vitepress'
 import { site } from './site'
 import { icons } from './components/icons'
-import { MORE_LINKS } from './home/data'
+import { MORE_LINKS, SKINS } from './home/data'
 import HeroCanvas from './home/HeroCanvas.vue'
 import FeatureTour from './home/FeatureTour.vue'
 import SkinMarquee from './home/SkinMarquee.vue'
@@ -35,9 +35,9 @@ import './home/home.css'
 
     <section class="sect" aria-labelledby="ng-skin-title">
       <div class="sect-h shell">
-        <span class="eyebrow">SKINS · 8</span>
+        <span class="eyebrow">SKINS · {{ SKINS.length }}</span>
         <h2 id="ng-skin-title">能干，也要好看</h2>
-        <p>八套内置皮肤，每套都配好了界面配色、特效和专属笔刷。换一套，软件和桌面上的轨迹一起变。</p>
+        <p>{{ SKINS.length }} 套内置皮肤。换一套，软件的界面配色和桌面上的手势轨迹一起变。</p>
       </div>
       <SkinMarquee />
       <p class="note">鼠标移到卡片上会停下，可以直接在窗口上画一笔</p>

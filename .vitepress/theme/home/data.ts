@@ -1,5 +1,6 @@
 // 首页数据：皮肤（取自应用 src/skins/presets.ts）、笔刷目录（取自 src/skins/prompt.ts）、演示手势、功能文案。
-import { BRUSH_IDS, type BrushId } from './brushes'
+import { BRUSH_IDS, isBrush, RETIRED_BRUSHES, type BrushId } from './brushes'
+import gallery from './preset-gallery.json'
 
 export interface TrailSpec {
   brush: BrushId
@@ -29,41 +30,13 @@ const C_DARK = { key: '#6f9bff', url: '#2cc4dc', app: '#a78bfa', ai: '#f472b6', 
 const SERIF = 'Georgia, "Songti SC", SimSun, serif'
 
 // 双明暗皮肤（金缮、蓝晒、暗房）取深色那一套，在深色首页上更出彩
-export const SKINS: Skin[] = [
+const CLASSIC_SKINS: Skin[] = [
   {
     id: 'default', name: '云母', en: 'Mica', brushName: '实线', desc: 'Windows 原生的云母质感，干净利落。',
     t: { bg: '#f5f6f8', surface: '#ffffff', surface2: '#fafbfc', line: '#e6e8ec', text: '#1b1f27', text2: '#5b6472', text3: '#9aa2ae', accent: '#2f6fec', accentSoft: '#eaf1fe', onAccent: '#fff', micaA: 'rgba(166,196,242,.5)', micaB: 'rgba(218,204,238,.42)', r: '8px' },
     c: C_LIGHT,
     trail: { brush: 'solid', color: '#2f6fec', width: 4, lifetime: 500, glow: '#7aa5ff', glowBlur: 10 },
     hint: { bg: '#ffffffee', fg: '#1b1f27', border: '#d4d8df', font: 'inherit' },
-  },
-  {
-    id: 'paper', name: '纸墨', en: 'Paper', brushName: '毛笔', desc: '米白纸面配赭石墨色，提示用衬线字。',
-    t: { bg: '#f6f1e7', surface: '#fffcf5', surface2: '#f9f4ea', line: '#e6dccb', text: '#2b2620', text2: '#6b5f50', text3: '#a39684', accent: '#b5532f', accentSoft: '#f6e4d8', onAccent: '#fff', micaA: 'rgba(214,170,120,.35)', micaB: 'rgba(190,150,110,.28)', r: '4px' },
-    c: C_LIGHT,
-    trail: { brush: 'brush', color: '#934b33', width: 4 },
-    hint: { bg: '#fff8e9', fg: '#30251b', border: '#cdbda6', font: SERIF },
-  },
-  {
-    id: 'sakura', name: '樱', en: 'Sakura', brushName: '樱枝', desc: '粉白花瓣，背景里有缓缓上浮的气泡。',
-    t: { bg: '#fbf3f5', surface: '#ffffff', surface2: '#fdf7f9', line: '#f1dde4', text: '#2d1f25', text2: '#7a5866', text3: '#b394a1', accent: '#e0577f', accentSoft: '#fde6ee', onAccent: '#fff', micaA: 'rgba(244,170,196,.45)', micaB: 'rgba(210,180,240,.35)', r: '12px' },
-    c: C_LIGHT,
-    trail: { brush: 'branch', color: '#e0577f', accent: '#ffe3a4', width: 4 },
-    hint: { bg: '#fffffff0', fg: '#2d1f25', border: '#f4b5c9', font: 'inherit' },
-  },
-  {
-    id: 'forest', name: '松林', en: 'Forest', brushName: '萤火', desc: '深林夜色，星点闪烁，萤火虫飞过。',
-    t: { bg: '#121a16', surface: '#18221d', surface2: '#1d2923', line: '#2a3a32', text: '#e3ece6', text2: '#9fb5a8', text3: '#6a8276', accent: '#4fbf86', accentSoft: '#1c3a2b', onAccent: '#0c1a12', micaA: 'rgba(40,110,70,.3)', micaB: 'rgba(30,80,90,.26)', r: '8px' },
-    c: C_DARK,
-    trail: { brush: 'firefly', color: '#9be37a', accent: '#fffbe0', width: 4 },
-    hint: { bg: '#18221df0', fg: '#e3ece6', border: '#2f6a4c', font: 'inherit' },
-  },
-  {
-    id: 'neon', name: '霓虹', en: 'Neon', brushName: '霓虹', desc: '赛博夜景，点击有涟漪，背景飘着粒子。',
-    t: { bg: '#0b0a14', surface: '#13111f', surface2: '#181528', line: '#2a2444', text: '#ecebff', text2: '#a8a4d6', text3: '#6c679a', accent: '#00e0d0', accentSoft: '#0f2c35', onAccent: '#05121a', micaA: 'rgba(0,200,210,.2)', micaB: 'rgba(255,60,200,.18)', r: '8px' },
-    c: { ...C_DARK, ai: '#ff4fd8', key: '#7c6cff' },
-    trail: { brush: 'tube', color: '#00e0d0', accent: '#ffffff', width: 4 },
-    hint: { bg: '#141024', fg: '#ecebff', border: '#00e0d0', font: 'inherit' },
   },
   {
     id: 'kintsugi', name: '金缮', en: 'Kintsugi', brushName: '流光', desc: '黑釉与金线，金线只出现在被修补的地方。',
@@ -146,6 +119,23 @@ const HERO_BRUSH_INFO: Record<BrushId, {
 // 首屏从彗星开始演示，其余笔刷随绘制模块的目录顺序排列。
 export const HERO_BRUSHES = (['comet', ...BRUSH_IDS.filter((id) => id !== 'comet')] as const)
   .map((id) => ({ id, ...HERO_BRUSH_INFO[id] }))
+
+export const SKINS: Skin[] = [...CLASSIC_SKINS, ...gallery.map((skin): Skin => {
+  const base = CLASSIC_SKINS[skin.tone === 'dark' ? 3 : 0]
+  const id = skin.trail.brush
+  const brush = isBrush(id) ? id : (id && RETIRED_BRUSHES[id]) || 'solid'
+  return {
+    id: skin.id,
+    name: skin.name,
+    en: skin.id.split('-').map((word) => word === 'y2k' ? 'Y2K' : word[0].toUpperCase() + word.slice(1)).join(' '),
+    brushName: HERO_BRUSH_INFO[brush].name,
+    desc: skin.desc,
+    t: { ...base.t, ...skin.t },
+    c: { ...base.c, ...skin.c },
+    trail: { color: skin.t.accent, ...skin.trail, brush },
+    hint: { ...base.hint, ...skin.hint },
+  }
+})]
 
 /* ---------------- 演示手势：归一化坐标（0..1） ---------------- */
 export interface Gesture {

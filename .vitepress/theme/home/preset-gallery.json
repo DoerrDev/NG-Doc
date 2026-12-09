@@ -1,0 +1,1157 @@
+[
+  {
+    "id": "bauhaus-point",
+    "name": "包豪斯·点线面",
+    "desc": "赭黄、锈红、青绿和炭黑，圆和胶囊形，背景里是几块安静的几何色面。",
+    "tone": "light",
+    "t": {
+      "bg": "#efe8da",
+      "surface": "#f8f3e9",
+      "surface2": "#ebe2d1",
+      "line": "#ddd2bf",
+      "text": "#2b2a27",
+      "text2": "#5c574f",
+      "text3": "#8d867b",
+      "accent": "#a94a28",
+      "accentSoft": "#f1dccf",
+      "onAccent": "#fff8ee",
+      "micaA": "rgba(217, 147, 43, 0.2)",
+      "micaB": "rgba(47, 127, 122, 0.15)",
+      "r": "999px"
+    },
+    "c": {
+      "key": "#a94a28",
+      "url": "#2f7f7a",
+      "app": "#3d5a80",
+      "ai": "#9c4a6e",
+      "tool": "#a4701c"
+    },
+    "trail": {
+      "brush": "constellation",
+      "color": "#e08a2e",
+      "accent": "#5cc0b8",
+      "width": 3
+    },
+    "hint": {
+      "bg": "#2b2a27f2",
+      "fg": "#efe8da",
+      "border": "#d9932b",
+      "font": "sans-serif"
+    }
+  },
+  {
+    "id": "bauhaus-primary",
+    "name": "包豪斯·原色",
+    "desc": "红、黄、蓝加黑白，方块、直线和粗黑框，形式服从功能。",
+    "tone": "light",
+    "t": {
+      "bg": "#f2efe8",
+      "surface": "#faf8f3",
+      "surface2": "#ece8df",
+      "line": "#d6d0c4",
+      "text": "#111111",
+      "text2": "#45433f",
+      "text3": "#7c7972",
+      "accent": "#c8281e",
+      "accentSoft": "#f7dcd6",
+      "onAccent": "#ffffff",
+      "micaA": "rgba(0, 0, 0, 0)",
+      "micaB": "rgba(0, 0, 0, 0)",
+      "r": "0px"
+    },
+    "c": {
+      "key": "#1f4fa8",
+      "url": "#111111",
+      "app": "#c8281e",
+      "ai": "#8a2fa0",
+      "tool": "#a87400"
+    },
+    "trail": {
+      "brush": "blocks",
+      "color": "#d62a1f",
+      "accent": "#1f4fa8",
+      "width": 5
+    },
+    "hint": {
+      "bg": "#f2c21b",
+      "fg": "#111111",
+      "border": "#111111",
+      "font": "sans-serif"
+    }
+  },
+  {
+    "id": "broadsheet",
+    "name": "纸刊",
+    "desc": "像一份排得很好的报纸：米白新闻纸、墨黑的线、一点朱红，直角，干脆。",
+    "tone": "light",
+    "t": {
+      "bg": "#f6f4ef",
+      "surface": "#fbfaf7",
+      "surface2": "#efece5",
+      "line": "#d8d4ca",
+      "text": "#161513",
+      "text2": "#4a4843",
+      "text3": "#807c74",
+      "accent": "#c63c1d",
+      "accentSoft": "#f6e3dc",
+      "onAccent": "#ffffff",
+      "micaA": "rgba(0, 0, 0, 0)",
+      "micaB": "rgba(0, 0, 0, 0)",
+      "r": "0px"
+    },
+    "c": {
+      "key": "#161513",
+      "url": "#1f5f8b",
+      "app": "#5d4a8a",
+      "ai": "#c63c1d",
+      "tool": "#a86b00"
+    },
+    "trail": {
+      "brush": "echo",
+      "color": "#e8452c",
+      "accent": "#f5b400",
+      "width": 3
+    },
+    "hint": {
+      "bg": "#161513f2",
+      "fg": "#f6f4ef",
+      "border": "#c63c1d",
+      "font": "serif"
+    }
+  },
+  {
+    "id": "clay-sand",
+    "name": "陶与砂",
+    "desc": "手作的质感：烧过的深陶侧栏，砂纸般的底，卡片像压在纸上的陶片。",
+    "tone": "light",
+    "t": {
+      "bg": "#f4ede3",
+      "surface": "#fbf7f1",
+      "surface2": "#f0e7db",
+      "line": "#e0d2c1",
+      "text": "#36281f",
+      "text2": "#65544a",
+      "text3": "#95867a",
+      "accent": "#a4522f",
+      "accentSoft": "#f2dfd3",
+      "onAccent": "#fff8f1",
+      "micaA": "rgba(232, 190, 160, 0.35)",
+      "micaB": "rgba(210, 205, 170, 0.3)",
+      "r": "4px"
+    },
+    "c": {
+      "key": "#a4522f",
+      "url": "#477a7c",
+      "app": "#7b6689",
+      "ai": "#ad5b6a",
+      "tool": "#85752b"
+    },
+    "trail": {
+      "brush": "dust",
+      "color": "#cf8a5e",
+      "accent": "#f6dcb4",
+      "width": 3
+    },
+    "hint": {
+      "bg": "#4a3328f0",
+      "fg": "#f3e7d8",
+      "border": "#6b4c3c",
+      "font": "serif"
+    }
+  },
+  {
+    "id": "crt-amber",
+    "name": "琥珀",
+    "desc": "琥珀色单色显示器：暖光、圆角的显像管、四角微暗，像深夜里还亮着的一台旧电脑。",
+    "tone": "dark",
+    "t": {
+      "bg": "#140d05",
+      "surface": "#1a1108",
+      "surface2": "#22170b",
+      "line": "#3a260f",
+      "text": "#ffc45a",
+      "text2": "#e0a040",
+      "text3": "#a8782f",
+      "accent": "#ffb000",
+      "accentSoft": "rgba(255, 176, 0, 0.1)",
+      "onAccent": "#1a0f00",
+      "micaA": "rgba(255, 176, 0, 0.06)",
+      "micaB": "rgba(255, 120, 0, 0.04)",
+      "r": "6px"
+    },
+    "c": {
+      "key": "#ffc45a",
+      "url": "#ffe2a0",
+      "app": "#ff9a3c",
+      "ai": "#ffd0b0",
+      "tool": "#ff7a2e"
+    },
+    "trail": {
+      "brush": "tube",
+      "color": "#ffb000",
+      "accent": "#fff0c8",
+      "width": 3
+    },
+    "hint": {
+      "bg": "#140d05f2",
+      "fg": "#ffc45a",
+      "border": "#5c3d17",
+      "font": "monospace"
+    }
+  },
+  {
+    "id": "early-sakura",
+    "name": "早樱",
+    "desc": "旧纸色的底，深褐的枝，几朵刚开的粉白樱花，安静地开在窗边。",
+    "tone": "light",
+    "t": {
+      "bg": "#f6f1ee",
+      "surface": "#fcf9f7",
+      "surface2": "#f3ece8",
+      "line": "#e6dbd7",
+      "text": "#33282b",
+      "text2": "#63565a",
+      "text3": "#958a8c",
+      "accent": "#b0566c",
+      "accentSoft": "#f6e4e8",
+      "onAccent": "#ffffff",
+      "micaA": "rgba(244, 196, 208, 0.42)",
+      "micaB": "rgba(232, 214, 190, 0.38)",
+      "r": "9px"
+    },
+    "c": {
+      "key": "#b0566c",
+      "url": "#4f8285",
+      "app": "#7d6896",
+      "ai": "#c06a8c",
+      "tool": "#a8683c"
+    },
+    "trail": {
+      "brush": "branch",
+      "color": "#ef9db4",
+      "accent": "#f7cf7a",
+      "width": 3
+    },
+    "hint": {
+      "bg": "#faf5f2ee",
+      "fg": "#3a2c2f",
+      "border": "#e6d6d3",
+      "font": "system-ui"
+    }
+  },
+  {
+    "id": "gallery-salon",
+    "name": "美术馆·沙龙厅",
+    "desc": "古典博物馆的展厅：深墨绿的墙，鎏金画框，射灯从画框上方斜斜地打下来。",
+    "tone": "dark",
+    "t": {
+      "bg": "#1d2b27",
+      "surface": "#23332e",
+      "surface2": "#2a3c36",
+      "line": "#34473f",
+      "text": "#efe9dc",
+      "text2": "#c4bfae",
+      "text3": "#919a8e",
+      "accent": "#d8b46a",
+      "accentSoft": "rgba(216, 180, 106, 0.12)",
+      "onAccent": "#1d1606",
+      "micaA": "rgba(216, 180, 106, 0.06)",
+      "micaB": "rgba(0, 0, 0, 0.2)",
+      "r": "2px"
+    },
+    "c": {
+      "key": "#e8c070",
+      "url": "#9cc4d0",
+      "app": "#c4acd8",
+      "ai": "#e8909a",
+      "tool": "#b8d090"
+    },
+    "trail": {
+      "brush": "lightpaint",
+      "color": "#e8c070",
+      "accent": "#c8464e",
+      "width": 3
+    },
+    "hint": {
+      "bg": "#1d2b27f2",
+      "fg": "#efe6cf",
+      "border": "#c9a65a",
+      "font": "serif"
+    }
+  },
+  {
+    "id": "gallery-white",
+    "name": "美术馆·白盒子",
+    "desc": "当代美术馆的白墙：卡片是挂在墙上的画，细黑框、墙上投影、顶上的射灯，选中的作品贴一枚红点。",
+    "tone": "light",
+    "t": {
+      "bg": "#f4f3f0",
+      "surface": "#ffffff",
+      "surface2": "#f2f1ee",
+      "line": "#e4e2dc",
+      "text": "#1a1a1a",
+      "text2": "#4d4c49",
+      "text3": "#85837e",
+      "accent": "#1a1a1a",
+      "accentSoft": "#eceae5",
+      "onAccent": "#ffffff",
+      "micaA": "rgba(255, 252, 240, 0.6)",
+      "micaB": "rgba(255, 255, 255, 0.4)",
+      "r": "0px"
+    },
+    "c": {
+      "key": "#1a1a1a",
+      "url": "#2f5f78",
+      "app": "#5e4a7e",
+      "ai": "#b8322a",
+      "tool": "#8a6424"
+    },
+    "trail": {
+      "brush": "lightpaint",
+      "color": "#f0c27a",
+      "accent": "#7fb4ff",
+      "width": 3
+    },
+    "hint": {
+      "bg": "#fffffff2",
+      "fg": "#1a1a1a",
+      "border": "#e0ddd6",
+      "font": "sans-serif"
+    }
+  },
+  {
+    "id": "glass-rose",
+    "name": "彩窗·玫瑰窗",
+    "desc": "教堂的彩色玻璃窗：黑色铅条框着宝石色的玻璃，光从后面透过来。",
+    "tone": "dark",
+    "t": {
+      "bg": "#121014",
+      "surface": "#19161b",
+      "surface2": "#201c22",
+      "line": "#2e2830",
+      "text": "#f1ebe2",
+      "text2": "#c4bbb2",
+      "text3": "#92898f",
+      "accent": "#f0c060",
+      "accentSoft": "rgba(240, 192, 96, 0.12)",
+      "onAccent": "#1d1204",
+      "micaA": "rgba(200, 40, 60, 0.1)",
+      "micaB": "rgba(40, 80, 184, 0.1)",
+      "r": "4px"
+    },
+    "c": {
+      "key": "#ff7a8a",
+      "url": "#6fd0e0",
+      "app": "#b58cff",
+      "ai": "#f0c060",
+      "tool": "#6fd69a"
+    },
+    "trail": {
+      "brush": "lightpaint",
+      "color": "#e8485c",
+      "accent": "#5f8cff",
+      "width": 3
+    },
+    "hint": {
+      "bg": "#121014f0",
+      "fg": "#ffe3a0",
+      "border": "#c8283c",
+      "font": "serif"
+    }
+  },
+  {
+    "id": "glass-tiffany",
+    "name": "彩窗·蒂凡尼",
+    "desc": "台灯的灯罩玻璃：乳白和蜂蜜色的乳光玻璃，古铜色的焊线，暖暖地亮着。",
+    "tone": "light",
+    "t": {
+      "bg": "#f4ead6",
+      "surface": "#fbf5e8",
+      "surface2": "#f1e6cf",
+      "line": "#e0d0b0",
+      "text": "#2f2416",
+      "text2": "#5e4d36",
+      "text3": "#8a785e",
+      "accent": "#2f6f6a",
+      "accentSoft": "rgba(47, 111, 106, 0.1)",
+      "onAccent": "#ffffff",
+      "micaA": "rgba(240, 180, 80, 0.22)",
+      "micaB": "rgba(120, 160, 90, 0.12)",
+      "r": "8px"
+    },
+    "c": {
+      "key": "#2f6f6a",
+      "url": "#3a5f9a",
+      "app": "#7a4f8a",
+      "ai": "#a2501f",
+      "tool": "#5a7a2a"
+    },
+    "trail": {
+      "brush": "ember",
+      "color": "#e8a23a",
+      "accent": "#fff0c8",
+      "width": 3
+    },
+    "hint": {
+      "bg": "#fbf3e0f2",
+      "fg": "#3a2c1c",
+      "border": "#4a3a28",
+      "font": "serif"
+    }
+  },
+  {
+    "id": "graphite",
+    "name": "石墨",
+    "desc": "工程图纸一样精确：石墨灰、点阵网格、卡片四角的定位标记，只有一抹新芽绿。",
+    "tone": "dark",
+    "t": {
+      "bg": "#121314",
+      "surface": "#18191b",
+      "surface2": "#1e1f22",
+      "line": "#2a2c30",
+      "text": "#e8e9ea",
+      "text2": "#a9adb2",
+      "text3": "#7b8087",
+      "accent": "#c5f05a",
+      "accentSoft": "rgba(197, 240, 90, 0.09)",
+      "onAccent": "#141a05",
+      "micaA": "rgba(197, 240, 90, 0.04)",
+      "micaB": "rgba(120, 140, 160, 0.06)",
+      "r": "2px"
+    },
+    "c": {
+      "key": "#c5f05a",
+      "url": "#6cc8e8",
+      "app": "#b1a4f0",
+      "ai": "#f08ac0",
+      "tool": "#f0b443"
+    },
+    "trail": {
+      "brush": "fiber",
+      "color": "#9bd83a",
+      "accent": "#eaffc4",
+      "width": 3
+    },
+    "hint": {
+      "bg": "#121314f0",
+      "fg": "#c5f05a",
+      "border": "#3d4046",
+      "font": "monospace"
+    }
+  },
+  {
+    "id": "hygge-hearth",
+    "name": "北欧·壁炉之夜",
+    "desc": "壁炉边的夜晚：深暖的木色，火光从角落透出来，几粒余烬慢慢往上飘。",
+    "tone": "dark",
+    "t": {
+      "bg": "#211a15",
+      "surface": "#2a211b",
+      "surface2": "#31271f",
+      "line": "#3d3128",
+      "text": "#f1e6d6",
+      "text2": "#c9b9a4",
+      "text3": "#9a8a76",
+      "accent": "#f2a54a",
+      "accentSoft": "rgba(242, 165, 74, 0.13)",
+      "onAccent": "#2a1604",
+      "micaA": "rgba(255, 130, 50, 0.1)",
+      "micaB": "rgba(255, 190, 100, 0.05)",
+      "r": "10px"
+    },
+    "c": {
+      "key": "#f2a54a",
+      "url": "#8fbcb2",
+      "app": "#c0a8d0",
+      "ai": "#e8a0a8",
+      "tool": "#c4c07a"
+    },
+    "trail": {
+      "brush": "ember",
+      "color": "#ff7a2e",
+      "accent": "#ffe1a0",
+      "width": 3
+    },
+    "hint": {
+      "bg": "#211a15f2",
+      "fg": "#ffd49a",
+      "border": "#6a4a2e",
+      "font": "system-ui"
+    }
+  },
+  {
+    "id": "hygge-wool",
+    "name": "北欧·燕麦羊毛",
+    "desc": "北欧冬天的白天：燕麦色、一条织纹毛毯、灰绿的抱枕、桌上一支点着的蜡烛。",
+    "tone": "light",
+    "t": {
+      "bg": "#efe7da",
+      "surface": "#f8f3ea",
+      "surface2": "#ece3d4",
+      "line": "#ddd1bd",
+      "text": "#3a322a",
+      "text2": "#6a5f52",
+      "text3": "#93887a",
+      "accent": "#a65a2e",
+      "accentSoft": "#f3e0d0",
+      "onAccent": "#ffffff",
+      "micaA": "rgba(240, 170, 100, 0.15)",
+      "micaB": "rgba(127, 148, 120, 0.12)",
+      "r": "12px"
+    },
+    "c": {
+      "key": "#a65a2e",
+      "url": "#4f7a76",
+      "app": "#6f6290",
+      "ai": "#a2526a",
+      "tool": "#6f7f3a"
+    },
+    "trail": {
+      "brush": "ember",
+      "color": "#f0903a",
+      "accent": "#fff0c8",
+      "width": 3
+    },
+    "hint": {
+      "bg": "#f8f3eaf2",
+      "fg": "#3a322a",
+      "border": "#ddd1bd",
+      "font": "system-ui"
+    }
+  },
+  {
+    "id": "morning-mist",
+    "name": "晨雾",
+    "desc": "没有边框也没有阴影，白纸上几块雾蓝的色面，留白就是全部的装饰。",
+    "tone": "light",
+    "t": {
+      "bg": "#fbfcfc",
+      "surface": "#f0f4f5",
+      "surface2": "#e6ecee",
+      "line": "#e7ecee",
+      "text": "#22303a",
+      "text2": "#51606b",
+      "text3": "#85939c",
+      "accent": "#4a7591",
+      "accentSoft": "#dde9f0",
+      "onAccent": "#ffffff",
+      "micaA": "rgba(190, 212, 226, 0.4)",
+      "micaB": "rgba(232, 222, 200, 0.3)",
+      "r": "12px"
+    },
+    "c": {
+      "key": "#4a7591",
+      "url": "#3f8580",
+      "app": "#76699c",
+      "ai": "#a95f7c",
+      "tool": "#a8743f"
+    },
+    "trail": {
+      "brush": "inkbleed",
+      "color": "#6f9fc0",
+      "accent": "#d8b98c",
+      "width": 4
+    },
+    "hint": {
+      "bg": "#4a7591e6",
+      "fg": "#ffffff",
+      "border": "#00000000",
+      "font": "system-ui"
+    }
+  },
+  {
+    "id": "moss-linen",
+    "name": "苔与麻",
+    "desc": "亚麻纸底配苔绿与暖石灰，安静、温和，像午后窗边的一盆绿植。",
+    "tone": "light",
+    "t": {
+      "bg": "#f4f1ea",
+      "surface": "#fbf9f4",
+      "surface2": "#f1ede4",
+      "line": "#e2dccf",
+      "text": "#2f3329",
+      "text2": "#5c5f53",
+      "text3": "#8b8c80",
+      "accent": "#4d7a47",
+      "accentSoft": "#e5ecdc",
+      "onAccent": "#ffffff",
+      "micaA": "rgba(190, 210, 170, 0.45)",
+      "micaB": "rgba(236, 208, 180, 0.38)",
+      "r": "9px"
+    },
+    "c": {
+      "key": "#4d7a47",
+      "url": "#3d7f84",
+      "app": "#7a6a9a",
+      "ai": "#b0607a",
+      "tool": "#b8733a"
+    },
+    "trail": {
+      "brush": "vine",
+      "color": "#79a861",
+      "accent": "#f2b38c",
+      "width": 3
+    },
+    "hint": {
+      "bg": "#f7f4edee",
+      "fg": "#2f3329",
+      "border": "#dcd5c6",
+      "font": "system-ui"
+    }
+  },
+  {
+    "id": "neu-basalt",
+    "name": "炭岩",
+    "desc": "新拟物：温暖的炭灰岩面，圆润得像河里的卵石，选中的地方从里面透出琥珀色的光。",
+    "tone": "dark",
+    "t": {
+      "bg": "#2b2926",
+      "surface": "#2b2926",
+      "surface2": "#272522",
+      "line": "#36332e",
+      "text": "#ece6dc",
+      "text2": "#bdb5a8",
+      "text3": "#8f877c",
+      "accent": "#e9a85a",
+      "accentSoft": "rgba(233, 168, 90, 0.12)",
+      "onAccent": "#2a1a06",
+      "micaA": "rgba(0, 0, 0, 0)",
+      "micaB": "rgba(0, 0, 0, 0)",
+      "r": "16px"
+    },
+    "c": {
+      "key": "#e9a85a",
+      "url": "#8ec8bf",
+      "app": "#b8a8d8",
+      "ai": "#e49cb4",
+      "tool": "#d7b77a"
+    },
+    "trail": {
+      "brush": "comet",
+      "color": "#f0a050",
+      "accent": "#fff1d6",
+      "width": 4
+    },
+    "hint": {
+      "bg": "#2b2926f2",
+      "fg": "#f0a050",
+      "border": "#3a3732",
+      "font": "system-ui"
+    }
+  },
+  {
+    "id": "neu-porcelain",
+    "name": "白瓷",
+    "desc": "新拟物：同一块瓷面上压出和鼓起的形状，选中的东西是被按下去的。",
+    "tone": "light",
+    "t": {
+      "bg": "#e7eaef",
+      "surface": "#e7eaef",
+      "surface2": "#e0e4ea",
+      "line": "#d6dbe3",
+      "text": "#2b313c",
+      "text2": "#565f6d",
+      "text3": "#7d8696",
+      "accent": "#4a6fa5",
+      "accentSoft": "#dbe3ef",
+      "onAccent": "#ffffff",
+      "micaA": "rgba(255, 255, 255, 0)",
+      "micaB": "rgba(255, 255, 255, 0)",
+      "r": "10px"
+    },
+    "c": {
+      "key": "#4a6fa5",
+      "url": "#33807d",
+      "app": "#6e5fa0",
+      "ai": "#a6527a",
+      "tool": "#a46a32"
+    },
+    "trail": {
+      "brush": "bubble",
+      "color": "#6f9bd8",
+      "accent": "#ffffff",
+      "width": 4
+    },
+    "hint": {
+      "bg": "#e7eaeff2",
+      "fg": "#2e3440",
+      "border": "#ffffff",
+      "font": "system-ui"
+    }
+  },
+  {
+    "id": "night-lake",
+    "name": "夜湖",
+    "desc": "有景深的夜色：水面一样的渐变，卡片顶边带一线月光，选中处亮起萤火般的暖光。",
+    "tone": "dark",
+    "t": {
+      "bg": "#141b20",
+      "surface": "#1b242a",
+      "surface2": "#202a31",
+      "line": "#26323a",
+      "text": "#e6e9e4",
+      "text2": "#b2bbb7",
+      "text3": "#85908e",
+      "accent": "#e8c47a",
+      "accentSoft": "rgba(232, 196, 122, 0.12)",
+      "onAccent": "#231a08",
+      "micaA": "rgba(90, 140, 150, 0.16)",
+      "micaB": "rgba(230, 200, 120, 0.06)",
+      "r": "10px"
+    },
+    "c": {
+      "key": "#8fbfd0",
+      "url": "#86c7b5",
+      "app": "#b3a7da",
+      "ai": "#e1a0b6",
+      "tool": "#e8c47a"
+    },
+    "trail": {
+      "brush": "firefly",
+      "color": "#f2cf72",
+      "accent": "#fff8de",
+      "width": 3
+    },
+    "hint": {
+      "bg": "#141c22e6",
+      "fg": "#f3e2b6",
+      "border": "#f2cf7255",
+      "font": "system-ui"
+    }
+  },
+  {
+    "id": "noir-blinds",
+    "name": "黑色电影·百叶窗",
+    "desc": "四十年代的黑白片：百叶窗把光切成一条条斜进来，胶片颗粒，只有一点暗红。",
+    "tone": "dark",
+    "t": {
+      "bg": "#0d0d0d",
+      "surface": "#141414",
+      "surface2": "#1a1a1a",
+      "line": "#262626",
+      "text": "#f2f2f2",
+      "text2": "#bdbdbd",
+      "text3": "#8a8a8a",
+      "accent": "#f2f2f2",
+      "accentSoft": "rgba(255, 255, 255, 0.08)",
+      "onAccent": "#0d0d0d",
+      "micaA": "rgba(255, 255, 255, 0.04)",
+      "micaB": "rgba(168, 32, 42, 0.05)",
+      "r": "0px"
+    },
+    "c": {
+      "key": "#f2f2f2",
+      "url": "#a6b8c4",
+      "app": "#c4b8a0",
+      "ai": "#d0606a",
+      "tool": "#a8a8a8"
+    },
+    "trail": {
+      "brush": "smoke",
+      "color": "#b8b8b8",
+      "width": 4
+    },
+    "hint": {
+      "bg": "#0d0d0df2",
+      "fg": "#f2f2f2",
+      "border": "#a8202a",
+      "font": "serif"
+    }
+  },
+  {
+    "id": "noir-rain",
+    "name": "黑色电影·雨夜",
+    "desc": "新黑色电影：下着雨的蓝黑夜，湿透的街面，一块暗红的霓虹招牌嗡嗡地亮着。",
+    "tone": "dark",
+    "t": {
+      "bg": "#0b0c0f",
+      "surface": "#111318",
+      "surface2": "#161920",
+      "line": "#22262f",
+      "text": "#e6e8ec",
+      "text2": "#aeb3bd",
+      "text3": "#7f8592",
+      "accent": "#ff5a64",
+      "accentSoft": "rgba(224, 58, 70, 0.12)",
+      "onAccent": "#1a0406",
+      "micaA": "rgba(80, 100, 140, 0.08)",
+      "micaB": "rgba(224, 58, 70, 0.06)",
+      "r": "4px"
+    },
+    "c": {
+      "key": "#e6e8ec",
+      "url": "#8fb0d8",
+      "app": "#b0a6d0",
+      "ai": "#ff6b74",
+      "tool": "#d0a878"
+    },
+    "trail": {
+      "brush": "smoke",
+      "color": "#c84a52",
+      "width": 4
+    },
+    "hint": {
+      "bg": "#0b0c0ff2",
+      "fg": "#ff6b74",
+      "border": "#e03a4688",
+      "font": "sans-serif"
+    }
+  },
+  {
+    "id": "notebook-grid",
+    "name": "笔记本·方格",
+    "desc": "一本方格笔记本：蓝色圆珠笔、黄色荧光笔划过的重点、手画出来的歪歪的框。",
+    "tone": "light",
+    "t": {
+      "bg": "#fbfbf7",
+      "surface": "#fefefb",
+      "surface2": "#f3f3ec",
+      "line": "#dde3ec",
+      "text": "#1f2a44",
+      "text2": "#4a5470",
+      "text3": "#7d869c",
+      "accent": "#2a4fa8",
+      "accentSoft": "rgba(255, 226, 60, 0.4)",
+      "onAccent": "#ffffff",
+      "micaA": "rgba(255, 226, 60, 0.12)",
+      "micaB": "rgba(70, 120, 200, 0.08)",
+      "r": "6px"
+    },
+    "c": {
+      "key": "#2a4fa8",
+      "url": "#1f7a7a",
+      "app": "#6a3fa0",
+      "ai": "#c8352e",
+      "tool": "#b0621a"
+    },
+    "trail": {
+      "brush": "nib",
+      "color": "#3a64c8",
+      "width": 3
+    },
+    "hint": {
+      "bg": "#ffe58af2",
+      "fg": "#2a2a1a",
+      "border": "#e0c040",
+      "font": "sans-serif"
+    }
+  },
+  {
+    "id": "notebook-journal",
+    "name": "笔记本·手账",
+    "desc": "一本米色横线手账：铅笔写的字，几条和纸胶带，一张牛皮纸标签。",
+    "tone": "light",
+    "t": {
+      "bg": "#f7f1e3",
+      "surface": "#fbf7ec",
+      "surface2": "#f1e9d6",
+      "line": "#e3d8c2",
+      "text": "#3b3a38",
+      "text2": "#66625c",
+      "text3": "#8f897f",
+      "accent": "#b2553f",
+      "accentSoft": "rgba(178, 85, 63, 0.1)",
+      "onAccent": "#ffffff",
+      "micaA": "rgba(235, 150, 130, 0.12)",
+      "micaB": "rgba(140, 180, 150, 0.12)",
+      "r": "5px"
+    },
+    "c": {
+      "key": "#b2553f",
+      "url": "#3f7a78",
+      "app": "#72609a",
+      "ai": "#a84f78",
+      "tool": "#8a6a24"
+    },
+    "trail": {
+      "brush": "sketch",
+      "color": "#7b7f88",
+      "accent": "#e8857a",
+      "width": 3
+    },
+    "hint": {
+      "bg": "#f7f1e3f2",
+      "fg": "#3b3a38",
+      "border": "#c9a98a",
+      "font": "serif"
+    }
+  },
+  {
+    "id": "riso-pink",
+    "name": "孔版·荧光粉",
+    "desc": "孔版印刷的小册子：蓝色油墨印的字，荧光粉的第二色，套色总是差那么一点点。",
+    "tone": "light",
+    "t": {
+      "bg": "#f6f2e9",
+      "surface": "#fbf8f1",
+      "surface2": "#f0eadd",
+      "line": "#e2d9cb",
+      "text": "#1f3a7a",
+      "text2": "#4a5f95",
+      "text3": "#7d88ad",
+      "accent": "#2457c5",
+      "accentSoft": "#ffe1f1",
+      "onAccent": "#ffffff",
+      "micaA": "rgba(255, 72, 176, 0.1)",
+      "micaB": "rgba(36, 87, 197, 0.08)",
+      "r": "3px"
+    },
+    "c": {
+      "key": "#2457c5",
+      "url": "#0f7f8a",
+      "app": "#6a3fb5",
+      "ai": "#d1297f",
+      "tool": "#c45a1a"
+    },
+    "trail": {
+      "brush": "inkbleed",
+      "color": "#ff48b0",
+      "accent": "#2457c5",
+      "width": 4
+    },
+    "hint": {
+      "bg": "#fbf8f1",
+      "fg": "#1f3a7a",
+      "border": "#ff48b0",
+      "font": "sans-serif"
+    }
+  },
+  {
+    "id": "spring-breeze",
+    "name": "春风",
+    "desc": "淡青的春日天色，一阵风吹过，樱花瓣顺着手势散开。",
+    "tone": "light",
+    "t": {
+      "bg": "#f1f5f6",
+      "surface": "#fbfdfd",
+      "surface2": "#eef3f5",
+      "line": "#dce5e9",
+      "text": "#26303a",
+      "text2": "#55616c",
+      "text3": "#8894a0",
+      "accent": "#b54d70",
+      "accentSoft": "#f8e6ed",
+      "onAccent": "#ffffff",
+      "micaA": "rgba(186, 216, 232, 0.5)",
+      "micaB": "rgba(246, 200, 214, 0.36)",
+      "r": "10px"
+    },
+    "c": {
+      "key": "#4f7fa8",
+      "url": "#3f8a8a",
+      "app": "#7c6aa6",
+      "ai": "#b54d70",
+      "tool": "#b06e3e"
+    },
+    "trail": {
+      "brush": "petalstorm",
+      "color": "#f19bb6",
+      "accent": "#fff3d4",
+      "width": 3
+    },
+    "hint": {
+      "bg": "#f6f9fbee",
+      "fg": "#26303a",
+      "border": "#d6e0e6",
+      "font": "system-ui"
+    }
+  },
+  {
+    "id": "summer-orchard",
+    "name": "夏日果园",
+    "desc": "番茄红、柠檬黄、叶子绿，粗粗的轮廓，按钮按下去会弹一下，像夏天的果园。",
+    "tone": "light",
+    "t": {
+      "bg": "#fff8ec",
+      "surface": "#ffffff",
+      "surface2": "#fff3dc",
+      "line": "#f1e1c6",
+      "text": "#2a2522",
+      "text2": "#5a5048",
+      "text3": "#8c8178",
+      "accent": "#d23f27",
+      "accentSoft": "#ffe3da",
+      "onAccent": "#ffffff",
+      "micaA": "rgba(255, 200, 61, 0.35)",
+      "micaB": "rgba(120, 200, 130, 0.25)",
+      "r": "12px"
+    },
+    "c": {
+      "key": "#d23f27",
+      "url": "#1f7fa8",
+      "app": "#7a52b3",
+      "ai": "#d1397a",
+      "tool": "#2b8045"
+    },
+    "trail": {
+      "brush": "ribbon",
+      "color": "#ff6b4a",
+      "accent": "#ffc83d",
+      "width": 5
+    },
+    "hint": {
+      "bg": "#ffd86b",
+      "fg": "#2a2522",
+      "border": "#2a2522",
+      "font": "system-ui"
+    }
+  },
+  {
+    "id": "washi-indigo",
+    "name": "藍染",
+    "desc": "靛蓝染过的纸，侧栏是青海波纹，留白的地方像防染出来的本色。",
+    "tone": "dark",
+    "t": {
+      "bg": "#1a2540",
+      "surface": "#202d4c",
+      "surface2": "#263556",
+      "line": "#2e3d60",
+      "text": "#f1ece0",
+      "text2": "#c6c8cf",
+      "text3": "#8e98ae",
+      "accent": "#f1ece0",
+      "accentSoft": "rgba(241, 236, 224, 0.1)",
+      "onAccent": "#1a2540",
+      "micaA": "rgba(90, 130, 200, 0.14)",
+      "micaB": "rgba(241, 236, 224, 0.04)",
+      "r": "4px"
+    },
+    "c": {
+      "key": "#b7cdf3",
+      "url": "#8fd3cf",
+      "app": "#c7b6f0",
+      "ai": "#f2a7c2",
+      "tool": "#e8bf6e"
+    },
+    "trail": {
+      "brush": "drybrush",
+      "color": "#6f95d8",
+      "width": 5
+    },
+    "hint": {
+      "bg": "#1a2540f2",
+      "fg": "#f1ece0",
+      "border": "#f1ece055",
+      "font": "serif"
+    }
+  },
+  {
+    "id": "washi-kozo",
+    "name": "楮纸·朱印",
+    "desc": "带纤维的楮皮纸，墨色的字，选中处落一方小小的朱印。",
+    "tone": "light",
+    "t": {
+      "bg": "#f3eee3",
+      "surface": "#f8f4ec",
+      "surface2": "#eee8dc",
+      "line": "#e0d7c6",
+      "text": "#2a2622",
+      "text2": "#5d554c",
+      "text3": "#8f857a",
+      "accent": "#b8371f",
+      "accentSoft": "#f3dfd6",
+      "onAccent": "#fffaf2",
+      "micaA": "rgba(230, 214, 186, 0.4)",
+      "micaB": "rgba(214, 200, 180, 0.3)",
+      "r": "3px"
+    },
+    "c": {
+      "key": "#2a2622",
+      "url": "#3b6a78",
+      "app": "#6d5a85",
+      "ai": "#b8371f",
+      "tool": "#8a6a2e"
+    },
+    "trail": {
+      "brush": "brush",
+      "color": "#c4432b",
+      "width": 5
+    },
+    "hint": {
+      "bg": "#f6f1e6f2",
+      "fg": "#2a2622",
+      "border": "#b8371f",
+      "font": "serif"
+    }
+  },
+  {
+    "id": "y2k-aqua",
+    "name": "Y2K·铝与凝胶",
+    "desc": "千禧年的电子产品：拉丝铝、镀铬的高光、水蓝色的果冻按钮和一块背光小屏。",
+    "tone": "light",
+    "t": {
+      "bg": "#e9ecf0",
+      "surface": "#f6f8fa",
+      "surface2": "#e3e7ec",
+      "line": "#cdd3dc",
+      "text": "#1c2330",
+      "text2": "#4b5566",
+      "text3": "#7a8494",
+      "accent": "#1f6fd6",
+      "accentSoft": "#dbe9fb",
+      "onAccent": "#ffffff",
+      "micaA": "rgba(140, 202, 255, 0.35)",
+      "micaB": "rgba(255, 255, 255, 0.5)",
+      "r": "8px"
+    },
+    "c": {
+      "key": "#1f6fd6",
+      "url": "#0f8a8f",
+      "app": "#6a4fc0",
+      "ai": "#c0407f",
+      "tool": "#c0661a"
+    },
+    "trail": {
+      "brush": "blade",
+      "color": "#9fb8d8",
+      "accent": "#ffffff",
+      "width": 4
+    },
+    "hint": {
+      "bg": "#eef1f5f2",
+      "fg": "#1c2330",
+      "border": "#a7b0bd",
+      "font": "system-ui"
+    }
+  },
+  {
+    "id": "y2k-iris",
+    "name": "Y2K·镭射",
+    "desc": "枪灰色的铬，配镭射幻彩：粉、青、柠檬绿在高光里流转；浅色是珍珠白。",
+    "tone": "dark",
+    "t": {
+      "bg": "#0f1115",
+      "surface": "#171a20",
+      "surface2": "#1d2128",
+      "line": "#2a2f38",
+      "text": "#eef0f5",
+      "text2": "#b9bfcb",
+      "text3": "#868d9a",
+      "accent": "#9ff0ff",
+      "accentSoft": "rgba(159, 240, 255, 0.1)",
+      "onAccent": "#04161b",
+      "micaA": "rgba(255, 154, 213, 0.08)",
+      "micaB": "rgba(159, 240, 255, 0.07)",
+      "r": "10px"
+    },
+    "c": {
+      "key": "#9ff0ff",
+      "url": "#b6f28a",
+      "app": "#c3b1ff",
+      "ai": "#ff9ad5",
+      "tool": "#ffd59a"
+    },
+    "trail": {
+      "brush": "aurora",
+      "color": "#ff9ad5",
+      "accent": "#8ff0ff",
+      "width": 4
+    },
+    "hint": {
+      "bg": "#171a20f2",
+      "fg": "#9ff0ff",
+      "border": "#ff9ad5",
+      "font": "system-ui"
+    }
+  }
+]

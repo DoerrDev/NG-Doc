@@ -11,7 +11,12 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-打开 <http://127.0.0.1:4175/>。用 `Ctrl + C` 停止预览。
+打开 <http://127.0.0.1:4175/NG-Doc/>。用 `Ctrl + C` 停止预览。
+
+## 同步首页皮肤
+
+桌面端增改带 `skin.json` 的内置皮肤后，在 `NG-Doc` 下执行 `npm.cmd run sync:skins`。
+脚本默认读取同一工作区的 `../src/skins/presets`，独立检出时可用 `npm.cmd run sync:skins -- <预设目录>` 指定路径。生成的 `preset-gallery.json` 随文档站构建。
 
 ## 构建
 

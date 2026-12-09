@@ -40,7 +40,7 @@ const glyphs = rows.map(glyph)
 .ngw {
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: calc(var(--r) + 4px);
+  border-radius: min(calc(var(--r) + 4px), 24px);
   background: var(--bg);
   color: var(--text);
   font-size: 12.5px;

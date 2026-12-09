@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// 皮肤走马灯：两份卡片首尾相接，匀速慢慢向左滚。
+// 皮肤走马灯：两份卡片首尾相接，匀速向左滚。
 // 鼠标移上去缓缓停下，方便在卡片窗口上画一笔；也可以按住卡片空白处拖动。
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
@@ -7,28 +7,38 @@ import { SKINS, skinStyle } from './data'
 import { TrailStage, prefersReduced, showHint } from './trail'
 import SkinWindow from './SkinWindow.vue'
 
-const SPEED = 22 // px/s
+const SPEED = 88 // px/s
 const rail = ref<HTMLElement>()
 const track = ref<HTMLElement>()
 const still = ref(false)
-let stages: TrailStage[] = []
+const stages = new Map<HTMLElement, TrailStage>()
 let raf = 0
 let io: IntersectionObserver | undefined
+let cardObserver: IntersectionObserver | undefined
 
 onMounted(() => {
   const root = rail.value!
-  stages = [...root.querySelectorAll<HTMLElement>('[data-skin]')].map((card, i) => {
-    const skin = SKINS.find((s) => s.id === card.dataset.skin)!
-    const win = card.querySelector<HTMLElement>('.win')!
-    return new TrailStage(card.querySelector('canvas')!, {
-      trail: skin.trail, interactive: true, startIndex: i, size: 0.5, gap: 1600,
-      onHit: (g) => showHint(win, g.key, g.name),
-    })
-  })
-  if (prefersReduced()) {
-    still.value = true
-    return
-  }
+  still.value = prefersReduced()
+  const byId = new Map(SKINS.map((skin, index) => [skin.id, { skin, index }]))
+  // 只在卡片靠近视口时创建画布舞台，离开后释放其动画和监听。
+  cardObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const card = entry.target as HTMLElement
+      if (!entry.isIntersecting) {
+        stages.get(card)?.destroy()
+        stages.delete(card)
+      } else if (!stages.has(card)) {
+        const { skin, index } = byId.get(card.dataset.skin!)!
+        const win = card.querySelector<HTMLElement>('.win')!
+        stages.set(card, new TrailStage(card.querySelector('canvas')!, {
+          trail: skin.trail, interactive: true, startIndex: index, size: 0.5, gap: 1600,
+          onHit: (g) => showHint(win, g.key, g.name),
+        }))
+      }
+    }
+  }, { rootMargin: '100px' })
+  root.querySelectorAll('[data-skin]').forEach((card) => cardObserver!.observe(card))
+  if (still.value) return
   let off = 0
   let v = SPEED
   let target = SPEED
@@ -46,6 +56,7 @@ onMounted(() => {
     if (drag) off = drag.off - (e.clientX - drag.x)
   })
   root.addEventListener('pointerup', () => (drag = null))
+  root.addEventListener('pointercancel', () => (drag = null))
   io = new IntersectionObserver(([e]) => (visible = e.isIntersecting))
   io.observe(root)
   const tick = (now: number) => {
@@ -66,7 +77,9 @@ onMounted(() => {
 onBeforeUnmount(() => {
   cancelAnimationFrame(raf)
   io?.disconnect()
+  cardObserver?.disconnect()
   stages.forEach((s) => s.destroy())
+  stages.clear()
 })
 </script>
 
@@ -101,6 +114,10 @@ onBeforeUnmount(() => {
 
 .rail.still {
   overflow-x: auto;
+}
+
+.still .track > [aria-hidden='true'] {
+  display: none;
 }
 
 .track {
