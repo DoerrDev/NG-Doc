@@ -38,7 +38,7 @@ AI actions always run after you release the trigger. The immediate option under 
 
 Select text in any app, then draw the gesture or press its hotkey.
 
-- **Reading the selection.** NextGestures presses <Keys k="Ctrl+C" /> once to read the selection. It works with text that the app allows you to copy and restores the previous clipboard content after reading.
+- **Reading the selection.** NextGestures presses <Keys k="Ctrl+C" /> once to read the selection. It works with text that the app allows you to copy and restores the previous clipboard content after reading. On macOS, NextGestures first reads the selection directly through Accessibility and presses <Keys k="⌘+C" /> only if that fails. To replace text, it presses <Keys k="⌘+V" />.
 - **While processing.** A card appears immediately near your selection. Its title shows the action name with a blinking dot. Shimmering placeholders give way to the response as it arrives.
 - **Canceling.** Press <Keys k="Esc" />, click outside the card, or switch to another window. The card closes and the request is canceled.
 - **Running another action.** Only one AI action can run at a time. If you trigger another one while the first is running, you’ll see “Another AI action is in progress. Please wait.”
@@ -59,7 +59,7 @@ A result card contains a muted title and the result text.
 - **Copy.** When generation ends, click the card to copy the result. The title briefly shows “Copied ✓”. Hovering over the card shows “click to copy”.
 - **Close.** Press <Keys k="Esc" />, click outside the card, or switch windows. Click a notice or error card to dismiss it.
 - **Position.** When the card appears above your selection, its top edge stays in place. The card reserves space based on the length of the original text, so it doesn’t jump as the response arrives.
-- **Appearance.** The card follows the Windows light or dark color mode.
+- **Appearance.** The card follows the system light or dark color mode.
 
 Two special cases apply when replacing a selection.
 
@@ -67,7 +67,7 @@ Two special cases apply when replacing a selection.
 - **The replacement fails.** This can happen in ordinary web page text, read-only documents, or password fields, or if you switch windows or change the selection during processing. NextGestures checks whether the paste succeeded. If it didn’t, it shows an **AI result** card from which you can copy the result.
 
 ::: tip Undo a replacement
-Press <Keys k="Ctrl+Z" /> in the original app if it supports undo.
+Press <Keys k="Ctrl+Z" /> (<Keys k="⌘+Z" /> on macOS) in the original app if it supports undo.
 :::
 
 ## Frequently asked questions {#常见问题}

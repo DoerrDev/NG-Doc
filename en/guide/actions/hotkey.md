@@ -34,6 +34,12 @@ NextGestures ignores media keys, numeric keypad keys, and other keys outside thi
 
 NextGestures intercepts supported keys during recording. You can record combinations such as <Keys k="Win+←" /> or shortcuts already assigned to other apps without triggering them. Windows reserves <Keys k="Win+L" /> and <Keys k="Ctrl+Alt+Delete" />, which are unavailable for recording.
 
+::: tip Keys on macOS
+- The app shows <Keys k="Ctrl" />, <Keys k="Alt" />, and <Keys k="Win" /> as Control, Option, and Command. To send a common Mac shortcut such as <Keys k="⌘+W" />, hold Command while recording. A combination recorded with Control sends the Control key.
+- In a config imported from Windows, `ctrl` means the Control key on macOS. It is not converted to Command, so re-record the combination if needed.
+- Only <Keys k="F1" /> through <Keys k="F20" /> are supported. F21–F24 and `PrintScreen` are not. <Keys k="Insert" /> maps to the Help key on Mac keyboards.
+:::
+
 ## Where keys are sent {#按键发到哪里}
 
 NextGestures sends the recorded combination to the foreground window with keyboard focus, as if you had pressed it yourself. Bring the intended window to the foreground before using the gesture, even if your pointer is already over it.

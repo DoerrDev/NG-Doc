@@ -34,6 +34,12 @@
 
 錄製時，這些按鍵會被 NextGestures 先截獲，所以 <Keys k="Win+方向鍵" />、已被其他軟體佔用的快速鍵也能錄到，而且錄製期間不會觸發它們。不過 Windows 不允許攔截 <Keys k="Win+L" /> 和 <Keys k="Ctrl+Alt+Delete" />，這兩個無法錄製。
 
+::: tip macOS 上的按鍵
+- 介面把 <Keys k="Ctrl" />、<Keys k="Alt" />、<Keys k="Win" /> 顯示為 Control、Option、Command。要傳送 macOS 常用的 <Keys k="⌘+W" /> 這類組合，錄製時請按住 Command 鍵；錄成 Control 就會真的傳送 Control 鍵。
+- 從 Windows 匯入的設定裡，`ctrl` 在 macOS 上就是 Control 鍵，不會自動換成 Command，需要的話請重新錄製。
+- 功能鍵只支援 <Keys k="F1" />–<Keys k="F20" />，不支援 F21–F24 和 `PrintScreen`；<Keys k="Insert" /> 對應 Mac 鍵盤上的 Help 鍵。
+:::
+
 ## 按鍵發到哪裡 {#按键发到哪里}
 
 手勢觸發後，組合鍵會像你在鍵盤上親手按下一樣，發給目前處於前景、獲得鍵盤焦點的視窗，而不是滑鼠游標下方的視窗。如果你的手勢需要作用於某個視窗，請先確保它是活動視窗。

@@ -10,7 +10,9 @@
 | --- | --- |
 | 匯入設定… | 從 `.toml` 檔案匯入設定組、手勢和 AI 動作 |
 | 匯出設定… | 把選取的設定組匯出為 `.toml` 檔案 |
-| 開啟設定資料夾 | 在資源管理器裡開啟設定檔所在的資料夾，並選取 `config.toml` |
+| 開啟設定資料夾 | 在資源管理器（macOS 上為 Finder）裡開啟設定檔所在的資料夾，並選取 `config.toml` |
+
+設定資料夾在 Windows 上是 `%APPDATA%\com.nextgestures.app\`，在 macOS 上是 `~/Library/Application Support/com.nextgestures.app/`。
 
 ![手勢工具列「…」選單中的設定選項](/images/ui/config-manage.png){.shot .small}
 
@@ -52,6 +54,14 @@
 - **快速鍵重複**：匯入的手勢快速鍵與同一設定組裡已有手勢的快速鍵、或開關手勢快速鍵相同時，這條手勢的快速鍵會被清除，匯入前會列出受影響的手勢。
 - **不支援的動作**：檔案來自更新的版本、用到了目前版本不支援的動作時，這些手勢會被跳過。
 - **應用程式設定**：檔案裡包含應用程式設定時會替換目前設定，但 API 金鑰保留本機的。
+
+::: tip 在 Windows 和 macOS 之間匯入
+設定檔兩個系統通用，但有幾處不會自動轉換：
+
+- 按鍵名稱原樣保留。Windows 上錄的 `ctrl` 在 macOS 上就是 Control 鍵，不是 Command，需要的話請重新錄製，見[傳送按鍵](/zh-TW/guide/actions/hotkey#录制与支持的按键)。
+- 程式設定組在 Windows 上按處理程序名稱（如 `chrome.exe`）比對，在 macOS 上按 bundle ID（如 `com.google.Chrome`）比對，所以從另一個系統匯入的程式設定組比對不到本機的程式。
+- 「啟動程式」動作選取的程式也需要在新系統上重新選擇。
+:::
 
 ## 自動備份 {#自动备份}
 

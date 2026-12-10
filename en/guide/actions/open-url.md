@@ -10,7 +10,7 @@ Use a gesture to open a URL in your browser. You can include selected text in th
 2. Enter a full address in **URL**, such as `https://www.example.com`. A new action defaults to `https://www.google.com/search?q={selection}`.
 3. Click **Test** to check that the address opens, then click **Save**.
 
-The action opens links in your Windows default browser. To use a different browser, change the default in Windows settings.
+The action opens links in your Windows default browser. To use a different browser, change the default in Windows settings. On macOS, links also open in the system default browser.
 
 ## Search selected text with {selection} {#用-selection-搜索选中的文字}
 
@@ -21,6 +21,8 @@ Add `{selection}` to the URL. When you trigger the gesture, NextGestures substit
 3. It restores the clipboard’s previous text.
 
 NextGestures waits up to about half a second for the selection.
+
+macOS works differently. NextGestures first reads the selected text directly through Accessibility, without touching the clipboard. Only if that fails does it send <Keys k="⌘+C" />, wait up to about one second, and then restore the clipboard exactly as it was, including images and other non-text content.
 
 ### Examples {#例子}
 
@@ -35,7 +37,7 @@ Select text in a page or document, then trigger the gesture to open the search r
 ## Usage notes {#注意事项}
 
 ::: warning Selection and clipboard behavior
-NextGestures gets the selection by pressing <Keys k="Ctrl+C" />. If there is no selection or the current app does not respond to <Keys k="Ctrl+C" />, `{selection}` becomes an empty string and the search opens with an empty query. The action only restores clipboard text. If the clipboard held an image, for example, that image is lost.
+NextGestures gets the selection by pressing <Keys k="Ctrl+C" />. If there is no selection or the current app does not respond to <Keys k="Ctrl+C" />, `{selection}` becomes an empty string and the search opens with an empty query. On Windows, the action only restores clipboard text. If the clipboard held an image, for example, that image is lost.
 :::
 
 - If the URL is invalid or Windows has no app associated with the link, a brief error appears on screen.

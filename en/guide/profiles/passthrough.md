@@ -31,7 +31,7 @@ To restore your bindings, open **…** and choose **Use NextGestures**. The chan
 - The app receives right, middle, and side button input and scrolling as usual, including the full button press and release. NextGestures draws no trail and runs no mouse actions, including edge and corner triggers.
 - This mode takes priority over both the app profile's bindings and Global gestures.
 - Hotkeys in the app profile and Global do not run actions while the app is in the foreground.
-- Matching uses the foreground window's process name without regard to case. It applies to every window from that process.
+- Matching uses the foreground window's process name (the bundle ID on macOS) without regard to case. It applies to every window from that process.
 - The mode saves and takes effect immediately.
 
 ::: tip Pausing gestures across all apps
@@ -40,6 +40,6 @@ The master gesture switch affects every app. **Use the app's own gestures** appl
 
 ## Troubleshooting {#常见问题}
 
-**A trail still appears in this app.** Check the process name in the **Details** tab in Task Manager or pick the app window when editing the profile.
+**A trail still appears in this app.** Check the process name in the **Details** tab in Task Manager or pick the app window when editing the profile. On macOS, the profile needs the app's bundle ID, which picking the window fills in for you. [App profiles](./apps)
 
 **I want all apps to handle mouse input directly.** Use the master switch. Global has no app-specific mode or **…** menu.

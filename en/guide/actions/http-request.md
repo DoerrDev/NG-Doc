@@ -44,7 +44,7 @@ For example, send the selection to a service that saves notes.
 {"text": "{selection_json}", "source": "NextGestures"}
 ```
 
-NextGestures presses <Keys k="Ctrl+C" /> once and restores the clipboard after reading the selection. If a placeholder needs text and the app finds none, it shows “No text selected. Select some text first” and skips the request. A request without a placeholder leaves the clipboard untouched. See [how Open URL reads selected text](/en/guide/actions/open-url#用-selection-搜索选中的文字).
+NextGestures presses <Keys k="Ctrl+C" /> once and restores the clipboard after reading the selection. On macOS, it first reads the selection through Accessibility and presses <Keys k="⌘+C" /> only if that fails. If a placeholder needs text and the app finds none, it shows “No text selected. Select some text first” and skips the request. A request without a placeholder leaves the clipboard untouched. See [how Open URL reads selected text](/en/guide/actions/open-url#用-selection-搜索选中的文字).
 
 ## Handle the response {#响应处理}
 

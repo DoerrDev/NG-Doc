@@ -24,6 +24,10 @@ Use **Re-record** to replace the hotkey or **Clear** to remove it. The gesture l
 - Every binding needs exactly one main key, such as a letter, digit, or function key.
 - Trigger hotkeys accept the same main keys as the Send keys action. [Recording and supported keys](../actions/hotkey#录制与支持的按键)
 
+::: tip Key names on macOS
+The config stores the same modifier names on both systems. On macOS, the app shows them as Mac keys: Ctrl appears as Control, Alt as Option, and Win as Command (⌘). Shift stays the same. The four indicators in the recording field use these names too.
+:::
+
 ## Which profile applies {#在哪里生效}
 
 - A binding in the foreground app's profile takes priority. If that profile does not bind the hotkey, NextGestures checks Global.
@@ -42,10 +46,11 @@ The action runs when you release the hotkey. This prevents held modifiers such a
 ## Global key registration {#注意事项}
 
 ::: warning NextGestures registers hotkeys globally
-After Windows accepts a registration, NextGestures receives that key combination and other apps no longer receive it. A hotkey assigned only in one app profile is still intercepted in other apps, where it may do nothing. Choose a combination that other apps do not need.
+After the system accepts a registration (on Windows and macOS alike), NextGestures receives that key combination and other apps no longer receive it. A hotkey assigned only in one app profile is still intercepted in other apps, where it may do nothing. Choose a combination that other apps do not need.
 :::
 
 - A combination already registered by another app shows a warning in the editor and in the gesture list. Choose a different combination.
+- On macOS, the system does not report conflicts with other apps. Whichever app registers the combination first receives it, so no warning appears. Starting with macOS 15, the system rejects combinations that use only Option or Option+Shift as modifiers, and these show the registration warning.
 - The editor captures key combinations during recording. A combination already registered elsewhere can be recorded, but the conflict prevents normal use after saving.
 - The master switch in the left navigation pauses mouse gestures. To pause hotkeys, right-click the tray icon and choose **Pause hotkeys**. [Pause gestures and hotkeys](../settings/toggle)
 
@@ -57,4 +62,4 @@ After Windows accepts a registration, NextGestures receives that key combination
 
 **The hotkey does nothing.** Check that you clicked **Save**, that the hotkey has no registration warning, that the app uses NextGestures, and that **Pause hotkeys** is unchecked. Release the combination promptly.
 
-**An AI action gets no selected text.** Select text in the foreground app before pressing the hotkey. NextGestures sends <Keys k="Ctrl+C" /> to read that selection. [AI actions](../ai/)
+**An AI action gets no selected text.** Select text in the foreground app before pressing the hotkey. NextGestures sends <Keys k="Ctrl+C" /> to read that selection. On macOS, it first reads the selection through Accessibility and sends <Keys k="⌘+C" /> only if that fails. [AI actions](../ai/)

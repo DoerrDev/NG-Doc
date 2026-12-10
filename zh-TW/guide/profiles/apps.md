@@ -16,6 +16,10 @@
 
 ![新增程式對話方塊](/images/ui/profile-dialog.png){.shot .mid}
 
+::: tip macOS 上用 bundle ID 識別程式
+macOS 上，程式設定組用 App 的 bundle ID 代替處理程序名稱，例如 Chrome 是 `com.google.Chrome`。從「本機程式」選擇或用「拾取視窗」時會自動填好；手動輸入時請填 bundle ID。少數沒有 bundle ID 的程式使用執行檔名稱（小寫）。
+:::
+
 ## 使用細節 {#使用细节}
 
 - 處理程序名稱會自動轉成小寫儲存，比對時不區分大小寫。不填處理程序名稱會提示「請填寫處理程序名稱」。

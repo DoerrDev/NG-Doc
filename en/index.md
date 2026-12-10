@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Mouse Gestures for Windows
+title: Mouse Gestures for Windows and macOS
 sidebar: false
 ---
 

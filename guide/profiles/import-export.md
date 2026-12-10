@@ -10,7 +10,9 @@
 | --- | --- |
 | 导入配置… | 从 `.toml` 文件导入配置组、手势和 AI 动作 |
 | 导出配置… | 把选中的配置组导出为 `.toml` 文件 |
-| 打开配置文件夹 | 在资源管理器里打开配置文件所在的文件夹，并选中 `config.toml` |
+| 打开配置文件夹 | 在资源管理器（macOS 上为访达）里打开配置文件所在的文件夹，并选中 `config.toml` |
+
+配置文件夹在 Windows 上是 `%APPDATA%\com.nextgestures.app\`，在 macOS 上是 `~/Library/Application Support/com.nextgestures.app/`。
 
 ![手势工具栏「…」菜单中的配置选项](/images/ui/config-manage.png){.shot .small}
 
@@ -52,6 +54,14 @@
 - **快捷键重复**：导入的手势快捷键与同一配置组里已有手势的快捷键、或开关手势快捷键相同时，这条手势的快捷键会被清除，导入前会列出受影响的手势。
 - **不支持的动作**：文件来自更新的版本、用到了当前版本不支持的动作时，这些手势会被跳过。
 - **应用设置**：文件里包含应用设置时会替换当前设置，但 API 密钥保留本机的。
+
+::: tip 在 Windows 和 macOS 之间导入
+配置文件两个系统通用，但有几处不会自动转换：
+
+- 按键名原样保留。Windows 上录的 `ctrl` 在 macOS 上就是 Control 键，不是 Command，需要的话请重新录制，见[发送按键](../actions/hotkey#录制与支持的按键)。
+- 程序配置组在 Windows 上按进程名（如 `chrome.exe`）匹配，在 macOS 上按 bundle ID（如 `com.google.Chrome`）匹配，所以从另一个系统导入的程序配置组匹配不到本机的程序。
+- 「启动程序」动作选中的程序也需要在新系统上重新选择。
+:::
 
 ## 自动备份
 

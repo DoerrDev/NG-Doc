@@ -25,9 +25,11 @@ After you click **Choose App**, the dialog shows “Loading program list…”. 
 
 The list comes from **All apps** in the Windows Start menu and includes traditional desktop programs and Microsoft Store apps. Portable apps that have no Start menu entry may be missing.
 
+On macOS, the list comes from `/Applications`, `/System/Applications`, your own `~/Applications` folder, and the folders one level below them, such as **Utilities**. Background-only apps without a user interface are not listed.
+
 ## How launching works {#使用细节}
 
-- NextGestures launches the app as if you clicked it in the Start menu. If the app is already running, the app decides whether to activate an existing window or open a new one. Some apps allow only one instance.
+- NextGestures launches the app as if you clicked it in the Start menu (on macOS, as if you opened it in the Finder). If the app is already running, the app decides whether to activate an existing window or open a new one. Some apps allow only one instance.
 - If launching fails, a brief error appears on screen.
 - **Test** is unavailable until you pick an app. Attempting to save without an app shows “Select a program to launch first”.
 

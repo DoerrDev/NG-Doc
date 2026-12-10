@@ -44,7 +44,7 @@
 {"text": "{selection_json}", "source": "NextGestures"}
 ```
 
-擷取文字方式和[開啟網址](/zh-TW/guide/actions/open-url#用-selection-搜索选中的文字)相同：NextGestures 替你按一次 <Keys k="Ctrl+C" />，讀完後還原剪貼簿。用到了預留位置卻沒取到文字時，會提示「沒有取到選取的文字，請先選取內容」，不會發出內容為空的請求。沒用預留位置時不會擷取文字，也不會動剪貼簿。
+擷取文字方式和[開啟網址](/zh-TW/guide/actions/open-url#用-selection-搜索选中的文字)相同：NextGestures 替你按一次 <Keys k="Ctrl+C" />，讀完後還原剪貼簿（macOS 上先透過輔助使用讀取，讀不到再按 <Keys k="⌘+C" />）。用到了預留位置卻沒取到文字時，會提示「沒有取到選取的文字，請先選取內容」，不會發出內容為空的請求。沒用預留位置時不會擷取文字，也不會動剪貼簿。
 
 ## 回應處理 {#响应处理}
 

@@ -34,6 +34,12 @@
 
 录制时，这些按键会被 NextGestures 先截获，所以 <Keys k="Win+方向键" />、已被其他软件占用的快捷键也能录到，而且录制期间不会触发它们。不过 Windows 不允许拦截 <Keys k="Win+L" /> 和 <Keys k="Ctrl+Alt+Delete" />，这两个无法录制。
 
+::: tip macOS 上的按键
+- 界面把 <Keys k="Ctrl" />、<Keys k="Alt" />、<Keys k="Win" /> 显示为 Control、Option、Command。要发送 macOS 常用的 <Keys k="⌘+W" /> 这类组合，录制时请按住 Command 键；录成 Control 就会真的发送 Control 键。
+- 从 Windows 导入的配置里，`ctrl` 在 macOS 上就是 Control 键，不会自动换成 Command，需要的话请重新录制。
+- 功能键只支持 <Keys k="F1" />–<Keys k="F20" />，不支持 F21–F24 和 `PrintScreen`；<Keys k="Insert" /> 对应 Mac 键盘上的 Help 键。
+:::
+
 ## 按键发到哪里
 
 手势触发后，组合键会像你在键盘上亲手按下一样，发给当前处于前台、获得键盘焦点的窗口，而不是鼠标指针下方的窗口。如果你的手势需要作用于某个窗口，请先确保它是活动窗口。

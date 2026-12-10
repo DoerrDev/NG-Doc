@@ -9,7 +9,7 @@ Send bug reports or ideas directly to the developer and view replies in the app.
 1. Click **Settings** in the left navigation and open **Feedback**.
 2. Enter a nickname, such as Alex. The limit is 64 characters.
 3. Enter your question or suggestion under **New message**. The limit is 4,000 characters. Include what you were trying to do, what happened, and what you expected.
-4. Click **Send feedback** or press <Keys k="Ctrl+Enter" /> in the message box.
+4. Click **Send feedback** or press <Keys k="Ctrl+Enter" /> in the message box. On macOS, this is also the Control key, not ⌘.
 
 Once sent, your message appears in the conversation and the input clears. The button shows **Sending…** while the request is in progress.
 

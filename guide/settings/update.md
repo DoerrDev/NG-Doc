@@ -26,6 +26,8 @@ NextGestures 启动时会在后台自动检查 GitHub 上的最新版本；打�
 
 发现新版本时，版本号旁会出现小圆点。打开版本窗口，点「立即更新」，NextGestures 会下载并安装新版本，完成后自动重启。下载安装期间按钮显示「下载安装中…」。
 
+macOS 版同样在应用内下载更新并自动重启，不需要重新安装，已授予的辅助功能、输入监控和屏幕录制权限也会保留。
+
 ## 升级后的配置
 
 - 升级会保留你所有的手势、配置组、AI 动作和设置。想先留一份备份，可以用[导出配置](../profiles/import-export)。旧版本的「黑名单」会自动转换为[交给程序自带手势](../profiles/passthrough)的程序配置组，旧的 AI 设置会自动迁移到「AI 动作」页。
@@ -33,6 +35,6 @@ NextGestures 启动时会在后台自动检查 GitHub 上的最新版本；打�
 
 ## 常见问题
 
-**一直显示检查更新失败？** 检查网络能否访问 GitHub。也可以直接到 [GitHub Releases](https://github.com/DoerrDev/NextGestures/releases/latest) 下载最新安装包覆盖安装。
+**一直显示检查更新失败？** 检查网络能否访问 GitHub。也可以直接到 [GitHub Releases](https://github.com/DoerrDev/NextGestures/releases/latest) 下载最新安装包覆盖安装；macOS 上下载 `.dmg`，把新版拖进「应用程序」文件夹即可。
 
 **更新后开机自启动的行为没变？** 新版本开机启动会直接进入托盘。如果是旧版本设置的开机启动项，到「设置」→「关于」取消勾选「开机自启动」再重新勾选一次即可。

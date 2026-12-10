@@ -16,6 +16,10 @@
 
 ![新增程序对话框](/images/ui/profile-dialog.png){.shot .mid}
 
+::: tip macOS 上用 bundle ID 识别程序
+macOS 上，程序配置组用应用的 bundle ID 代替进程名，例如 Chrome 是 `com.google.Chrome`。从「本地程序」选择或用「拾取窗口」时会自动填好；手动输入时请填 bundle ID。少数没有 bundle ID 的程序使用可执行文件名（小写）。
+:::
+
 ## 使用细节
 
 - 进程名会自动转成小写保存，匹配时不区分大小写。不填进程名会提示「请填写进程名」。

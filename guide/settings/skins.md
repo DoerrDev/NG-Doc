@@ -18,7 +18,7 @@
 
 ## 安装自定义皮肤
 
-1. 在「设置 → 外观」找到「我的皮肤」，点击「皮肤目录」一行的「打开文件夹」。Windows 默认位置是 `%APPDATA%\com.nextgestures.app\skins\`，以应用打开的位置为准。
+1. 在「设置 → 外观」找到「我的皮肤」，点击「皮肤目录」一行的「打开文件夹」。Windows 默认位置是 `%APPDATA%\com.nextgestures.app\skins\`，macOS 默认位置是 `~/Library/Application Support/com.nextgestures.app/skins/`，以应用打开的位置为准。
 2. 把收到的 `.css` 文件或整个皮肤文件夹放到该目录下。收到 ZIP 时，先解压，再把包含 `skin.css` 的那一层文件夹放进去。
 3. 回到「外观」页，在「我的皮肤」中点击新出现的卡片。从 v1.8.3 起列表会自动刷新。旧版本如果有「重新加载」按钮，点击它即可更新列表。
 

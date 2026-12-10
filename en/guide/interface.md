@@ -63,7 +63,7 @@ The right panel contains the following controls.
 1. **Name** is the text field at the top.
 2. **Trigger** offers **Mouse stroke**, **Screen edge or corner**, and **Hotkey only**. You can add a hotkey below a mouse trigger.
 3. **Action** is a grid of options grouped into common actions, tools, AI actions, and advanced actions.
-4. The top includes an enable switch, previous and next buttons, and a **…** menu for duplicating, closing the panel, or deleting. The bottom includes **Delete**, **Test**, and **Save**. You can also save with <Keys k="Ctrl+S" />.
+4. The top includes an enable switch, previous and next buttons, and a **…** menu for duplicating, closing the panel, or deleting. The bottom includes **Delete**, **Test**, and **Save**. You can also save with <Keys k="Ctrl+S" /> (<Keys k="⌘+S" /> on macOS).
 
 ![Advanced options in the action grid](/images/ui/action-tiles-more.png){.shot .mid}
 

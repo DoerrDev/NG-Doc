@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Windows 滑鼠手勢工具
+title: Windows 和 macOS 滑鼠手勢工具
 sidebar: false
 ---
 

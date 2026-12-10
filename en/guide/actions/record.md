@@ -11,6 +11,10 @@ Use a gesture or hotkey to select and record part of the screen as an MP4 video 
 
 Recording always starts after you release the trigger.
 
+::: tip On macOS
+Region recording requires macOS 12.3 or later and the Screen Recording permission (called **Screen & System Audio Recording** on newer macOS). Capture and video encoding use built-in macOS frameworks (ScreenCaptureKit and AVFoundation), so no extra tools are needed.
+:::
+
 ## Record a region {#录制流程}
 
 1. Trigger the gesture. Drag with the left mouse button to select a region, or click a highlighted window or interface element. Press <Keys k="Esc" /> or right-click to cancel selection.
@@ -42,7 +46,7 @@ The actual frame rate depends on your display refresh rate, selection size, and 
 - Only one recording can run at a time.
 
 ::: warning Encoder failed to start
-Recording uses Windows media features. If the encoder fails to start, check for the Windows Media Feature Pack, which some Windows editions omit. You can also try a lower resolution or frame rate.
+On Windows, recording uses Windows media features. If the encoder fails to start, check for the Windows Media Feature Pack, which some Windows editions omit. You can also try a lower resolution or frame rate.
 :::
 
 ## Frequently asked questions {#常见问题}

@@ -6,7 +6,7 @@ A pin is an image that floats above your other windows. Use it to keep a referen
 
 ## Create a pin {#怎样得到一张贴图}
 
-- **From a screenshot.** While editing a [region screenshot](/en/guide/actions/screenshot), press <Keys k="Ctrl+T" /> or click **Pin to screen**.
+- **From a screenshot.** While editing a [region screenshot](/en/guide/actions/screenshot), press <Keys k="Ctrl+T" /> (<Keys k="⌘+T" /> on macOS) or click **Pin to screen**.
 - **From a gesture.** Assign the **Pin** action to a gesture, for example with <Keys k="F3" /> as its trigger. What happens depends on the current state.
 
 | State | Result |
@@ -29,9 +29,9 @@ A pin is opaque by default, with a pale blue glow around the edge and a soft sha
 | --- | --- |
 | Left-click and drag | Move the pin |
 | Scroll the wheel | Zoom around the pointer. The current scale briefly appears in the upper-left corner. |
-| Tap <Keys k="Ctrl" /> | Collapse the pin to a centered square about 64 × 64 pixels. Tap again to expand it. |
-| <Keys k="Ctrl+C" /> | Copy the image with its annotations |
-| <Keys k="Ctrl+S" /> | Save as PNG |
+| Tap <Keys k="Ctrl" /> (the Control key on macOS) | Collapse the pin to a centered square about 64 × 64 pixels. Tap again to expand it. |
+| <Keys k="Ctrl+C" /> (<Keys k="⌘+C" /> on macOS) | Copy the image with its annotations |
+| <Keys k="Ctrl+S" /> (<Keys k="⌘+S" /> on macOS) | Save as PNG |
 | <Keys k="Space" /> | Open the editing toolbar |
 | <Keys k="Esc" />, right-click, or double-click | Close the pin when the editing toolbar is closed |
 
@@ -56,7 +56,7 @@ Copying or saving gives you the full original image with its annotations. The ou
 Closed pins go into history. With no new clipboard content, trigger **Pin** once per pin you want to restore, starting with the most recent. NextGestures restores its position, zoom, opacity, and annotations.
 
 - History holds up to 20 pins. Adding another removes the oldest closed pin.
-- NextGestures stores the originals temporarily in `%LOCALAPPDATA%\NextGestures\pin-history` and clears that history when you exit.
+- NextGestures stores the originals temporarily in a subfolder of the system temporary folder whose name starts with `nextgestures-pins-`, and clears that history when you exit.
 - For an image you want to keep, save it with <Keys k="Ctrl+S" />.
 
 ## Frequently asked questions {#常见问题}

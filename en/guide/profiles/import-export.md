@@ -10,7 +10,9 @@ On the **Gestures** page, open the **…** menu next to **New Gesture**.
 | --- | --- |
 | Import config | Loads profiles, gestures, and AI actions from a `.toml` file |
 | Export config | Saves selected profiles to a `.toml` file |
-| Open config folder | Opens File Explorer with `config.toml` selected |
+| Open config folder | Opens File Explorer (the Finder on macOS) with `config.toml` selected |
+
+The configuration folder is `%APPDATA%\com.nextgestures.app\` on Windows and `~/Library/Application Support/com.nextgestures.app/` on macOS.
 
 ![Configuration options in the gesture toolbar menu](/images/ui/config-manage.png){.shot .small}
 
@@ -52,6 +54,14 @@ App profiles match by process name, Global matches Global, and gestures match by
 - **Duplicate hotkeys**. When a gesture hotkey matches another in the same profile or the master gesture toggle, import clears that gesture's hotkey. The dialog lists affected gestures before import.
 - **Unsupported actions**. Gestures with actions unavailable in the installed version are skipped.
 - **App settings**. If the file contains app settings, they replace current settings. The local API key is kept.
+
+::: tip Moving between Windows and macOS
+The config file works on both systems, but a few things are not converted:
+
+- Key names are kept as they are. A `ctrl` recorded on Windows means the Control key on macOS, not Command. Re-record the combination if needed. [Send keys](../actions/hotkey#录制与支持的按键)
+- App profiles match a process name such as `chrome.exe` on Windows and a bundle ID such as `com.google.Chrome` on macOS, so profiles imported from the other system won't match any local app.
+- Choose the app again for each **Launch app** action.
+:::
 
 ## Automatic backups {#自动备份}
 

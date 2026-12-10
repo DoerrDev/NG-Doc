@@ -55,9 +55,15 @@ Right-click the system tray icon to open these controls.
 | Pause hotkeys | Pauses all NextGestures hotkeys when checked |
 | Exit | Quits NextGestures |
 
+::: tip The menu bar menu on macOS
+On macOS, the NextGestures icon sits in the menu bar at the top of the screen. Click it to open the main window, or right-click it for a menu with **Settings**, **Pause gestures and hotkeys**, and **Quit**. Checking **Pause gestures and hotkeys** pauses both mouse gestures and hotkeys. Only the gesture toggle hotkey stays active so you can resume.
+:::
+
 ## Launch at startup {#开机自启动}
 
 Toggle **Launch at startup** under **Settings › About**. At startup, NextGestures opens in the system tray without displaying the main window.
+
+On macOS, turning it on writes `com.nextgestures.app.plist` to `~/Library/LaunchAgents/`. When you log in, NextGestures starts in the menu bar without displaying the main window.
 
 ::: tip Pause gestures in a single app
 To keep the master switch enabled and give one app control of its own mouse input, use its app profile. [Use an app’s own gestures](../profiles/passthrough)

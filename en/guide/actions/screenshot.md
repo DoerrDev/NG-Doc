@@ -14,6 +14,11 @@ Use a gesture or hotkey to capture part of the screen. Annotate it, then copy it
 
 The action always runs after you release the trigger. The immediate option under **Run When** is unavailable for screenshots.
 
+::: tip On macOS
+- Screenshots require the Screen Recording permission (called **Screen & System Audio Recording** on newer macOS). See [Quick start](/en/guide/#macos).
+- Press <Keys k="⌘" /> wherever this page says <Keys k="Ctrl" />. For example, <Keys k="⌘+T" /> pins the image, <Keys k="⌘+C" /> copies it, and <Keys k="⌘+1" /> picks the rectangle. The toolbar tooltips show ⌘ as well.
+:::
+
 ## Select a region {#框选区域}
 
 The screen freezes when you trigger the action. The overlay shows the screen as it appeared at that moment.

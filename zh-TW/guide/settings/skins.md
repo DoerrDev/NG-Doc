@@ -18,7 +18,7 @@
 
 ## 安裝自訂佈景主題 {#安装自定义皮肤}
 
-1. 在「設定 → 外觀」找到「我的佈景主題」，點擊「佈景主題資料夾」一行的「開啟資料夾」。Windows 預設位置是 `%APPDATA%\com.nextgestures.app\skins\`，以應用程式開啟的位置為準。
+1. 在「設定 → 外觀」找到「我的佈景主題」，點擊「佈景主題資料夾」一行的「開啟資料夾」。Windows 預設位置是 `%APPDATA%\com.nextgestures.app\skins\`，macOS 預設位置是 `~/Library/Application Support/com.nextgestures.app/skins/`，以應用程式開啟的位置為準。
 2. 把收到的 `.css` 檔案或整個佈景主題資料夾放到該目錄下。收到 ZIP 時，先解壓，再把包含 `skin.css` 的那一層資料夾放進去。
 3. 回到「外觀」頁，在「我的佈景主題」中點擊新出現的卡片。從 v1.8.3 起清單會自動重新整理。舊版本如果有「重新載入」按鈕，點擊它即可更新清單。
 

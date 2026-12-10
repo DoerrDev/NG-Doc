@@ -46,10 +46,10 @@ const { t, localPath } = useLocale()
     <div class="shell">
       <section class="cta" aria-labelledby="ng-cta-title">
         <h2 id="ng-cta-title">{{ t("挑好皮肤，开始画第一笔", "Pick a skin and draw your first gesture", "挑好佈景主題，畫出第一筆") }}</h2>
-        <p>{{ t("免费、开源，支持 Windows 10 / 11。", "Free and open source. Works on Windows 10 and 11.", "免費、開放原始碼，支援 Windows 10 和 11。") }}</p>
+        <p>{{ t("免费、开源，支持 Windows 10 / 11 和 macOS 12 及以上。", "Free and open source. Works on Windows 10 and 11, and macOS 12 or later.", "免費、開放原始碼，支援 Windows 10 和 11，以及 macOS 12 以上版本。") }}</p>
         <a class="btn pri" :href="site.releases">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" v-html="icons.download" />
-          {{ t("下载 Windows 版", "Download for Windows", "下載 Windows 版") }}
+          {{ t("下载 Windows / macOS 版", "Download for Windows / macOS", "下載 Windows / macOS 版") }}
         </a>
       </section>
 

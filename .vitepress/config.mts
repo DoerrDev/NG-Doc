@@ -128,7 +128,7 @@ export default defineConfig({
   srcExclude: ['README.md'],
   lang: 'zh-CN',
   title: 'NextGestures',
-  description: '轻量、可自由定制的 Windows 鼠标手势工具',
+  description: '轻量、可自由定制的鼠标手势工具，支持 Windows 和 macOS',
   // 与应用一致支持深色，默认跟随系统
   appearance: true,
   head: [
@@ -170,13 +170,13 @@ export default defineConfig({
     en: {
       label: 'English',
       lang: 'en-US',
-      description: 'A lightweight, customizable mouse gesture tool for Windows',
+      description: 'A lightweight, customizable mouse gesture tool for Windows and macOS',
       themeConfig: localizedTheme('/en', 1),
     },
     'zh-TW': {
       label: '繁體中文',
       lang: 'zh-TW',
-      description: '輕量、可自由自訂的 Windows 滑鼠手勢工具',
+      description: '輕量、可自由自訂的滑鼠手勢工具，支援 Windows 和 macOS',
       themeConfig: localizedTheme('/zh-TW', 2),
     },
   },

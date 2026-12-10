@@ -18,7 +18,7 @@ Some skins set a trail brush or color or add an afterglow on release. Preview th
 
 ## Install a custom skin {#安装自定义皮肤}
 
-1. In **Settings › Appearance › My skins**, click **Open folder** in the **Skins folder** row. The usual Windows location is `%APPDATA%\com.nextgestures.app\skins\`. Use the folder the app opens.
+1. In **Settings › Appearance › My skins**, click **Open folder** in the **Skins folder** row. The usual Windows location is `%APPDATA%\com.nextgestures.app\skins\`, and on macOS it is `~/Library/Application Support/com.nextgestures.app/skins/`. Use the folder the app opens.
 2. Put the `.css` file or skin folder inside. If you have a ZIP archive, extract it first and copy the folder directly containing `skin.css`.
 3. Go back to **Appearance** and select the new card under **My skins**. Starting with v1.8.3, the list refreshes automatically. In older versions, click the reload button if it is available.
 

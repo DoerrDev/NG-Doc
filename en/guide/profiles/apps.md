@@ -16,6 +16,10 @@ Create a profile for an app so the same gesture or hotkey can do something diffe
 
 ![Dialog for adding an app profile](/images/ui/profile-dialog.png){.shot .mid}
 
+::: tip macOS apps are identified by bundle ID
+On macOS, app profiles use the app's bundle ID instead of a process name. For example, Chrome is `com.google.Chrome`. Choosing the app from the installed apps list or picking its window fills this in for you. If you enter it by hand, use the bundle ID. The few apps without a bundle ID use their executable name in lowercase.
+:::
+
 ## How app profiles work {#使用细节}
 
 - NextGestures stores process names in lowercase and matches them without regard to case. A process name is required.

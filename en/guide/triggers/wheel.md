@@ -22,6 +22,7 @@ The recording captures two directions: up and down.
 - Several consecutive notches in the same direction count as one step.
 - Reversing direction adds a step. Up then down and up alone are different gestures.
 - A gesture can contain several steps. Repeat them in the same order to trigger it.
+- On macOS, the direction follows the system **Natural scrolling** setting. Two-finger scrolling on a trackpad also works, but momentum scrolling after you lift your fingers is not counted.
 
 The **Trigger** column shows labels such as **Right** and **Wheel ↑↓**.
 
