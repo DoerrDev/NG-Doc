@@ -2,6 +2,8 @@
 
 **Global** is always the first profile in the sidebar. Its gestures and hotkeys are available across apps.
 
+<FeatureVideo id="profiles-global" />
+
 ## How Global works {#使用细节}
 
 - Add, edit, and disable gestures in Global just as you would in an app profile.

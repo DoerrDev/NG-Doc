@@ -2,6 +2,8 @@
 
 Use a gesture or hotkey to select and record part of the screen as an MP4 video or animated GIF. Recording works with the standard NextGestures installation and requires no extra tools such as ffmpeg.
 
+<FeatureVideo id="actions-record" />
+
 ## Set up the action {#设置步骤}
 
 1. Create or edit a gesture and choose **Record** in the action grid.

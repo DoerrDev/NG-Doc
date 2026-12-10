@@ -2,6 +2,8 @@
 
 Write a prompt for an action you want to reuse, such as rewriting text into a formal email, summarizing it in three bullets, or explaining a code snippet.
 
+<FeatureVideo id="ai-custom" />
+
 Set up an AI service first. See [AI Actions: Setup and use](/en/guide/ai/#setup-ai).
 
 ## Create an action {#新建步骤}

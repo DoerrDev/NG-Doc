@@ -2,6 +2,8 @@
 
 With **Run on match**, the action runs as soon as the stroke matches, while you are still holding the trigger button.
 
+<FeatureVideo id="timing-immediate" />
+
 <FireTiming />
 
 ## Setup {#设置步骤}

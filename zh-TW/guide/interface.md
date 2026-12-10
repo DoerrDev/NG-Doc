@@ -2,6 +2,8 @@
 
 主視窗左側是導覽列和設定組，中間是目前設定組的手勢清單或地圖，右側是編輯面板。
 
+<FeatureVideo id="interface" />
+
 ![NextGestures 主視窗：左側導覽、設定組、手勢清單和編輯面板](/images/ui/main-overview.png){.shot}
 
 <p class="shot-cap">主視窗的側欄、手勢清單和編輯面板</p>

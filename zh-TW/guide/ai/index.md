@@ -2,6 +2,8 @@
 
 AI 動作把你選取的文字發給 AI 服務處理，再把結果顯示在選區旁的卡片裡，或者直接替換原文。NextGestures 內建了「AI 翻譯」「AI 潤色」「粵拼」三個預設，你也可以寫自己的 Prompt，做成專屬動作。
 
+<FeatureVideo id="ai-index" />
+
 所有 AI 動作都在左側導覽的「AI 動作」頁管理。
 
 ## 第一步：設定 AI 服務 {#setup-ai}

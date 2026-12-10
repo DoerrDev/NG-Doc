@@ -2,6 +2,8 @@
 
 把你在鍵盤上按下的一串按鍵完整錄下來，之後由手勢原樣重放，包括按鍵之間的停頓。它位於動作網格的「進階」分組，名為「按鍵序列」。
 
+<FeatureVideo id="actions-key-sequence" />
+
 適合一連串固定的按鍵操作，例如先 <Keys k="Ctrl+A" /> 全選、再 <Keys k="Ctrl+C" /> 複製，或在一個表單裡依次按 <Keys k="Tab" /> 和 <Keys k="Enter" />。只需要一個組合鍵時，用[傳送按鍵](/zh-TW/guide/actions/hotkey)更簡單。
 
 ## 設定步驟 {#设置步骤}

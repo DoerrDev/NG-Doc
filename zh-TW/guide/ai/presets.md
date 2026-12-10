@@ -2,6 +2,8 @@
 
 首次啟動時，NextGestures 會在「AI 動作」頁的「我的動作」裡放入三個預設。它們和你自己新建的動作完全一樣：可以改名、改圖示、改 Prompt，也可以刪除。
 
+<FeatureVideo id="ai-presets" />
+
 使用前需要先設定 AI 服務，見 [AI 動作：設定與使用](/zh-TW/guide/ai/#setup-ai)。
 
 | 預設 | 結果處理 | 用途 |

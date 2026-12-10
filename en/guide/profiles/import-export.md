@@ -2,6 +2,8 @@
 
 Use import and export to share gestures, move to another computer, or use someone else's configuration.
 
+<FeatureVideo id="profiles-import-export" />
+
 On the **Gestures** page, open the **…** menu next to **New Gesture**.
 
 | Option | What it does |

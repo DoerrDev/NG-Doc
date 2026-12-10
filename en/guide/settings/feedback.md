@@ -2,6 +2,8 @@
 
 Send bug reports or ideas directly to the developer and view replies in the app. This feature requires an internet connection.
 
+<FeatureVideo id="settings-feedback" />
+
 ## Send feedback {#发送反馈}
 
 1. Click **Settings** in the left navigation and open **Feedback**.

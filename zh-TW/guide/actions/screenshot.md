@@ -2,6 +2,8 @@
 
 用手勢或快速鍵框選螢幕上的一塊區域，標註後複製、儲存，或者直接貼到螢幕上。裝好就能用，不需要額外開啟。
 
+<FeatureVideo id="actions-screenshot" />
+
 <ScreenshotFlow />
 
 ## 設定步驟 {#设置步骤}

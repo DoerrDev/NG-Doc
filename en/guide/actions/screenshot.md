@@ -2,6 +2,8 @@
 
 Use a gesture or hotkey to capture part of the screen. Annotate it, then copy it, save it, or pin it to the screen. Screenshot capture is available as soon as you install NextGestures.
 
+<FeatureVideo id="actions-screenshot" />
+
 <ScreenshotFlow />
 
 ## Set up the action {#设置步骤}

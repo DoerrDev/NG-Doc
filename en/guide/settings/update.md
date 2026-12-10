@@ -2,6 +2,8 @@
 
 **About NextGestures** at the bottom of the left navigation shows the installed version, such as `v1.6.0`.
 
+<FeatureVideo id="settings-update" />
+
 ## Read release notes {#查看发布说明}
 
 Click the version number to open the version dialog.

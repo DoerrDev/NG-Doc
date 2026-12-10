@@ -2,6 +2,8 @@
 
 AI actions send selected text to your AI service. They can show the result in a card next to the selection or replace the original text. NextGestures includes three presets, AI Translation, AI Polishing, and Jyutping. You can also write a prompt for your own action.
 
+<FeatureVideo id="ai-index" />
+
 Manage all your actions under **AI Actions** in the sidebar.
 
 ## Step 1. Configure the AI service {#setup-ai}

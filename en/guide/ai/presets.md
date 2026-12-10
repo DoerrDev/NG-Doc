@@ -2,6 +2,8 @@
 
 On first launch, NextGestures adds three presets to **My actions** on the **AI Actions** page. You can rename them, change their icons and prompts, or delete them just like actions you create yourself.
 
+<FeatureVideo id="ai-presets" />
+
 Set up an AI service first. See [AI Actions: Setup and use](/en/guide/ai/#setup-ai).
 
 | Preset | Result handling | What it does |

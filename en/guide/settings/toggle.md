@@ -2,6 +2,8 @@
 
 You can pause mouse gestures and hotkeys independently, then restore them when you are ready.
 
+<FeatureVideo id="settings-toggle" />
+
 ## Enable or pause mouse gestures {#开关鼠标手势}
 
 All three controls show the same state and update together.

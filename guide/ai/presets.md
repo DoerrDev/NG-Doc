@@ -2,6 +2,8 @@
 
 首次启动时，NextGestures 会在「AI 动作」页的「我的动作」里放入三个预设。它们和你自己新建的动作完全一样：可以改名、改图标、改 Prompt，也可以删除。
 
+<FeatureVideo id="ai-presets" />
+
 使用前需要先配置 AI 服务，见 [AI 动作：配置与使用](./#setup-ai)。
 
 | 预设 | 结果处理 | 用途 |

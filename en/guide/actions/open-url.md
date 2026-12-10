@@ -2,6 +2,8 @@
 
 Use a gesture to open a URL in your browser. You can include selected text in the address to search for it quickly. Select **Open URL** in the action grid.
 
+<FeatureVideo id="actions-open-url" />
+
 ## Set up the action {#设置步骤}
 
 1. Edit a gesture and select **Open URL**.

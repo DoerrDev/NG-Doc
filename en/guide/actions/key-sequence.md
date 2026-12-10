@@ -2,6 +2,8 @@
 
 Record a series of key presses and replay it with a gesture, including the time between key events. Select **Sequence** in the **Advanced** group of the action grid.
 
+<FeatureVideo id="actions-key-sequence" />
+
 Use this for a fixed series of operations, such as <Keys k="Ctrl+A" /> to select all followed by <Keys k="Ctrl+C" /> to copy, or <Keys k="Tab" /> followed by <Keys k="Enter" /> in a form. For a single key combination, use [Send keys](/en/guide/actions/hotkey).
 
 ## Set up the action {#设置步骤}

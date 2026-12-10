@@ -2,6 +2,8 @@
 
 Assign a global hotkey such as <Keys k="F1" /> or <Keys k="Ctrl+Alt+T" /> to run a gesture from the keyboard. A gesture can have a hotkey, a mouse trigger, or both. Both triggers run the same action.
 
+<FeatureVideo id="triggers-hotkey" />
+
 ## Setup {#设置步骤}
 
 1. Open **Gestures**, choose a profile, and create or edit a gesture.

@@ -2,6 +2,8 @@
 
 Use a gesture to send an HTTP request, optionally with selected text. For example, call a webhook, send your selection to a notes or task service, or query your own API. Select **HTTP** in the **Advanced** group of the action grid.
 
+<FeatureVideo id="actions-http-request" />
+
 HTTP requests run in the background and can return a notification, a popup card, or a clipboard entry. To open a web page in your browser, see [Open URL](/en/guide/actions/open-url).
 
 ## Set up the action {#设置步骤}

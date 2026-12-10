@@ -2,6 +2,8 @@
 
 Hold a trigger button and scroll the mouse wheel to run an action. You can also draw a stroke before scrolling.
 
+<FeatureVideo id="triggers-wheel" />
+
 ## Setup {#设置步骤}
 
 1. In **Gestures**, select a profile, click **New Gesture**, and enter a name.

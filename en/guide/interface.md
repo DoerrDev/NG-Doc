@@ -2,6 +2,8 @@
 
 The main window has navigation and profiles on the left, the current profile's gesture list or map in the center, and the editor on the right.
 
+<FeatureVideo id="interface" />
+
 ![NextGestures main window with navigation, profiles, the gesture list, and the editor](/images/ui/main-overview.png){.shot}
 
 <p class="shot-cap">The main window with its sidebar, gesture list, and editor</p>

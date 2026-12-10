@@ -2,6 +2,8 @@
 
 Some browsers, drawing and 3D tools, and games have their own gestures or rely on right and middle mouse buttons. Select **Use the app's own gestures** to hand mouse input directly to that app, so its controls work as usual.
 
+<FeatureVideo id="profiles-passthrough" />
+
 This mode replaces the old blacklist. Updating NextGestures automatically converts blacklist entries to app profiles that use the app's own gestures.
 
 ## Setup {#设置方法}

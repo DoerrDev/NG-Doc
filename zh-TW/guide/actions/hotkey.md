@@ -2,6 +2,8 @@
 
 讓手勢替你按下一個組合鍵，例如 <Keys k="Ctrl+W" /> 關閉分頁、<Keys k="Alt+←" /> 後退。在動作網格里點「傳送按鍵」即可選擇。
 
+<FeatureVideo id="actions-hotkey" />
+
 ::: tip 區分兩種「快速鍵」
 這裡說的是**動作**：觸發後由 NextGestures 替你按鍵。如果你想按一個鍵來**觸發**手勢，請看[快速鍵觸發](/zh-TW/guide/triggers/hotkey)。
 :::

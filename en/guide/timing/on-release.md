@@ -2,6 +2,8 @@
 
 **On release** is the default timing. Hold the trigger button to draw a stroke, then release it. NextGestures compares the full stroke and runs the matching action.
 
+<FeatureVideo id="timing-on-release" />
+
 ## Setup {#设置步骤}
 
 1. When you add or edit a gesture, keep **On release** selected under the mouse stroke's timing options.

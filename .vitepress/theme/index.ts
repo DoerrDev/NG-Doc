@@ -6,6 +6,7 @@ import ActIcon from './components/ActIcon.vue'
 import AppWindow from './components/AppWindow.vue'
 import DemoStage from './components/DemoStage.vue'
 import FeatureCard from './components/FeatureCard.vue'
+import FeatureVideo from './components/FeatureVideo.vue'
 import Keys from './components/Keys.vue'
 import NavDownload from './components/NavDownload.vue'
 import AiModes from './diagrams/AiModes.vue'
@@ -31,6 +32,7 @@ export default {
     app.component('AppWindow', AppWindow)
     app.component('DemoStage', DemoStage)
     app.component('FeatureCard', FeatureCard)
+    app.component('FeatureVideo', FeatureVideo)
     app.component('Keys', Keys)
     // 文档配图
     app.component('AiModes', AiModes)

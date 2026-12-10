@@ -2,6 +2,8 @@
 
 You can hold the middle button (the wheel button) or either side button to draw a stroke or scroll. All three work the same way.
 
+<FeatureVideo id="triggers-middle-button" />
+
 ## Setup {#设置步骤}
 
 1. Open **Settings › Trigger & recognition** and check the enabled trigger buttons. The middle button is on by default. Enable **Side button 1** or **Side button 2** manually.

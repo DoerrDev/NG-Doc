@@ -2,6 +2,8 @@
 
 AI 动作把你选中的文字发给 AI 服务处理，再把结果显示在选区旁的卡片里，或者直接替换原文。NextGestures 内置了「AI 翻译」「AI 润色」「粤拼」三个预设，你也可以写自己的 Prompt，做成专属动作。
 
+<FeatureVideo id="ai-index" />
+
 所有 AI 动作都在左侧导航的「AI 动作」页管理。
 
 ## 第一步：配置 AI 服务 {#setup-ai}

@@ -2,6 +2,8 @@
 
 让手势替你按下一个组合键，例如 <Keys k="Ctrl+W" /> 关闭标签页、<Keys k="Alt+←" /> 后退。在动作网格里点「发送按键」即可选择。
 
+<FeatureVideo id="actions-hotkey" />
+
 ::: tip 区分两种「快捷键」
 这里说的是**动作**：触发后由 NextGestures 替你按键。如果你想按一个键来**触发**手势，请看[快捷键触发](../triggers/hotkey)。
 :::

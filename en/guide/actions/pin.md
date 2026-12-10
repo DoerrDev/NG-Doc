@@ -2,6 +2,8 @@
 
 A pin is an image that floats above your other windows. Use it to keep a reference visible or hold a snippet of code or some settings on screen. Pins can come from a screenshot or from text or an image on the clipboard.
 
+<FeatureVideo id="actions-pin" />
+
 ## Create a pin {#怎样得到一张贴图}
 
 - **From a screenshot.** While editing a [region screenshot](/en/guide/actions/screenshot), press <Keys k="Ctrl+T" /> or click **Pin to screen**.

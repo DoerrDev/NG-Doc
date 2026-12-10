@@ -2,6 +2,8 @@
 
 Use a gesture to press a key combination for you. For example, <Keys k="Ctrl+W" /> closes a browser tab and <Keys k="Alt+←" /> goes back. Select **Send keys** in the action grid to get started.
 
+<FeatureVideo id="actions-hotkey" />
+
 ::: tip Sending keys and triggering gestures
 **Send keys** is an action that NextGestures runs after a trigger. To start a gesture by pressing a key, see [Hotkey trigger](/en/guide/triggers/hotkey).
 :::

@@ -2,6 +2,8 @@
 
 Hold a trigger button, draw a stroke, and release to run an action. The right and middle mouse buttons are enabled by default.
 
+<FeatureVideo id="triggers-gesture" />
+
 ## Setup {#设置步骤}
 
 1. Open **Gestures**, select a profile, click **New Gesture**, and enter a name.

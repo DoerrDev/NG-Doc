@@ -2,6 +2,8 @@
 
 用手势或快捷键框选屏幕上的一块区域，标注后复制、保存，或者直接贴到屏幕上。装好就能用，不需要额外开启。
 
+<FeatureVideo id="actions-screenshot" />
+
 <ScreenshotFlow />
 
 ## 设置步骤

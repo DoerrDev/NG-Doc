@@ -2,6 +2,8 @@
 
 主窗口左侧是导航栏和配置组，中间是当前配置组的手势列表或地图，右侧是编辑面板。
 
+<FeatureVideo id="interface" />
+
 ![NextGestures 主窗口：左侧导航、配置组、手势清单和编辑面板](/images/ui/main-overview.png){.shot}
 
 <p class="shot-cap">主窗口的侧栏、手势列表和编辑面板</p>

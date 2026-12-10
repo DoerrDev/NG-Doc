@@ -2,6 +2,8 @@
 
 NextGestures shows a trail while you draw and briefly displays the action name when the gesture matches. Adjust these styles under **Settings › Trail appearance** and **Settings › Trigger hints**. These changes do not affect recognition.
 
+<FeatureVideo id="settings-appearance" />
+
 An enabled skin's trail and hint styles take priority over the corresponding personal settings. [Skins and custom skins](./skins)
 
 Click **Settings** in the left navigation. Edits save and take effect as you make them. Click **Close** when finished.

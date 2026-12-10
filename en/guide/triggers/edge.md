@@ -2,6 +2,8 @@
 
 Move the pointer to a screen edge or corner, then scroll, click, or dwell there to run an action. There is no trigger button to hold.
 
+<FeatureVideo id="triggers-edge" />
+
 ## Available zones {#可用的区域}
 
 Each screen has eight zones: top-left, top, top-right, right, bottom-right, bottom, bottom-left, and left.

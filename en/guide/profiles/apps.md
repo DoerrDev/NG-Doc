@@ -2,6 +2,8 @@
 
 Create a profile for an app so the same gesture or hotkey can do something different there. You can also let the app handle all of its own mouse input.
 
+<FeatureVideo id="profiles-apps" />
+
 ## Setup {#设置步骤}
 
 1. Click **Add program profile** in the sidebar.

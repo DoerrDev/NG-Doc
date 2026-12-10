@@ -2,6 +2,8 @@
 
 Use a gesture to launch an app, such as a browser, Notepad, or Calculator. Select **Launch app** in the action grid.
 
+<FeatureVideo id="actions-launch-app" />
+
 ## Set up the action {#设置步骤}
 
 1. In **Gestures**, create or edit a gesture.

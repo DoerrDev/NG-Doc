@@ -2,6 +2,8 @@
 
 除了內建預設，你可以寫自己的 Prompt，做成專屬的 AI 動作，例如「改寫成正式郵件」「總結成三條要點」「解釋這段程式碼」。
 
+<FeatureVideo id="ai-custom" />
+
 使用前需要先設定 AI 服務，見 [AI 動作：設定與使用](/zh-TW/guide/ai/#setup-ai)。
 
 ## 新建步驟 {#新建步骤}

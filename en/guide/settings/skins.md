@@ -2,6 +2,8 @@
 
 In the NextGestures sidebar, open **Settings › Personalization › Appearance**. A skin can change the window colors and style the gesture trail, recognition hints, and recording canvas. Skin changes apply immediately and preserve your gestures and actions.
 
+<FeatureVideo id="settings-skins" />
+
 ## Switch between built-in skins {#切换内置皮肤}
 
 1. Turn on **Enable skin**.

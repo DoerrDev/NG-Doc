@@ -2,6 +2,8 @@
 
 除了 Global，你可以为某个程序建立专属配置组，让同一个手势或快捷键在该程序里做不同的事；也可以让某个程序完全不受 NextGestures 影响。
 
+<FeatureVideo id="profiles-apps" />
+
 ## 设置步骤
 
 1. 点侧栏中的「添加程序配置」。

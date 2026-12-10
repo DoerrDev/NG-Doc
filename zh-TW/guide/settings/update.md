@@ -2,6 +2,8 @@
 
 左側導覽列底部的「關於 NextGestures」顯示目前版本號，例如 `v1.6.0`。
 
+<FeatureVideo id="settings-update" />
+
 ## 檢視發行說明 {#查看发布说明}
 
 點擊版本號，會開啟版本視窗：
