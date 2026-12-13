@@ -1,7 +1,17 @@
-import { defineConfig, type DefaultTheme } from 'vitepress'
+import { site } from './theme/site'
+import { defineConfig, type DefaultTheme, type HeadConfig } from 'vitepress'
 
 const releases = 'https://github.com/DoerrDev/NextGestures/releases'
 const base = '/NG-Doc/'
+
+const siteName = 'NextGestures'
+const siteUrl = `https://doerrdev.github.io${base}`
+const ogImage = `${siteUrl}images/ui/main-overview.png`
+const languages = [
+  { prefix: '', lang: 'zh-CN' },
+  { prefix: 'en/', lang: 'en-US' },
+  { prefix: 'zh-TW/', lang: 'zh-TW' },
+]
 
 type Labels = readonly [simplified: string, english: string, traditional: string]
 type LocaleIndex = 0 | 1 | 2
@@ -59,11 +69,11 @@ const groups: { title: Labels; pages: [path: string, title: Labels][] }[] = [
   {
     title: ['设置', 'Settings', '設定'],
     pages: [
-      ['settings/toggle', ['开关手势与快捷键', 'Toggle gestures and hotkeys', '開關手勢與快速鍵']],
+      ['settings/toggle', ['暂停手势和快捷键', 'Pause gestures and hotkeys', '暫停手勢與快速鍵']],
       ['settings/skins', ['皮肤与自定义皮肤', 'Skins and custom skins', '佈景主題與自訂佈景主題']],
       ['settings/appearance', ['轨迹与提示外观', 'Trail and hint appearance', '軌跡與提示外觀']],
       ['settings/update', ['版本与更新', 'Versions and updates', '版本與更新']],
-      ['settings/feedback', ['快速反馈', 'Send feedback', '快速回饋']],
+      ['settings/feedback', ['帮助与问题解答', 'Help and feedback', '說明與問題解答']],
     ],
   },
 ]
@@ -90,6 +100,7 @@ function localizedTheme(prefix: string, i: LocaleIndex): DefaultTheme.Config {
   const home = `${prefix}/`
   const guide = `${home}guide/`
   return {
+    lastUpdated: { text: ['最后更新', 'Last updated', '最後更新'][i] },
     nav: [
       { text: ['首页', 'Home', '首頁'][i], link: home, activeMatch: `^${home}$` },
       { text: ['使用指南', 'Guide', '使用指南'][i], link: guide, activeMatch: `^${guide}(?!ai/)` },
@@ -131,11 +142,55 @@ export default defineConfig({
   description: '轻量、可自由定制的鼠标手势工具，支持 Windows 和 macOS',
   // 与应用一致支持深色，默认跟随系统
   appearance: true,
+  lastUpdated: true,
+  sitemap: { hostname: siteUrl },
+  transformHead({ pageData, title, description }) {
+    if (pageData.isNotFound) return []
+    const { relativePath } = pageData
+    const { prefix, lang } = languages.find(l => l.prefix && relativePath.startsWith(l.prefix)) ?? languages[0]
+    const path = relativePath.slice(prefix.length).replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '.html')
+    const url = siteUrl + prefix + path
+    const head: HeadConfig[] = [
+      ['link', { rel: 'canonical', href: url }],
+      ['meta', { property: 'og:site_name', content: siteName }],
+      ['meta', { property: 'og:locale', content: lang.replace('-', '_') }],
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:type', content: path ? 'article' : 'website' }],
+      ['meta', { property: 'og:title', content: title }],
+      ['meta', { property: 'og:description', content: description }],
+      ['meta', { property: 'og:image', content: ogImage }],
+      ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+      ['meta', { name: 'twitter:title', content: title }],
+      ['meta', { name: 'twitter:description', content: description }],
+      ['meta', { name: 'twitter:image', content: ogImage }],
+    ]
+    for (const locale of languages) {
+      head.push(['link', { rel: 'alternate', hreflang: locale.lang, href: siteUrl + locale.prefix + path }])
+    }
+    if (!path) {
+      head.push(['script', { type: 'application/ld+json' }, JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: siteName,
+        description,
+        url,
+        inLanguage: lang,
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'Windows 10, Windows 11, macOS',
+        softwareVersion: site.version,
+        downloadUrl: site.releases,
+        image: siteUrl + 'icon.png',
+        screenshot: ogImage,
+        license: 'https://opensource.org/licenses/MIT',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        sameAs: [site.repo],
+      })])
+    }
+    return head
+  },
   head: [
     ['link', { rel: 'icon', type: 'image/png', href: `${base}icon.png` }],
-    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
-    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
-    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600&display=swap' }],
   ],
   markdown: {
     config(md) {

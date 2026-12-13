@@ -1,3 +1,7 @@
+---
+description: "NextGestures shows a trail while you draw and briefly displays the action name when the gesture matches."
+---
+
 # Trail and Hint Appearance {#轨迹与提示外观}
 
 NextGestures shows a trail while you draw and briefly displays the action name when the gesture matches. Adjust these styles under **Settings › Trail appearance** and **Settings › Trigger hints**. These changes do not affect recognition.
@@ -6,7 +10,7 @@ NextGestures shows a trail while you draw and briefly displays the action name w
 
 An enabled skin's trail and hint styles take priority over the corresponding personal settings. [Skins and custom skins](./skins)
 
-Click **Settings** in the left navigation. Edits save and take effect as you make them. Click **Close** when finished.
+Open **Settings** and search for an option. Appearance changes save automatically. AI model changes require **Save**.
 
 ## Trail appearance {#轨迹外观}
 
@@ -41,11 +45,9 @@ A short text hint appears when a gesture matches or when you toggle gesture reco
 
 A preview hint shows position and style changes as you make them. The virtual desktop dimensions appear at the bottom of the page as a positioning reference.
 
-## About {#关于}
+## General {#通用}
 
-The **About** page has the **Launch at startup** switch and shows the configuration file's location. That file stores all gestures, profiles, AI actions, and settings. Copy it to back up everything. Use import and export to share selected profiles or bring in a configuration from another computer. [Import and export configuration](../profiles/import-export)
-
-![About settings page](/images/ui/settings-about.png){.shot .mid}
+The **General** page has the **Launch at startup** switch and shows the configuration file's location. That file stores all gestures, profiles, AI actions, and settings. Copy it to back up everything. Use import and export to share selected profiles or bring in a configuration from another computer. [Import and export configuration](../profiles/import-export)
 
 ::: warning Before sharing a configuration
 The full configuration file stores your AI service API key and the headers of HTTP request actions. Remove those details before sharing the file. The **Export config** command omits the AI service API key.

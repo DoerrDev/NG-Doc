@@ -1,4 +1,10 @@
+---
+description: "NextGestures 快速上手：在 Windows 或 macOS 上下載安裝這款滑鼠手勢工具，跟著新手教學或幾步操作畫出第一個手勢，瞭解一條手勢由哪些部分組成。"
+---
+
 # 快速上手
+
+首次啟動時，可以跟隨新手教學在主視窗練習。以後開啟[說明](./settings/feedback)，點「開啟教學」即可重看任一章節。
 
 NextGestures 是一個常駐背景的滑鼠手勢工具，支援 Windows 和 macOS。按住滑鼠按鍵畫一筆、在螢幕邊角滾一下滾輪，或者按一個快速鍵，就能開啟程式、按下組合鍵、開啟網頁、傳送 HTTP 請求、截圖貼圖螢幕錄影，或者把選取的文字交給 AI 處理。
 
@@ -67,5 +73,5 @@ macOS 版同時支援 Apple 晶片和 Intel 處理器的 Mac，需要 macOS 12 �
 - 想讓 AI 幫你翻譯、潤色選取的文字：先在「AI 動作」頁設定 AI 服務，見 [AI 動作：設定與使用](/zh-TW/guide/ai/)。
 - 想更換介面配色、軌跡筆刷或安裝自己的佈景主題，見[佈景主題與自訂佈景主題](/zh-TW/guide/settings/skins)。
 - 換電腦、分享或匯入別人的手勢：看[匯入與匯出設定](/zh-TW/guide/profiles/import-export)。
-- 臨時不想用手勢：看[開關手勢與快速鍵](/zh-TW/guide/settings/toggle)。
-- 遇到問題或有新想法：透過[快速回饋](/zh-TW/guide/settings/feedback)直接發給開發者。
+- 臨時不想用手勢：看[暫停手勢與快速鍵](/zh-TW/guide/settings/toggle)。
+- 遇到問題或有新想法：透過[說明 › 直接聯絡作者](/zh-TW/guide/settings/feedback)直接發給開發者。

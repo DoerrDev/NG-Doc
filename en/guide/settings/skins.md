@@ -1,8 +1,14 @@
+---
+description: "In the NextGestures sidebar, open Settings › Personalization › Appearance."
+---
+
 # Skins and Custom Skins {#皮肤与自定义皮肤}
 
 In the NextGestures sidebar, open **Settings › Personalization › Appearance**. A skin can change the window colors and style the gesture trail, recognition hints, and recording canvas. Skin changes apply immediately and preserve your gestures and actions.
 
 <FeatureVideo id="settings-skins" />
+
+Hover over a skin card for a temporary preview. Hold the left mouse button and draw on the preview pad to try the brush and hints. Move away to restore the current look. Click a card to apply it to desktop gestures.
 
 ## Switch between built-in skins {#切换内置皮肤}
 
@@ -10,7 +16,7 @@ In the NextGestures sidebar, open **Settings › Personalization › Appearance*
 2. Click a card under **Built-in skins**. A check mark at the top right identifies the selected skin.
 3. Choose system, light, or dark mode. The selector is locked when the skin only has one version.
 
-![Appearance page with a color mode selector, a skin switch, and eight built-in skins](/images/ui/skins-presets.png){.shot}
+![Skin cards and gesture preview in Appearance](/images/ui/settings-look.png){.shot}
 
 Select **Mica** to restore the original colors. Turn off **Enable skin** to pause skin styling. Turning it back on restores the last selected skin.
 
@@ -59,7 +65,7 @@ This example keeps the other light mode defaults and changes the background and 
 ## Design a skin with AI {#用-ai-设计皮肤}
 
 1. Under **My skins**, click **Design with AI**.
-2. Describe a style, such as “A blue-gray coast at dusk, with clear text, light and dark modes, and a ripple trail brush.” You can also choose a suggestion under the text field.
+2. Describe a style, such as “A blue-gray coast at dusk, with clear text, light and dark modes, and a sakura trail brush.” You can also choose a suggestion under the text field.
 3. Click **Copy prompt** and paste it into your usual AI chat. The button works before you set up an AI model in NextGestures.
 4. If you receive code, save each block as the corresponding file, such as `skin.css` or `skin.json`. Keep the files for one skin in the same subfolder. Return to **Appearance** and select the card under **My skins**.
 

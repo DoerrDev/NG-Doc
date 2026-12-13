@@ -1,3 +1,7 @@
+---
+description: "You can hold the middle button (the wheel button) or either side button to draw a stroke or scroll. All three work the same way."
+---
+
 # Middle and Side Button Triggers {#中键与侧键触发}
 
 You can hold the middle button (the wheel button) or either side button to draw a stroke or scroll. All three work the same way.

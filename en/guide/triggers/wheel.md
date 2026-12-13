@@ -1,3 +1,7 @@
+---
+description: "Hold a trigger button and scroll the mouse wheel to run an action. You can also draw a stroke before scrolling."
+---
+
 # Wheel Triggers {#滚轮触发}
 
 Hold a trigger button and scroll the mouse wheel to run an action. You can also draw a stroke before scrolling.

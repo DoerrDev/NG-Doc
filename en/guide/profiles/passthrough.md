@@ -1,3 +1,7 @@
+---
+description: "Some browsers, drawing and 3D tools, and games have their own gestures or rely on right and middle mouse buttons."
+---
+
 # Use an App’s Own Gestures {#交给程序自带手势}
 
 Some browsers, drawing and 3D tools, and games have their own gestures or rely on right and middle mouse buttons. Select **Use the app's own gestures** to hand mouse input directly to that app, so its controls work as usual.

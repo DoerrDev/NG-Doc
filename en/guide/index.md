@@ -1,4 +1,10 @@
+---
+description: "On first launch, follow the tutorial in the main window. To revisit any chapter, open Help and start the tutorial again."
+---
+
 # Quick Start {#快速上手}
+
+On first launch, follow the tutorial in the main window. To revisit any chapter, open [Help](./settings/feedback) and start the tutorial again.
 
 NextGestures is a mouse gesture tool for Windows and macOS that runs in the background. Hold a mouse button and draw a stroke, scroll at a screen edge or corner, or press a hotkey to launch an app, send keystrokes, open a website, make an HTTP request, capture or record a region, pin an image, or process selected text with AI.
 
@@ -68,4 +74,4 @@ Record a key or combination such as <Keys k="F1" /> in the **Hotkey** section be
 - Change the colors or trail brush, or install your own skin. [Skins and custom skins](./settings/skins)
 - Move to a new computer, share your gestures, or import someone else's setup. [Import and export configuration](./profiles/import-export)
 - Temporarily stop gesture or hotkey triggers. [Pause gestures and hotkeys](./settings/toggle)
-- Send a problem report or feature suggestion directly to the developer. [Quick feedback](./settings/feedback)
+- Send a problem report or feature suggestion directly to the developer. [Help › Contact the developer](./settings/feedback)

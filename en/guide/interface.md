@@ -1,3 +1,7 @@
+---
+description: "The main window has navigation and profiles on the left, the current profile's gesture list or map in the center, and the editor on the right."
+---
+
 # Interface Overview {#界面导览}
 
 The main window has navigation and profiles on the left, the current profile's gesture list or map in the center, and the editor on the right.
@@ -14,12 +18,13 @@ The main window has navigation and profiles on the left, the current profile's g
 | --- | --- |
 | Gestures | Expands or collapses the Global and per-program profiles |
 | AI Actions | Opens the page where you manage your AI service and actions. [AI actions](./ai/) |
-| Gesture recognition | Pauses or resumes mouse gestures. The expanded sidebar shows whether gestures are running or paused. [Pause gestures and hotkeys](./settings/toggle) |
+| Gesture recognition | Pauses or resumes gestures and hotkeys. The expanded sidebar shows whether gestures are running or paused. [Pause gestures and hotkeys](./settings/toggle) |
 | Language | Defaults to the system language. Choose Simplified Chinese, Traditional Chinese (Taiwan), or English to change the language of the main window, tray menu, and tools such as screenshot capture |
 | Dark mode | Changes the main window's color scheme |
 | Docs ↗ | Opens this documentation in your browser |
-| Settings | Opens the settings window. A dot indicates a developer reply to your feedback |
-| About NextGestures | Shows the installed version, such as `v1.6.0`. Click to view release notes and check for updates. A dot indicates a new version. [Version and updates](./settings/update) |
+| Settings | Configure appearance, recognition and the AI model |
+| Help | Replay the tutorial, ask AI or contact the developer. A dot indicates an unread reply. [Help and feedback](./settings/feedback) |
+| About NextGestures | Shows the installed version, such as `v1.9.3`. Click to view release notes and check for updates. A dot indicates a new version. [Version and updates](./settings/update) |
 
 ![Expanded left navigation](/images/ui/rail.png){.shot .small}
 
@@ -72,5 +77,5 @@ The right panel contains the following controls.
 Drag the divider between the editor and the list to adjust its width.
 
 ::: tip Save your changes
-Click **Save** to apply edits to a gesture. Changes in the settings window save automatically.
+Click **Save** to apply edits to a gesture. Click **Save** under **Settings › AI model** as well.
 :::

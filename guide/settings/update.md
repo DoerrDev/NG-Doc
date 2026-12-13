@@ -1,6 +1,10 @@
+---
+description: "版本与更新：查看 NextGestures 当前版本号和更新说明，检查并在应用内安装新版本，Windows 和 macOS 都会自动下载并重启，配置会保留。"
+---
+
 # 版本与更新
 
-左侧导航栏底部的「关于 NextGestures」显示当前版本号，例如 `v1.6.0`。
+左侧导航栏底部的「关于 NextGestures」显示当前版本号，例如 `v1.9.3`。
 
 <FeatureVideo id="settings-update" />
 
@@ -10,7 +14,7 @@
 
 ![版本窗口](/images/ui/version-dialog.png){.shot .mid}
 
-- 上半部分是发布说明，按版本从新到旧列出历次新增和修复的内容，可以滚动查看。发现新版本时，新版本的说明也会合并进来，排在最前面。
+- 窗口只显示当前版本和可用新版本的发布说明。完整历史见 [GitHub Releases](https://github.com/DoerrDev/NextGestures/releases)。
 - 下半部分是检查更新的结果。
 
 ## 检查与安装更新
@@ -37,4 +41,4 @@ macOS 版同样在应用内下载更新并自动重启，不需要重新安装�
 
 **一直显示检查更新失败？** 检查网络能否访问 GitHub。也可以直接到 [GitHub Releases](https://github.com/DoerrDev/NextGestures/releases/latest) 下载最新安装包覆盖安装；macOS 上下载 `.dmg`，把新版拖进「应用程序」文件夹即可。
 
-**更新后开机自启动的行为没变？** 新版本开机启动会直接进入托盘。如果是旧版本设置的开机启动项，到「设置」→「关于」取消勾选「开机自启动」再重新勾选一次即可。
+**更新后开机自启动的行为没变？** 新版本开机启动会直接进入托盘。如果是旧版本设置的开机启动项，到「设置」→「通用」取消勾选「开机自启动」再重新勾选一次即可。
