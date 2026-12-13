@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import { useDownload } from '../download'
+const { primary, other, mac, version } = useDownload()
 // 首屏：整块都是画布。手势轮流用不同笔刷画过标题，底部笔刷栏可以选定笔刷后自己画。
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useData } from 'vitepress'
 import { useLocale } from '../locale'
-import { site } from '../site'
 import { icons } from '../components/icons'
 import { HERO_BRUSHES } from './data'
 import { TrailStage, showHint } from './trail'
@@ -124,7 +125,7 @@ onBeforeUnmount(() => {
   <section ref="hero" class="hero" :class="{ english: language === 'en' }">
     <canvas ref="cv" :aria-label="t('手势轨迹画布，可以按住鼠标在这里画', 'Gesture canvas. Hold a mouse button to draw.', '手勢軌跡畫布。按住滑鼠按鍵即可繪製。')" />
     <div class="copy">
-      <div class="kicker">{{ t("WINDOWS · MACOS 鼠标手势", "MOUSE GESTURES FOR WINDOWS & MACOS", "WINDOWS · MACOS 滑鼠手勢") }} · v{{ site.version }}</div>
+      <div class="kicker">{{ t("WINDOWS · MACOS 鼠标手势", "MOUSE GESTURES FOR WINDOWS & MACOS", "WINDOWS · MACOS 滑鼠手勢") }} · v{{ version }}</div>
       <h1>
         {{ t("画一笔，事就办了。", "One gesture gets it done.", "畫一筆，事情就辦妥。") }}<br>
         <em :style="{ '--g1': HERO_BRUSHES[cur].color, '--g2': HERO_BRUSHES[cur].accent, '--g1l': HERO_BRUSHES[cur].light[0], '--g2l': HERO_BRUSHES[cur].light[1] }">{{ t("这一笔，也要好看。", "Make it look good, too.", "這一筆，也要好看。") }}</em>
@@ -133,10 +134,11 @@ onBeforeUnmount(() => {
         {{ t("按住右键画一段轨迹，就能关标签、开程序、截图，或把选中的文字交给 AI。轨迹画成彗星、樱枝还是电弧，界面穿哪套皮肤，你自己挑。", "Hold the right mouse button and draw to close tabs, launch apps, take screenshots, or send selected text to AI. Pick your own skin and trail, from a comet to a blossom branch or a bolt of lightning.", "按住滑鼠右鍵畫一筆，就能關閉分頁、啟動程式、擷取畫面，或把選取的文字交給 AI。軌跡可以是彗星、櫻枝或電弧，介面也能換成你喜歡的主題。") }}
       </p>
       <div class="acts">
-        <a class="btn pri" :href="site.releases">
+        <a class="btn pri" :href="primary">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" v-html="icons.download" />
-          {{ t("下载 Windows / macOS 版", "Download for Windows / macOS", "下載 Windows / macOS 版") }}
+          {{ t("下载", "Download", "下載") }} {{ mac ? 'macOS' : 'Windows' }}
         </a>
+        <a class="btn" :href="other">{{ mac ? 'Windows' : 'macOS' }}</a>
         <a class="btn" :href="localPath('/guide/')">{{ t("五分钟上手 →", "Get started →", "五分鐘上手 →") }}</a>
       </div>
     </div>

@@ -1,0 +1,26 @@
+#!/usr/bin/python3
+"""Summarize local downloads across nginx's retained logs. No IPs or cookies."""
+from collections import defaultdict
+import gzip
+from pathlib import Path
+
+rows = defaultdict(lambda: [0, 0, 0])
+for log in Path('/var/log/nginx').glob('ng-download.log*'):
+    with (gzip.open if log.suffix == '.gz' else open)(log, 'rt') as stream:
+        for line in stream:
+            fields = line.split()
+            if len(fields) != 6:
+                continue
+            date, method, uri, status, sent, size = fields
+            if method != 'GET' or status not in ('200', '206'):
+                continue
+            _, _, version, name = uri.split('/')
+            os = 'Windows' if name.endswith('.exe') else 'macOS'
+            kind = 'update' if name.endswith('.gz') else 'installer'
+            item = rows[date[:10], version, os, kind]
+            item[0] += status == '200' and sent == size
+            item[1] += status == '206'
+            item[2] += int(sent)
+print('date version OS artifact full_downloads range_requests MiB')
+for key, (full, ranges, total) in sorted(rows.items()):
+    print(*key, full, ranges, round(total / 1048576, 2))

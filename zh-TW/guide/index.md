@@ -2,6 +2,11 @@
 description: "NextGestures 快速上手：在 Windows 或 macOS 上下載安裝這款滑鼠手勢工具，跟著新手教學或幾步操作畫出第一個手勢，瞭解一條手勢由哪些部分組成。"
 ---
 
+<script setup>
+import { useDownload } from '../../.vitepress/theme/download'
+const { windows, apple } = useDownload()
+</script>
+
 # 快速上手
 
 首次啟動時，可以跟隨新手教學在主視窗練習。以後開啟[說明](./settings/feedback)，點「開啟教學」即可重看任一章節。
@@ -14,7 +19,7 @@ NextGestures 是一個常駐背景的滑鼠手勢工具，支援 Windows 和 mac
 
 ### Windows
 
-1. 開啟 [GitHub Releases](https://github.com/DoerrDev/NextGestures/releases/latest)，下載 Windows 安裝包並執行。
+1. <a :href="windows">Windows x64 (.exe)</a>，下載 Windows 安裝包並執行。
 2. 啟動後，NextGestures 會待在工作列右下角的系統匣裡。單擊系統匣圖示開啟主視窗。
 
 關閉主視窗只是收回系統匣，程式仍在背景執行。要徹底結束，右鍵系統匣圖示選「結束」。
@@ -23,7 +28,7 @@ NextGestures 是一個常駐背景的滑鼠手勢工具，支援 Windows 和 mac
 
 macOS 版同時支援 Apple 晶片和 Intel 處理器的 Mac，需要 macOS 12 或更新版本，已通過 Apple 簽署與公證。
 
-1. 在 [GitHub Releases](https://github.com/DoerrDev/NextGestures/releases/latest) 下載 `.dmg` 檔案，開啟後把 NextGestures 拖進「應用程式」檔案夾。
+1. <a :href="apple">macOS Universal (.dmg)</a>，開啟後把 NextGestures 拖進「應用程式」檔案夾。
 2. 從「應用程式」啟動 NextGestures。它不會在 Dock 顯示圖示，而是待在螢幕上方的選單列裡。單擊選單列圖示開啟主視窗，右鍵圖示可以暫停手勢和快速鍵或結束。
 3. 首次執行時，在「系統設定 → 隱私權與安全性」中為 NextGestures 開啟以下權限：
 
