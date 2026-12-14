@@ -28,6 +28,14 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: python3 ops/docs.py inventory
+      - run: python3 ops/indexnow.py --before "$BEFORE"
+        env:
+          BEFORE: ${{ github.event.before }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indexnow
+          path: indexnow-urls.json
+          retention-days: 1
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .vitepress/dist
@@ -41,3 +49,15 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: indexnow
+      - run: python3 ops/indexnow.py --send

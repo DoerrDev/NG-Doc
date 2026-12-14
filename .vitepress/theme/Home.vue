@@ -31,6 +31,7 @@ const { t, localPath } = useLocale()
         <h3>{{ t("还可以", "More features", "還能做這些") }}</h3>
         <div class="chips">
           <a v-for="m in MORE_LINKS" :key="m.link" :href="localPath(m.link)">{{ t(...m.text) }}</a>
+          <a :href="localPath('/topics/')">{{ t("使用场景", "Use cases", "使用情境") }} →</a>
           <span class="chip-note">简体 / 繁體 / English</span>
         </div>
       </div>
@@ -60,6 +61,8 @@ const { t, localPath } = useLocale()
         <span class="logo">NextGestures</span>
         <span class="links">
           <a :href="localPath('/guide/')">{{ t("使用文档", "User guide", "使用指南") }}</a>
+          <a :href="localPath('/topics/')">{{ t("使用场景", "Use cases", "使用情境") }}</a>
+          <a :href="localPath('/topics/faq.html')">{{ t("常见问题", "FAQ", "常見問題") }}</a>
           <a :href="site.releases">{{ t("备用下载", "GitHub downloads", "備用下載") }}</a>
           <a :href="site.changelog">{{ t("更新日志", "Changelog", "更新紀錄") }}</a>
           <a :href="site.repo">GitHub ↗</a>
@@ -200,6 +203,7 @@ const { t, localPath } = useLocale()
 }
 
 .foot .links {
+  flex-wrap: wrap;
   display: flex;
   gap: 18px;
 }

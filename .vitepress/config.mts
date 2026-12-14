@@ -97,18 +97,36 @@ const searchTranslations = (i: LocaleIndex) => {
   }
 }
 
+const topics: [string, Labels][] = [
+  ['', ['使用场景', 'Use cases', '使用情境']],
+  ['windows-mouse-gestures', ['Windows 全局手势', 'Windows gestures', 'Windows 全域手勢']],
+  ['mac-mouse-gestures', ['Mac 普通鼠标', 'Mac mouse setup', 'Mac 一般滑鼠']],
+  ['wgestures-alternative', ['从 WGestures 迁移', 'From WGestures', '從 WGestures 移轉']],
+  ['translate-selection', ['AI 划词翻译', 'Translate text', 'AI 選取翻譯']],
+  ['wechat-window', ['微信窗口切换', 'Toggle WeChat', '切換 WeChat']],
+  ['mouse-shortcuts', ['映射快捷键', 'Map shortcuts', '對應快速鍵']],
+  ['edge-volume', ['滚轮调节音量', 'Player volume', '滾輪調整音量']],
+  ['per-app-gestures', ['按程序设置手势', 'Per-app gestures', '依程式設定手勢']],
+  ['capture-and-pin', ['截图、贴图与录屏', 'Capture and pin', '截圖、貼圖與錄影']],
+  ['lua-automation', ['Lua 按行去重', 'Lua deduplication', 'Lua 移除重複行']],
+  ['faq', ['常见问题', 'FAQ', '常見問題']],
+]
+
 function localizedTheme(prefix: string, i: LocaleIndex): DefaultTheme.Config {
   const home = `${prefix}/`
   const guide = `${home}guide/`
+  const topicRoot = `${home}topics/`
   return {
     lastUpdated: { text: ['最后更新', 'Last updated', '最後更新'][i] },
     nav: [
       { text: ['首页', 'Home', '首頁'][i], link: home, activeMatch: `^${home}$` },
       { text: ['使用指南', 'Guide', '使用指南'][i], link: guide, activeMatch: `^${guide}(?!ai/)` },
+      { text: topics[0][1][i], link: topicRoot, activeMatch: `^${topicRoot}` },
       { text: ['AI 动作', 'AI actions', 'AI 動作'][i], link: `${guide}ai/`, activeMatch: `^${guide}ai/` },
       { text: ['更新日志', 'Changelog', '更新日誌'][i], link: releases },
     ],
     sidebar: {
+      [topicRoot]: topics.map(([path, label]) => ({ text: label[i], link: topicRoot + path })),
       [guide]: groups.map(({ title, pages }) => ({
         text: title[i],
         items: pages.map(([path, label]) => ({ text: label[i], link: guide + path })),
@@ -168,6 +186,7 @@ export default defineConfig({
     for (const locale of languages) {
       head.push(['link', { rel: 'alternate', hreflang: locale.lang, href: siteUrl + locale.prefix + path }])
     }
+    head.push(['link', { rel: 'alternate', hreflang: 'x-default', href: siteUrl + path }])
     if (!path) {
       head.push(['script', { type: 'application/ld+json' }, JSON.stringify({
         '@context': 'https://schema.org',
