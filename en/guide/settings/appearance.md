@@ -4,11 +4,19 @@ NextGestures shows a trail while you draw and briefly displays the action name w
 
 <FeatureVideo id="settings-appearance" />
 
-An enabled skin's trail and hint styles take priority over the corresponding personal settings. [Skins and custom skins](./skins)
+To change the interface colors, see [Skins and custom skins](./skins).
 
 Click **Settings** in the left navigation. Edits save and take effect as you make them. Click **Close** when finished.
 
 ## Trail appearance {#轨迹外观}
+
+### Choose a brush independently {#brush}
+
+To keep the interface and change just the trail, choose **Resonance**. Two waves follow your stroke and a point of light retraces it on release. Adjust amplitude for height, wavelength for spacing, frequency for speed, and trail lifetime for how long it lingers.
+
+Each brush remembers its settings. **Reset current trail** resets only that brush. Choose **Follow skin** to switch brushes with the skin again.
+
+### Trail options {#options}
 
 ![Trail appearance settings](/images/ui/settings-trail.png){.shot .mid}
 

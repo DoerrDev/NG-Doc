@@ -29,6 +29,7 @@ const groups: { title: Labels; pages: [path: string, title: Labels][] }[] = [
     pages: [
       ['actions/hotkey', ['发送按键', 'Send keys', '傳送按鍵']],
       ['actions/key-sequence', ['按键序列', 'Key sequence', '按鍵序列']],
+      ['actions/lua', ['Lua 脚本', 'Lua scripts', 'Lua 腳本']],
       ['actions/launch-app', ['启动程序', 'Launch app', '啟動程式']],
       ['actions/open-url', ['打开网址', 'Open URL', '開啟網址']],
       ['actions/http-request', ['HTTP 请求', 'HTTP request', 'HTTP 請求']],

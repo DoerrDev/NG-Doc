@@ -520,6 +520,46 @@
     }
   },
   {
+    "id": "latent-resonance",
+    "name": "潜空间 · 共振",
+    "desc": "你写下一段波形，松手时，光循原路回信。",
+    "tone": "dark",
+    "t": {
+      "bg": "#111120",
+      "surface": "#1b192d",
+      "surface2": "#131326",
+      "line": "#34324a",
+      "text": "#faf7ff",
+      "text2": "#d9d6f3",
+      "text3": "#bcbad6",
+      "accent": "#bdaaff",
+      "accentSoft": "#322953",
+      "onAccent": "#180e32",
+      "micaA": "rgba(120,98,246,.13)",
+      "micaB": "rgba(67,218,247,.08)",
+      "r": "9px"
+    },
+    "c": {
+      "key": "#94dafa",
+      "url": "#70eadb",
+      "app": "#c1a7ff",
+      "ai": "#ff9ad5",
+      "tool": "#f8caa4"
+    },
+    "trail": {
+      "brush": "resonance",
+      "color": "#8056F2",
+      "accent": "#53F4F2",
+      "width": 3.5,
+      "lifetime": 780
+    },
+    "hint": {
+      "bg": "#100E20F5",
+      "fg": "#EEECFF",
+      "border": "#9983FC"
+    }
+  },
+  {
     "id": "morning-mist",
     "name": "晨雾",
     "desc": "没有边框也没有阴影，白纸上几块雾蓝的色面，留白就是全部的装饰。",
@@ -877,6 +917,46 @@
     }
   },
   {
+    "id": "orbital-morning",
+    "name": "第十六次日出",
+    "desc": "飞越城市的夜灯，太阳又一次从弧形的地平线升起。",
+    "tone": "dark",
+    "t": {
+      "bg": "#091222",
+      "surface": "#101b30",
+      "surface2": "#111f36",
+      "line": "#2c405b",
+      "text": "#f5faff",
+      "text2": "#dceafa",
+      "text3": "#cadbed",
+      "accent": "#98edff",
+      "accentSoft": "#143648",
+      "onAccent": "#042235",
+      "micaA": "rgba(162,219,255,.08)",
+      "micaB": "rgba(222,127,54,.07)",
+      "r": "6px"
+    },
+    "c": {
+      "key": "#95dcff",
+      "url": "#8cf3d9",
+      "app": "#ffd093",
+      "ai": "#d8c2ff",
+      "tool": "#ffab96"
+    },
+    "trail": {
+      "brush": "comet",
+      "color": "#268eda",
+      "accent": "#fff1ad",
+      "width": 4,
+      "lifetime": 760
+    },
+    "hint": {
+      "bg": "#101b30fa",
+      "fg": "#f5faff",
+      "border": "#418397"
+    }
+  },
+  {
     "id": "riso-pink",
     "name": "孔版·荧光粉",
     "desc": "孔版印刷的小册子：蓝色油墨印的字，荧光粉的第二色，套色总是差那么一点点。",
@@ -954,6 +1034,46 @@
       "fg": "#26303a",
       "border": "#d6e0e6",
       "font": "system-ui"
+    }
+  },
+  {
+    "id": "stone-archive",
+    "name": "山曾是海",
+    "desc": "一笔划开山脊，层层石纹里仍藏着海水的颜色。",
+    "tone": "light",
+    "t": {
+      "bg": "#fbf7ed",
+      "surface": "#fffdf6",
+      "surface2": "#f5efe1",
+      "line": "#d6c8b1",
+      "text": "#181f20",
+      "text2": "#202e2d",
+      "text3": "#2c3835",
+      "accent": "#80351c",
+      "accentSoft": "#f7e5cc",
+      "onAccent": "#ffffff",
+      "micaA": "rgba(51,55,33,.08)",
+      "micaB": "rgba(222,127,54,.07)",
+      "r": "2px"
+    },
+    "c": {
+      "key": "#075354",
+      "url": "#094d69",
+      "app": "#7e3917",
+      "ai": "#622e5b",
+      "tool": "#6b4714"
+    },
+    "trail": {
+      "brush": "drybrush",
+      "color": "#a54923",
+      "accent": "#19796e",
+      "width": 4,
+      "lifetime": 680
+    },
+    "hint": {
+      "bg": "#fffdf6fa",
+      "fg": "#181f20",
+      "border": "#b98161"
     }
   },
   {

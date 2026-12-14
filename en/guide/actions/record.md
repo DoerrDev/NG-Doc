@@ -26,6 +26,16 @@ Region recording requires macOS 12.3 or later and the Screen Recording permissio
 
 Click the cancel button on the right of the toolbar or press <Keys k="Esc" /> to discard the recording without saving. Set the resolution and frame rate before you start recording.
 
+## Audio, keys, and cursor {#inputs}
+
+Set these switches on the toolbar before recording:
+
+- **Audio** adds Windows system audio to MP4 (AAC). GIFs are silent.
+- **Keys** shows keystrokes in the upper-right corner and includes them in the recording. Turn it off before typing sensitive information.
+- **Cursor** includes the pointer on Windows or macOS.
+
+On macOS, **Audio** and **Keys** are grayed out. Windows uses DXGI for desktop capture and encodes video on a separate thread.
+
 ## Resolution and frame rate {#清晰度与帧率}
 
 | Option | Behavior |
@@ -42,7 +52,7 @@ The actual frame rate depends on your display refresh rate, selection size, and 
 - The default filename uses the current date and time. Choose MP4 video (the default) or animated GIF, and keep the corresponding `.mp4` or `.gif` extension.
 - MP4 uses H.264 encoding and keeps the recorded size and frame rate.
 - GIF is a smaller, looping preview up to 854 × 480 at about 10 FPS.
-- Recording captures video only.
+- The audio setting applies only to MP4.
 - Only one recording can run at a time.
 
 ::: warning Encoder failed to start

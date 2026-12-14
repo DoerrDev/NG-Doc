@@ -46,6 +46,8 @@ While paused, NextGestures releases all gesture hotkeys and the master gesture t
 
 ## Tray menu {#托盘菜单}
 
+On Windows, the taskbar, system tray and hidden icons panel keep their native context menus. Reopening NextGestures settings from the tray restores the previous window size.
+
 Right-click the system tray icon to open these controls.
 
 | Option | What it does |

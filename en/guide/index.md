@@ -2,6 +2,10 @@
 
 NextGestures is a mouse gesture tool for Windows and macOS that runs in the background. Hold a mouse button and draw a stroke, scroll at a screen edge or corner, or press a hotkey to launch an app, send keystrokes, open a website, make an HTTP request, capture or record a region, pin an image, or process selected text with AI.
 
+**New in v2.0.1:** [Process text with Lua](./actions/lua) · [Control open windows](./actions/launch-app#window) · [Choose a trail brush](./settings/appearance#brush)
+
+New here? Open **Help › Getting started** to explore the interface and follow the example to draw an N. Return to the chapter menu to continue or replay a lesson.
+
 Start by creating a gesture that closes the current browser tab.
 
 ## Install {#安装}

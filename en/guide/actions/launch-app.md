@@ -10,7 +10,18 @@ Use a gesture to launch an app, such as a browser, Notepad, or Calculator. Selec
 2. Select **Launch app** in the action grid.
 3. Click **Choose App** and pick an app from the dialog.
 4. Check the name under **Selected App**. The gesture list also shows it in the **Action** column. To select a different app, click **Change App**.
-5. Click **Test** to launch the app once and confirm you picked the right one, then click **Save**.
+5. On Windows, choose what to do if the app is open. Save any work before testing the close option. Click **Test**, then **Save**.
+
+## When the app is already open (Windows) {#window}
+
+To bring up or hide a chat window with one gesture, select the app and choose **minimize its window**. The gesture starts the app if it is not running and restores a minimized window.
+
+- **Switch to its window** brings the existing window to the front.
+- **Minimize its window** hides the visible window without quitting the app.
+- **Close its window** asks the app to close the window. It may prompt you to save or stay in the tray.
+- **Launch it again** (default) works like the Start menu. The app decides whether to open a new window.
+
+If restoring from the tray fails, verify the app’s own wake shortcut, then record it under **Advanced settings**.
 
 ## Choose an app from the list {#在列表里选程序}
 
@@ -29,7 +40,7 @@ On macOS, the list comes from `/Applications`, `/System/Applications`, your own 
 
 ## How launching works {#使用细节}
 
-- NextGestures launches the app as if you clicked it in the Start menu (on macOS, as if you opened it in the Finder). If the app is already running, the app decides whether to activate an existing window or open a new one. Some apps allow only one instance.
+- On macOS the window options are hidden. Launching an app works as it does in Finder.
 - If launching fails, a brief error appears on screen.
 - **Test** is unavailable until you pick an app. Attempting to save without an app shows “Select a program to launch first”.
 

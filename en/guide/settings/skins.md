@@ -7,14 +7,14 @@ In the NextGestures sidebar, open **Settings › Personalization › Appearance*
 ## Switch between built-in skins {#切换内置皮肤}
 
 1. Turn on **Enable skin**.
-2. Click a card under **Built-in skins**. A check mark at the top right identifies the selected skin.
+2. Browse the pages of **Built-in skins** and click a card to apply it. **Locate current** returns to the page with the active skin.
 3. Choose system, light, or dark mode. The selector is locked when the skin only has one version.
 
-![Appearance page with a color mode selector, a skin switch, and eight built-in skins](/images/ui/skins-presets.png){.shot}
+![Appearance page with a color mode selector, a skin switch, and built-in skins](/images/ui/skins-presets.png){.shot}
 
 Select **Mica** to restore the original colors. Turn off **Enable skin** to pause skin styling. Turning it back on restores the last selected skin.
 
-Some skins set a trail brush or color or add an afterglow on release. Preview the current brush in **Settings › Trail appearance**. Fields specified by the skin take priority and the other fields use your personal settings. [Trail and hint appearance](./appearance)
+Try **Latent Space · Resonance**, **The Sixteenth Sunrise**, or **The Mountains Were Once Sea**. You can also change color mode above the language menu in the sidebar. To keep the same brush across skins, select it under [Trail appearance](./appearance#brush).
 
 ## Install a custom skin {#安装自定义皮肤}
 
@@ -72,5 +72,11 @@ This example keeps the other light mode defaults and changes the background and 
 | The new card is missing | Use **Open folder** to check the path. Check for a `.css.txt` extension and verify that the folder containing `skin.css` is directly inside the skins folder. Return to **Appearance** to refresh the list |
 | A missing `skin.css` or invalid `skin.json` warning | Check the file names and where they are stored. If you include `skin.json`, it must be valid JSON |
 | A CSS error with a line number | Check braces and comments around that line. If AI generated the skin, send it the error and code for correction |
-| A warning about ignored resources or rules | Store images and fonts inside the skin folder and reference them with relative paths. The app ignores network resources, files outside the folder, `@import`, and scripts |
+| Ignored resources or rules | Use relative paths for images and fonts in the skin folder. Network resources, files outside that folder and `@import` are ignored. |
 | The card is selected, but default colors still show | Check **Enable skin** and look for an error on the card. The app uses the default skin while the selected skin has errors |
+
+## Advanced customization {#scripts}
+
+Ordinary CSS skins do not need this mode. Authors can decorate the navigation bar, toolbar and canvas. The [Swimming Brocade example](https://github.com/DoerrDev/NextGestures/tree/master/examples/skins/swimming-brocade) uses `skin.js` to draw a koi trail.
+
+Drawing runs in isolation, but the script receives the gesture path, recognition result and action name. Review its source before enabling **Advanced customization** under **Appearance**. Select the skin and confirm trust. Remembering your choice skips the prompt only while the script is unchanged. Review any changes before accepting again.

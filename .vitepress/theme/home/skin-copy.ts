@@ -2,6 +2,24 @@
 type GalleryTranslation = { englishName: string; traditionalName: string; englishDesc: string; traditionalDesc: string }
 
 export const galleryTranslations: Partial<Record<string, GalleryTranslation>> = {
+  'latent-resonance': {
+    englishName: 'Latent Space · Resonance',
+    traditionalName: '潛空間 · 共振',
+    englishDesc: 'Draw a wave and release to watch the light trace its way back.',
+    traditionalDesc: '你寫下一段波形，放開時，光循原路回信。',
+  },
+  'orbital-morning': {
+    englishName: 'The Sixteenth Sunrise',
+    traditionalName: '第十六次日出',
+    englishDesc: 'Above the city lights, the sun rises again over the curved horizon.',
+    traditionalDesc: '飛越城市的夜燈，太陽又一次從弧形的地平線升起。',
+  },
+  'stone-archive': {
+    englishName: 'The Mountains Were Once Sea',
+    traditionalName: '山曾是海',
+    englishDesc: 'Draw across the ridge to reveal the colors of the sea in layers of rock.',
+    traditionalDesc: '一筆劃開山脊，層層石紋裡仍藏著海水的顏色。',
+  },
   'bauhaus-point': {
     englishName: 'Bauhaus · Point, Line & Plane',
     traditionalName: '包浩斯・點線面',

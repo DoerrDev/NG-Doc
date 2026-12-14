@@ -15,7 +15,7 @@
 
 ## 檢查與安裝更新 {#检查与安装更新}
 
-NextGestures 啟動時會在背景自動檢查 GitHub 上的最新版本；開啟版本視窗時也會再檢查一次。
+啟動時和開啟版本視窗時，NextGestures 會同時查詢 GitHub 與香港鏡像站。安裝前仍會驗證更新簽章。
 
 | 狀態 | 含義 |
 | --- | --- |
@@ -35,6 +35,6 @@ macOS 版同樣在應用程式內下載更新並自動重啟，不需要重新�
 
 ## 常見問題 {#常见问题}
 
-**一直顯示檢查更新失敗？** 檢查網路能否訪問 GitHub。也可以直接到 [GitHub Releases](https://github.com/DoerrDev/NextGestures/releases/latest) 下載最新安裝包覆蓋安裝；macOS 上下載 `.dmg`，把新版拖進「應用程式」檔案夾即可。
+**一直顯示檢查更新失敗？** 檢查網路能否連線至 GitHub 或香港鏡像站。也可以直接到 [GitHub Releases](https://github.com/DoerrDev/NextGestures/releases/latest) 下載最新安裝包覆蓋安裝；macOS 上下載 `.dmg`，把新版拖進「應用程式」檔案夾即可。
 
 **更新後開機自動啟動的行為沒變？** 新版本開機啟動會直接進入系統匣。如果是舊版本設定的開機啟動項，到「設定」→「關於」取消勾選「開機自動啟動」再重新勾選一次即可。

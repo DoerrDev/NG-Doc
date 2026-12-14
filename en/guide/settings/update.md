@@ -15,7 +15,7 @@ Click the version number to open the version dialog.
 
 ## Check for and install updates {#检查与安装更新}
 
-NextGestures checks GitHub for updates in the background at startup and again when you open the version dialog.
+At startup and when you open the version dialog, NextGestures checks GitHub and the Hong Kong mirror in parallel. It verifies the update signature before installation.
 
 | Status | Meaning |
 | --- | --- |
@@ -35,6 +35,6 @@ The macOS version also downloads updates in the app and restarts automatically. 
 
 ## Troubleshooting {#常见问题}
 
-**The update check keeps failing.** Check whether your connection can reach GitHub. You can download the latest installer and run it over the existing installation. On macOS, download the `.dmg` and drag the new version into the **Applications** folder. [GitHub Releases](https://github.com/DoerrDev/NextGestures/releases/latest)
+**The update check keeps failing.** Check whether your connection can reach GitHub or the Hong Kong mirror. You can download the latest installer and run it over the existing installation. On macOS, download the `.dmg` and drag the new version into the **Applications** folder. [GitHub Releases](https://github.com/DoerrDev/NextGestures/releases/latest)
 
 **The main window still opens at startup after updating.** New versions start in the system tray. If an older version created the startup entry, switch **Launch at startup** off and back on under **Settings › About**.
