@@ -1,3 +1,7 @@
+---
+description: "On release is the default timing. Hold the trigger button to draw a stroke, then release it. NextGestures compares the full stroke and runs the matching action."
+---
+
 # On Release {#松手执行}
 
 **On release** is the default timing. Hold the trigger button to draw a stroke, then release it. NextGestures compares the full stroke and runs the matching action.

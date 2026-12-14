@@ -1,3 +1,7 @@
+---
+description: "Hold a trigger button, draw a stroke, and release to run an action. The right and middle mouse buttons are enabled by default."
+---
+
 # Mouse Stroke Triggers {#手势触发}
 
 Hold a trigger button, draw a stroke, and release to run an action. The right and middle mouse buttons are enabled by default.
@@ -39,6 +43,16 @@ Find both options under **Settings › Trigger & recognition**.
 Recognition uses the shape regardless of its size. Direction still matters, so drawing ↓ will not match →.
 
 Settings save and take effect immediately. Trail color, width, and visibility only change the appearance. [Trail and hint appearance](../settings/appearance)
+
+## Verify a saved gesture
+
+After saving an enabled mouse or edge gesture, try it in the target window. For 60 seconds, the bar at the bottom of the editor shows whether you triggered the saved gesture, a different gesture or no match. Editing again or dismissing the bar ends verification early.
+
+## Unrecognized strokes
+
+A missed stroke shows a brief hint unless it was too short or you only used the wheel. Quiet mode hides this hint outside verification.
+
+You may see the closest gesture or the app where the stroke works. These details appear during verification, before a new user’s first 20 successful triggers, or when two misses within 10 seconds resemble the same gesture.
 
 ## End a stroke with a left-click {#轨迹加终点左键点击}
 

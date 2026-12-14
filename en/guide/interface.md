@@ -1,3 +1,7 @@
+---
+description: "The main window has navigation and profiles on the left, the current profile's gesture list or map in the center, and the editor on the right."
+---
+
 # Interface Overview {#界面导览}
 
 The main window has navigation and profiles on the left, the current profile's gesture list or map in the center, and the editor on the right.
@@ -14,7 +18,7 @@ The main window has navigation and profiles on the left, the current profile's g
 | --- | --- |
 | Gestures | Expands or collapses the Global and per-program profiles |
 | AI Actions | Opens the page where you manage your AI service and actions. [AI actions](./ai/) |
-| Gesture recognition | Pauses or resumes mouse gestures. The expanded sidebar shows whether gestures are running or paused. [Pause gestures and hotkeys](./settings/toggle) |
+| Gesture recognition | Pauses or resumes gestures and hotkeys. The expanded sidebar shows whether gestures are running or paused. [Pause gestures and hotkeys](./settings/toggle) |
 | Language | Defaults to the system language. Choose Simplified Chinese, Traditional Chinese (Taiwan), or English to change the language of the main window, tray menu, and tools such as screenshot capture |
 | Lua scripts | Enable in **Settings › General** to [test scripts and bind gestures](./actions/lua) |
 | Light or dark | Choose system, light or dark above the language menu |
@@ -73,5 +77,5 @@ The right panel contains the following controls.
 Drag the divider between the editor and the list to adjust its width.
 
 ::: tip Save your changes
-Click **Save** to apply edits to a gesture. Changes in the settings window save automatically.
+Click **Save** to apply edits to a gesture. Click **Save** under **Settings › AI model** as well.
 :::

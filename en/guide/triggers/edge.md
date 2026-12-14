@@ -1,3 +1,7 @@
+---
+description: "Move the pointer to a screen edge or corner, then scroll, click, or dwell there to run an action. There is no trigger button to hold."
+---
+
 # Screen Edge and Corner Triggers {#边角触发}
 
 Move the pointer to a screen edge or corner, then scroll, click, or dwell there to run an action. There is no trigger button to hold.

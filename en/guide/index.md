@@ -1,4 +1,15 @@
+---
+description: "On first launch, follow the tutorial in the main window. To revisit any chapter, open Help and start the tutorial again."
+---
+
+<script setup>
+import { useDownload } from '../../.vitepress/theme/download'
+const { windows, apple } = useDownload()
+</script>
+
 # Quick Start {#快速上手}
+
+On first launch, follow the tutorial in the main window. To revisit any chapter, open [Help](./settings/feedback) and start the tutorial again.
 
 NextGestures is a mouse gesture tool for Windows and macOS that runs in the background. Hold a mouse button and draw a stroke, scroll at a screen edge or corner, or press a hotkey to launch an app, send keystrokes, open a website, make an HTTP request, capture or record a region, pin an image, or process selected text with AI.
 
@@ -12,7 +23,7 @@ Start by creating a gesture that closes the current browser tab.
 
 ### Windows
 
-1. Open [GitHub Releases](https://github.com/DoerrDev/NextGestures/releases/latest), download the Windows installer, and run it.
+1. <a :href="windows">Windows x64 (.exe)</a> — download the Windows installer, and run it.
 2. After launch, NextGestures appears in the system tray at the bottom right of the taskbar. Click the tray icon to open the main window.
 
 Closing the main window sends it back to the tray while the app keeps running. To quit, right-click the tray icon and choose **Exit**.
@@ -21,7 +32,7 @@ Closing the main window sends it back to the tray while the app keeps running. T
 
 The macOS version runs on both Apple silicon and Intel Macs, requires macOS 12 or later, and is signed and notarized by Apple.
 
-1. Download the `.dmg` file from [GitHub Releases](https://github.com/DoerrDev/NextGestures/releases/latest), open it, and drag NextGestures into the **Applications** folder.
+1. <a :href="apple">macOS Universal (.dmg)</a> — open it, and drag NextGestures into the **Applications** folder.
 2. Open NextGestures from **Applications**. It has no Dock icon and lives in the menu bar at the top of the screen instead. Click the menu bar icon to open the main window, or right-click it to pause gestures and hotkeys or quit.
 3. On first launch, go to **System Settings → Privacy & Security** and turn on these permissions for NextGestures:
 
@@ -72,4 +83,4 @@ Record a key or combination such as <Keys k="F1" /> in the **Hotkey** section be
 - Change the colors or trail brush, or install your own skin. [Skins and custom skins](./settings/skins)
 - Move to a new computer, share your gestures, or import someone else's setup. [Import and export configuration](./profiles/import-export)
 - Temporarily stop gesture or hotkey triggers. [Pause gestures and hotkeys](./settings/toggle)
-- Send a problem report or feature suggestion directly to the developer. [Quick feedback](./settings/feedback)
+- Send a problem report or feature suggestion directly to the developer. [Help › Contact the developer](./settings/feedback)

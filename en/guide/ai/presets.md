@@ -1,3 +1,7 @@
+---
+description: "On first launch, NextGestures adds three presets to My actions on the AI Actions page."
+---
+
 # Built-in presets {#内置预设}
 
 On first launch, NextGestures adds three presets to **My actions** on the **AI Actions** page. You can rename them, change their icons and prompts, or delete them just like actions you create yourself.

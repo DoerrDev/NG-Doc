@@ -1,0 +1,22 @@
+[Unit]
+Description=Sync NextGestures documentation
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ngdocs
+StateDirectory=ngdocs
+ExecStart=/usr/bin/python3 -I /usr/local/lib/ngdocs/docs.py
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=480M
+TimeoutStartSec=240
+UMask=0022

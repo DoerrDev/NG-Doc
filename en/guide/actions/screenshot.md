@@ -1,3 +1,7 @@
+---
+description: "Use a gesture or hotkey to capture part of the screen."
+---
+
 # Region Screenshot {#区域截图}
 
 Use a gesture or hotkey to capture part of the screen. Annotate it, then copy it, save it, or pin it to the screen. Screenshot capture is available as soon as you install NextGestures.
@@ -24,7 +28,7 @@ The action always runs after you release the trigger. The immediate option under
 The screen freezes when you trigger the action. The overlay shows the screen as it appeared at that moment.
 
 - **Drag to select.** Hold the left mouse button and drag from one corner to the opposite corner. Release to complete the selection.
-- **Click to select.** Hover over a window or an interface element, such as a button, input box, or panel. Click the highlighted region to select it.
+- **Click to select.** Hover over a window or an interface element, such as a button, input box, or panel. Click the highlighted region to select it. Before clicking, scroll up to expand the highlight to the enclosing panel or window. Scroll down to shrink it again.
 - **Cancel.** Press <Keys k="Esc" /> or right-click.
 
 The region must be at least 16 pixels wide and 16 pixels tall. You can select across the entire desktop, including multiple displays. NextGestures processes screenshots at the displays’ physical pixel resolution.

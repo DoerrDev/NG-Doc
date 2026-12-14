@@ -19,12 +19,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # lastUpdated 和 sitemap 的 lastmod 需要完整 git 历史
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
       - run: npm ci
       - run: npm run build
+      - run: python3 ops/docs.py inventory
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .vitepress/dist

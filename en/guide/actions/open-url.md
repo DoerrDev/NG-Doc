@@ -1,3 +1,7 @@
+---
+description: "Use a gesture to open a URL in your browser. You can include selected text in the address to search for it quickly. Select Open URL in the action grid."
+---
+
 # Open URL {#打开网址}
 
 Use a gesture to open a URL in your browser. You can include selected text in the address to search for it quickly. Select **Open URL** in the action grid.

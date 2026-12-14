@@ -1,3 +1,7 @@
+---
+description: "Use a gesture or hotkey to select and record part of the screen as an MP4 video or animated GIF."
+---
+
 # Region Recording {#区域录屏}
 
 Use a gesture or hotkey to select and record part of the screen as an MP4 video or animated GIF. Recording works with the standard NextGestures installation and requires no extra tools such as ffmpeg.
@@ -17,9 +21,9 @@ Region recording requires macOS 12.3 or later and the Screen Recording permissio
 
 ## Record a region {#录制流程}
 
-1. Trigger the gesture. Drag with the left mouse button to select a region, or click a highlighted window or interface element. Press <Keys k="Esc" /> or right-click to cancel selection.
+1. Trigger the gesture. Drag with the left mouse button to select a region, or click a highlighted window or interface element. Press <Keys k="Esc" /> or right-click to cancel selection. Before clicking, scroll up to expand the highlight to the enclosing panel or window. Scroll down to shrink it again.
 2. A blue border appears around the selected region, with a toolbar below it.
-3. Click the current settings button, which shows **Original · 30 FPS** by default, to choose the resolution and frame rate.
+3. Choose the resolution, frame rate and what to include. These controls lock when recording starts.
 4. Click **Start recording**. The border turns red and the button changes to **Stop recording**.
 5. When you’re done, click **Stop recording**.
 6. Choose a location and format in the Save dialog. After saving, NextGestures shows a confirmation and the file path.
@@ -46,6 +50,16 @@ On macOS, **Audio** and **Keys** are grayed out. Windows uses DXGI for desktop c
 | Frame rate | 15, 24, 30, 60, or 120 FPS. The default is 30 FPS. |
 
 The actual frame rate depends on your display refresh rate, selection size, and computer performance.
+
+## What to include
+
+![Recording toolbar](/images/ui/record-toolbar.png){.shot .small}
+
+All three switches start off with each new selection. On macOS only **Cursor** is available. The other two controls are disabled.
+
+- **Audio** records system sound from the default playback device. It excludes the microphone. Only MP4 retains audio. If recording fails to start, check the playback device or turn Audio off.
+- **Keys** shows and records key combinations in the upper-right corner. They disappear after about 1.4 seconds of inactivity.
+- **Cursor** includes the pointer in the recording.
 
 ## Save and export {#导出与保存}
 

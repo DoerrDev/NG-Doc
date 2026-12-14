@@ -1,3 +1,7 @@
+---
+description: "Write a prompt for an action you want to reuse, such as rewriting text into a formal email, summarizing it in three bullets, or explaining a code snippet."
+---
+
 # Custom AI actions {#自定义-ai-动作}
 
 Write a prompt for an action you want to reuse, such as rewriting text into a formal email, summarizing it in three bullets, or explaining a code snippet.

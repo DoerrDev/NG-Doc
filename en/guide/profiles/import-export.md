@@ -1,3 +1,7 @@
+---
+description: "Use import and export to share gestures, move to another computer, or use someone else's configuration."
+---
+
 # Import and Export Configuration {#导入与导出配置}
 
 Use import and export to share gestures, move to another computer, or use someone else's configuration.
@@ -22,7 +26,7 @@ The configuration folder is `%APPDATA%\com.nextgestures.app\` on Windows and `~/
 2. Select profiles under **Choose profiles to export**. All are selected by default. Use the links on the right to select or clear the whole list.
 3. Choose what to include under **Also include**.
    - **AI actions** is checked by default and includes all AI actions. Clearing it still includes actions used by the exported gestures.
-   - **App settings** is unchecked by default. Select it to include settings such as trigger buttons, trail appearance, the gesture toggle hotkey, the AI service URL, and the model.
+   - **App settings** is unchecked by default. Select it to include settings such as trigger buttons, trail appearance, the pause / resume hotkey, the AI service URL, and the model.
 4. Click **Export as .toml…** and choose a destination.
 
 ![The configuration export dialog](/images/ui/config-export.png){.shot .mid}
@@ -51,7 +55,7 @@ App profiles match by process name, Global matches Global, and gestures match by
 
 ### What import handles automatically {#导入时会自动处理的情况}
 
-- **Duplicate hotkeys**. When a gesture hotkey matches another in the same profile or the master gesture toggle, import clears that gesture's hotkey. The dialog lists affected gestures before import.
+- **Duplicate hotkeys**. When a gesture hotkey matches another in the same profile or the pause / resume hotkey, import clears that gesture's hotkey. The dialog lists affected gestures before import.
 - **Unsupported actions**. Gestures with actions unavailable in the installed version are skipped.
 - **App settings**. If the file contains app settings, they replace current settings. The local API key is kept.
 

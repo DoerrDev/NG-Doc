@@ -1,3 +1,7 @@
+---
+description: "Use a gesture to send an HTTP request, optionally with selected text."
+---
+
 # HTTP Request {#http-请求}
 
 Use a gesture to send an HTTP request, optionally with selected text. For example, call a webhook, send your selection to a notes or task service, or query your own API. Select **HTTP** in the **Advanced** group of the action grid.

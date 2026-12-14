@@ -1,6 +1,10 @@
+---
+description: "About NextGestures at the bottom of the left navigation shows the installed version, such as v1.9.3."
+---
+
 # Version and Updates {#版本与更新}
 
-**About NextGestures** at the bottom of the left navigation shows the installed version, such as `v1.6.0`.
+**About NextGestures** at the bottom of the left navigation shows the installed version, such as `v1.9.3`.
 
 <FeatureVideo id="settings-update" />
 
@@ -10,7 +14,7 @@ Click the version number to open the version dialog.
 
 ![Version dialog](/images/ui/version-dialog.png){.shot .mid}
 
-- The top half shows release notes from newest to oldest. Scroll to see earlier changes. When the app finds a new release, it adds those notes at the top.
+- The window shows release notes for the installed version and any available update. For older versions, see [GitHub Releases](https://github.com/DoerrDev/NextGestures/releases).
 - The bottom half shows the update check result.
 
 ## Check for and install updates {#检查与安装更新}
@@ -37,4 +41,4 @@ The macOS version also downloads updates in the app and restarts automatically. 
 
 **The update check keeps failing.** Check whether your connection can reach GitHub or the Hong Kong mirror. You can download the latest installer and run it over the existing installation. On macOS, download the `.dmg` and drag the new version into the **Applications** folder. [GitHub Releases](https://github.com/DoerrDev/NextGestures/releases/latest)
 
-**The main window still opens at startup after updating.** New versions start in the system tray. If an older version created the startup entry, switch **Launch at startup** off and back on under **Settings › About**.
+**The main window still opens at startup after updating.** New versions start in the system tray. If an older version created the startup entry, switch **Launch at startup** off and back on under **Settings › General**.

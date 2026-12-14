@@ -1,3 +1,7 @@
+---
+description: "Create a profile for an app so the same gesture or hotkey can do something different there. You can also let the app handle all of its own mouse input."
+---
+
 # App Profiles {#程序配置组}
 
 Create a profile for an app so the same gesture or hotkey can do something different there. You can also let the app handle all of its own mouse input.

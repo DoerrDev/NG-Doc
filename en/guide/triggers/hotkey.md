@@ -1,3 +1,7 @@
+---
+description: "Assign a global hotkey such as F1 or Ctrl+Alt+T to run a gesture from the keyboard."
+---
+
 # Hotkey Triggers {#快捷键触发}
 
 Assign a global hotkey such as <Keys k="F1" /> or <Keys k="Ctrl+Alt+T" /> to run a gesture from the keyboard. A gesture can have a hotkey, a mouse trigger, or both. Both triggers run the same action.
@@ -32,7 +36,7 @@ The config stores the same modifier names on both systems. On macOS, the app sho
 
 - A binding in the foreground app's profile takes priority. If that profile does not bind the hotkey, NextGestures checks Global.
 - The same combination can run different actions across profiles. For example, <Keys k="F1" /> can open a site in Global and send keystrokes in Photoshop.
-- Each combination must be unique within its profile and must differ from the master gesture toggle hotkey. The editor checks this when you save. [Pause gestures and hotkeys](../settings/toggle)
+- Each combination must be unique within its profile and must differ from the pause / resume hotkey. The editor checks this when you save. [Pause gestures and hotkeys](../settings/toggle)
 - Apps set to use their own gestures ignore NextGestures hotkey actions. [Use an app’s own gestures](../profiles/passthrough)
 - Disabling a gesture also disables its hotkey.
 
@@ -52,7 +56,7 @@ After the system accepts a registration (on Windows and macOS alike), NextGestur
 - A combination already registered by another app shows a warning in the editor and in the gesture list. Choose a different combination.
 - On macOS, the system does not report conflicts with other apps. Whichever app registers the combination first receives it, so no warning appears. Starting with macOS 15, the system rejects combinations that use only Option or Option+Shift as modifiers, and these show the registration warning.
 - The editor captures key combinations during recording. A combination already registered elsewhere can be recorded, but the conflict prevents normal use after saving.
-- The master switch in the left navigation pauses mouse gestures. To pause hotkeys, right-click the tray icon and choose **Pause hotkeys**. [Pause gestures and hotkeys](../settings/toggle)
+- The [master switch](../settings/toggle) pauses gestures and hotkeys together. Only the pause / resume hotkey stays active.
 
 ![A warning that another program has registered the key combination](/images/ui/pane-hotkey-busy.png){.shot .narrow}
 
@@ -60,6 +64,6 @@ After the system accepts a registration (on Windows and macOS alike), NextGestur
 
 ## Troubleshooting {#常见问题}
 
-**The hotkey does nothing.** Check that you clicked **Save**, that the hotkey has no registration warning, that the app uses NextGestures, and that **Pause hotkeys** is unchecked. Release the combination promptly.
+**The hotkey does nothing.** Check that you clicked **Save**, that the hotkey has no registration warning, that the app uses NextGestures, and that **Pause gestures and hotkeys** is unchecked. Release the combination promptly.
 
 **An AI action gets no selected text.** Select text in the foreground app before pressing the hotkey. NextGestures sends <Keys k="Ctrl+C" /> to read that selection. On macOS, it first reads the selection through Accessibility and sends <Keys k="⌘+C" /> only if that fails. [AI actions](../ai/)

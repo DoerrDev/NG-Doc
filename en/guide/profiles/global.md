@@ -1,3 +1,7 @@
+---
+description: "Global is always the first profile in the sidebar. Its gestures and hotkeys are available across apps."
+---
+
 # Global Profile {#global-配置组}
 
 **Global** is always the first profile in the sidebar. Its gestures and hotkeys are available across apps.

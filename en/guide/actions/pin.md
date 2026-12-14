@@ -1,3 +1,7 @@
+---
+description: "A pin is an image that floats above your other windows."
+---
+
 # Pin {#贴图}
 
 A pin is an image that floats above your other windows. Use it to keep a reference visible or hold a snippet of code or some settings on screen. Pins can come from a screenshot or from text or an image on the clipboard.

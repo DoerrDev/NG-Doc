@@ -1,3 +1,7 @@
+---
+description: "Record a series of key presses and replay it with a gesture, including the time between key events. Select Sequence in the Advanced group of the action grid."
+---
+
 # Key Sequence {#按键序列}
 
 Record a series of key presses and replay it with a gesture, including the time between key events. Select **Sequence** in the **Advanced** group of the action grid.

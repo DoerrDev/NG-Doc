@@ -1,4 +1,15 @@
+---
+description: "NextGestures 快速上手：在 Windows 或 macOS 上下载安装这款鼠标手势工具，跟着新手教程或几步操作画出第一个手势，了解一条手势由哪些部分组成。"
+---
+
+<script setup>
+import { useDownload } from '../.vitepress/theme/download'
+const { windows, apple } = useDownload()
+</script>
+
 # 快速上手
+
+首次启动时，可以跟随新手教程在主窗口练习。以后打开[帮助](./settings/feedback)，点「打开教程」即可重看任一章节。
 
 NextGestures 是一个常驻后台的鼠标手势工具，支持 Windows 和 macOS。按住鼠标按键画一笔、在屏幕边角滚一下滚轮，或者按一个快捷键，就能打开程序、按下组合键、打开网页、发送 HTTP 请求、截图贴图录屏，或者把选中的文字交给 AI 处理。
 
@@ -12,7 +23,7 @@ NextGestures 是一个常驻后台的鼠标手势工具，支持 Windows 和 mac
 
 ### Windows
 
-1. 打开 [GitHub Releases](https://github.com/DoerrDev/NextGestures/releases/latest)，下载 Windows 安装包并运行。
+1. <a :href="windows">Windows x64 (.exe)</a>，下载 Windows 安装包并运行。
 2. 启动后，NextGestures 会待在任务栏右下角的托盘里。单击托盘图标打开主窗口。
 
 关闭主窗口只是收回托盘，程序仍在后台运行。要彻底退出，右键托盘图标选「退出」。
@@ -21,7 +32,7 @@ NextGestures 是一个常驻后台的鼠标手势工具，支持 Windows 和 mac
 
 macOS 版同时支持 Apple 芯片和 Intel 芯片的 Mac，需要 macOS 12 或更新版本，已通过 Apple 签名与公证。
 
-1. 在 [GitHub Releases](https://github.com/DoerrDev/NextGestures/releases/latest) 下载 `.dmg` 文件，打开后把 NextGestures 拖进「应用程序」文件夹。
+1. <a :href="apple">macOS Universal (.dmg)</a>，打开后把 NextGestures 拖进「应用程序」文件夹。
 2. 从「应用程序」启动 NextGestures。它不在程序坞里显示图标，而是待在屏幕顶部的菜单栏里。单击菜单栏图标打开主窗口，右键图标可以暂停手势和快捷键或退出。
 3. 首次运行时，在「系统设置 → 隐私与安全性」中为 NextGestures 打开以下权限：
 
@@ -71,5 +82,5 @@ macOS 版同时支持 Apple 芯片和 Intel 芯片的 Mac，需要 macOS 12 或�
 - 想让 AI 帮你翻译、润色选中的文字：先在「AI 动作」页配置 AI 服务，见 [AI 动作：配置与使用](./ai/)。
 - 想更换界面配色、轨迹笔刷或安装自己的皮肤，见[皮肤与自定义皮肤](./settings/skins)。
 - 换电脑、分享或导入别人的手势：看[导入与导出配置](./profiles/import-export)。
-- 临时不想用手势：看[开关手势与快捷键](./settings/toggle)。
-- 遇到问题或有新想法：通过[快速反馈](./settings/feedback)直接发给开发者。
+- 临时不想用手势：看[暂停手势和快捷键](./settings/toggle)。
+- 遇到问题或有新想法：通过[帮助 › 直接联系作者](./settings/feedback)直接发给开发者。

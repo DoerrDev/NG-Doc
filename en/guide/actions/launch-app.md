@@ -1,3 +1,7 @@
+---
+description: "Use a gesture to launch an app, such as a browser, Notepad, or Calculator. Select Launch app in the action grid."
+---
+
 # Launch app {#启动程序}
 
 Use a gesture to launch an app, such as a browser, Notepad, or Calculator. Select **Launch app** in the action grid.

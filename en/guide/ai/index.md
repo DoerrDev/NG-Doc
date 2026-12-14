@@ -1,3 +1,7 @@
+---
+description: "AI actions send selected text to your AI service."
+---
+
 # AI Actions: Setup and use {#ai-动作-配置与使用}
 
 AI actions send selected text to your AI service. They can show the result in a card next to the selection or replace the original text. NextGestures includes three presets, AI Translation, AI Polishing, and Jyutping. You can also write a prompt for your own action.
@@ -10,14 +14,15 @@ Manage all your actions under **AI Actions** in the sidebar.
 
 NextGestures uses an OpenAI-compatible API. Enter an endpoint and, if your provider requires one, an API key.
 
-1. Open **AI Actions** in the sidebar and click **Model settings** in the upper-right corner. You can also go to **Settings** › **AI model**. In older versions, the **AI Service** button opens a separate settings window.
+1. Open **AI Actions** in the sidebar and click **Model settings** in the upper-right corner. You can also go to **Settings** › **AI model**.
 2. Fill in the following fields.
    - **OpenAI-compatible API URL**. Enter a base URL such as `https://api.openai.com/v1`. NextGestures appends the remaining path automatically. You can also enter the full `.../chat/completions` URL. Use an address without query parameters or embedded credentials.
    - **API Key**. Enter the key from your provider. Leave this blank for services that don’t require a key, such as some local deployments.
    - **Model**. Enter the exact model name from your provider. This field is required.
-3. Click **Save**.
+3. Click **Test connection** to try the values you just entered. A successful test shows the reply and response time. If it fails, check the highlighted field, including the endpoint, API key or model name. For a local model, make sure the server is running.
+4. Click **Save** to apply these settings to AI actions and the [Help assistant](../settings/feedback). Testing leaves your saved settings unchanged. **Cancel** restores the last saved values.
 
-![AI model configuration in NextGestures](/images/ui/ai-service.png){.shot .mid}
+![AI model configuration in NextGestures](/images/ui/settings-ai.png){.shot .mid}
 
 The status badge next to the page title changes from **Service not configured** to the model name.
 

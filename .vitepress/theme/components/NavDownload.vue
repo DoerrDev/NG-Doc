@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { useDownload } from '../download'
+const { primary, mac } = useDownload()
 // 顶栏右侧的下载按钮（挂在 nav-bar-content-after 插槽）
-import { site } from '../site'
 import { useLocale } from '../locale'
 import { icons } from './icons'
 
@@ -8,9 +9,9 @@ const { t } = useLocale()
 </script>
 
 <template>
-  <a class="ng-nav-dl" :href="site.releases" target="_blank" rel="noopener">
+  <a class="ng-nav-dl" :href="primary" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" v-html="icons.download" />
-    {{ t('下载', 'Download', '下載') }}
+    {{ t('下载', 'Download', '下載') }} {{ mac ? 'macOS' : 'Windows' }}
   </a>
 </template>
 

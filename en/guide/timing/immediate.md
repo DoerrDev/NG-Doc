@@ -1,3 +1,7 @@
+---
+description: "With Run on match, the action runs as soon as the stroke matches, while you are still holding the trigger button."
+---
+
 # Run on Match {#马上执行}
 
 With **Run on match**, the action runs as soon as the stroke matches, while you are still holding the trigger button.

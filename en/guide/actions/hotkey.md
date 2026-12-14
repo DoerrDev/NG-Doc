@@ -1,3 +1,7 @@
+---
+description: "Use a gesture to press a key combination for you. For example, Ctrl+W closes a browser tab and Alt+← goes back. Select Send keys in the action grid to get started."
+---
+
 # Send keys {#发送按键}
 
 Use a gesture to press a key combination for you. For example, <Keys k="Ctrl+W" /> closes a browser tab and <Keys k="Alt+←" /> goes back. Select **Send keys** in the action grid to get started.
