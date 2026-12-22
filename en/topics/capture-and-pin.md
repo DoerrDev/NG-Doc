@@ -18,7 +18,7 @@ Capture an error message as a still, pin a reference for comparison or record th
 
 Check for private messages. On Windows turn off keystroke display and system audio when unnecessary. Those two controls are unavailable on macOS.
 
-![Recording toolbar](/images/ui/record-toolbar.png){.shot .mid}
+Use **Screenshot** or **Record** in **Help › Contact the developer** to attach the result directly. Use [auto numbering](../guide/actions/screenshot#ocr) to mark clicks in sequence. Check [attachment limits and privacy](../guide/settings/feedback#attachments) before sending.
 
 ---
 

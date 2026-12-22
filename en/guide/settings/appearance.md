@@ -14,6 +14,20 @@ Open **Settings** and search for an option. Appearance changes save automaticall
 
 ## Trail appearance {#轨迹外观}
 
+### Trail response {#response}
+
+Choose when to load the overlay under **Settings › Trail appearance › Trail response**. This affects the trail and hints without changing recognition thresholds. Quiet mode disables this option.
+
+![Trail appearance settings](/images/ui/trail-response-en.png){.shot}
+
+| Mode | Choose it if you… | Overlay behavior |
+| --- | --- | --- |
+| Auto (default) | Usually move the pointer before drawing | Releases after 60 seconds of mouse inactivity and reloads when the pointer moves |
+| Fast response | Often hold the right button and draw from a standstill | Stays ready for the first stroke and uses more memory |
+| Save memory | Move the pointer frequently but rarely use gestures | Releases after 60 seconds without gestures or hints. Moving the pointer alone leaves it unloaded |
+
+With Auto, the first stroke can still appear late if you draw as soon as the pointer starts moving. Choose **Fast response** in that case.
+
 ### Choose a brush independently {#brush}
 
 To keep the interface and change just the trail, choose **Resonance**. Two waves follow your stroke and a point of light retraces it on release. Adjust amplitude for height, wavelength for spacing, frequency for speed, and trail lifetime for how long it lingers.
@@ -22,13 +36,10 @@ Each brush remembers its settings. **Reset current trail** resets only that brus
 
 ### Trail options {#options}
 
-![Trail appearance settings](/images/ui/settings-trail.png){.shot .mid}
-
 | Option | What it does |
 | --- | --- |
 | Quiet mode | Hides both the trail and the hint while gestures still run |
 | Show gesture trail | Shows or hides the trail. This option is disabled in quiet mode |
-| Trail response | **Auto** releases the overlay after 60 seconds of mouse inactivity and reloads it when you move the pointer. Choose **Fast response** if you often start a stroke without moving the pointer first. It keeps the overlay ready and uses more memory. **Save memory** releases the overlay after 60 seconds without gestures or hints. Pointer movement alone leaves it unloaded, so the next stroke may appear late. |
 | Preview | Draws an example trail and updates it as you adjust the settings |
 | Trail color | Sets the color of the trail |
 | Unrecognized color | Sets the color shown on release when the stroke has no match |

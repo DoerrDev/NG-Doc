@@ -1,6 +1,6 @@
 <template>
   <figure class="ng-fig narrow" data-animated>
-    <svg viewBox="0 0 366 342" role="img" :aria-label="t('截图流程：触发后画面冻结，拖选或单击吸附选区，标注，最后复制、保存或贴到屏幕', 'The screen freezes when you start a capture. Drag to select an area or click to snap to a window, annotate, then copy, save, or pin the image.', '截圖流程：觸發後畫面凍結，拖曳選取範圍或點擊貼齊視窗，標註後即可複製、儲存或貼到螢幕。')">
+    <svg viewBox="0 0 366 342" role="img" :aria-label="t('默认截图流程：触发后画面冻结，拖选或单击吸附选区，标注，最后复制、保存或贴到屏幕', 'By default, the screen freezes when you start a capture. Drag to select an area or click to snap to a window, annotate, then copy, save, or pin the image.', '預設截圖流程：觸發後畫面凍結，拖曳選取範圍或點擊貼齊視窗，標註後即可複製、儲存或貼到螢幕。')">
       <g v-for="(s, i) in steps" :key="i" :transform="`translate(${14 + (i % 2) * 178} ${Math.floor(i / 2) * 175})`">
         <g class="step">
           <rect x="-1" y="10" width="18" height="19" rx="4" />
@@ -63,7 +63,7 @@ import { useLocale } from '../locale'
 const { t } = useLocale()
 
 const steps = computed(() => [
-  t('触发：画面冻结', 'Freeze screen', '觸發：畫面凍結'),
+  t('默认冻结画面', 'Freeze by default', '預設凍結畫面'),
   t('框选区域', 'Select an area', '框選範圍'),
   t('标注', 'Annotate', '標註'),
   t('复制 / 保存 / 贴图', 'Copy / Save / Pin', '複製／儲存／貼圖'),

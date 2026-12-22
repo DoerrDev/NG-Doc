@@ -23,9 +23,18 @@ The action always runs after you release the trigger. The immediate option under
 - Press <Keys k="⌘" /> wherever this page says <Keys k="Ctrl" />. For example, <Keys k="⌘+T" /> pins the image, <Keys k="⌘+C" /> copies it, and <Keys k="⌘+1" /> picks the rectangle. The toolbar tooltips show ⌘ as well.
 :::
 
+## Capture mode {#timing}
+
+Choose a timing option under **Settings › Screenshot › Capture mode**.
+
+- **Freeze on start** (default) captures the moment you trigger the action. Use it for menus, tooltips or a specific video frame.
+- **Live selection** keeps the screen updating until you release the mouse. Resizing the selection afterwards keeps that frame.
+
+If you trigger at 00:12 and take three seconds to select a region, Freeze on start captures 00:12 and Live selection captures 00:15.
+
 ## Select a region {#框选区域}
 
-The screen freezes when you trigger the action. The overlay shows the screen as it appeared at that moment.
+Drag a selection or click a highlighted window.
 
 - **Drag to select.** Hold the left mouse button and drag from one corner to the opposite corner. Release to complete the selection.
 - **Click to select.** Hover over a window or an interface element, such as a button, input box, or panel. Click the highlighted region to select it. Before clicking, scroll up to expand the highlight to the enclosing panel or window. Scroll down to shrink it again.
@@ -72,10 +81,19 @@ The left side of the toolbar contains annotation tools. They also work on [pinne
 - Scroll the wheel to change stroke width or, with the text tool, font size.
 - Depending on what you are doing, <Keys k="Esc" /> first confirms active text, cancels an unfinished stroke, or exits the active tool. Once none of those apply, it exits screenshot mode.
 
+## Auto numbering and OCR {#ocr}
+
+The second toolbar row offers **Steps** and **OCR** for both screenshots and pinned images.
+
+- **Steps** adds a number at each point you click. Scroll to resize a marker. Undo makes its number available again. Set the starting number, format, shape, size and color under **Settings › Screenshot › Auto numbering**.
+- **OCR** extracts text. You can merge lines and copy the result. System OCR runs locally by default.
+
+If you switch to **Vision model** under **Settings › Screenshot › Recognize text (OCR)**, clicking OCR sends the selection or original pinned image to your configured provider and may incur charges. Choose a model that accepts images. Use system OCR for sensitive images.
+
 ## Frequently asked questions {#常见问题}
 
 **Will the screenshot show the gesture trail?** The gesture overlay is hidden before capture.
 
-**Why does the screenshot show an earlier moment?** The screen freezes as soon as you trigger the action. This lets you capture menus and hover tooltips that disappear when you move the pointer.
+**Why does the screenshot show an earlier moment?** Freeze on start is the default. To let a popup disappear before you capture the image, choose [Live selection](#timing).
 
 **How can I keep the screenshot visible while I work?** Press <Keys k="Ctrl+T" /> to [pin it to the screen](/en/guide/actions/pin).

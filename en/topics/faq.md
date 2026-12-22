@@ -14,6 +14,18 @@ Check that gesture recognition and the rule are both on. Draw with the button us
 
 In System Settings → Privacy & Security, allow NextGestures under both Accessibility and Input Monitoring. Try the gesture again on a blank browser tab. [See instructions](../guide/)
 
+### Why does the first stroke appear late after a break? {#first-stroke}
+
+If the action runs on time but the trail appears late, check **Settings › Trail appearance › Trail response**. Auto starts loading the overlay when the pointer moves. Choose **Fast response** to keep it ready if you usually press the right button and draw immediately. [Compare modes](../guide/settings/appearance#response)
+
+If every stroke flashes briefly after waking or unlocking your Mac, open **Help › Contact the developer** before restarting. Attach a [diagnostic log](../guide/settings/feedback#diagnostics) and include the time and number of displays.
+
+### Why does background memory use vary? {#memory}
+
+Settings, screenshots and recording open additional windows. Multiple displays and higher resolutions also require larger image buffers. To reduce memory use, choose **Save memory**, close settings, finish capturing and wait at least 60 seconds before checking again. In Auto, moving the pointer reloads the overlay.
+
+In Windows Task Manager, compare the entire app group, including its WebView2 children, after the same steps on the same version. If memory keeps growing with each repetition, report the steps, display resolution and before-and-after readings.
+
 ### Can I use a side button instead of right-click? {#right-click}
 
 Yes. Hold either side button or the middle button while recording. Check the detected button before saving. For a middle click, press the wheel down without scrolling. [See instructions](../guide/triggers/middle-button)

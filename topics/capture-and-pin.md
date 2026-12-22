@@ -18,7 +18,7 @@ description: "反馈问题时，静态报错适合截图，前后对照适合贴
 
 检查画面是否包含私人消息。Windows 上按需关闭按键显示和系统音频。macOS 上这两个选项不可用。
 
-![录屏工具栏](/images/ui/record-toolbar.png){.shot .mid}
+在「帮助 → 直接联系作者」点「截图」或「录屏」可直接添加附件。想说明先后顺序，用[自动编号](../guide/actions/screenshot#ocr)标出点击位置。发送前请检查[附件大小和隐私提示](../guide/settings/feedback#attachments)。
 
 ---
 

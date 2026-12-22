@@ -23,52 +23,28 @@ Press <Keys k="Ctrl+Enter" /> to send a question. The paperclip lets you attach 
 Your configured AI provider receives your question, attached text and any relevant diagnostics, code or documentation excerpts. Diagnostics may include recent gesture matches and recognition settings. Keep passwords, API keys and full configuration files out of chats.
 :::
 
-## Contact the developer
+## Contact the developer {#contact}
 
-1. Choose **Help › Contact the developer**. This requires an internet connection and works without AI.
-2. Enter a nickname, such as Alex. The limit is 64 characters.
-3. Enter your question or suggestion under **New message**. The limit is 4,000 characters. Include what you were trying to do, what happened, and what you expected.
-4. Click **Send feedback** or press <Keys k="Ctrl+Enter" /> in the message box. On macOS, this is also the Control key, not ⌘.
+Open **Help › Contact the developer**, enter a nickname and describe the steps to reproduce the issue. No AI setup is needed. Click Send or press <Keys k="Ctrl+Enter" />. On macOS, <Keys k="⌘+Enter" /> also works. If a request times out, retrying checks whether the message already arrived.
 
-Once sent, your message appears in the conversation and the input clears. The button shows **Sending…** while the request is in progress.
+### Attach screenshots, recordings or files {#attachments}
 
-- Both nickname and message are required. The app prompts for whichever is missing.
-- If sending fails, the app shows the reason and keeps the message so you can retry.
-- The app remembers your nickname after a successful send.
+Choose **Screenshot** or **Record** beside the message box to attach the result directly. You can also select existing images, videos and audio. Attach up to six files totaling 30 MB per message. Audio and video clips can each last up to five minutes. Previews become available after the server checks and processes the files.
 
-## View the conversation and replies {#查看对话与回复}
+### Include a diagnostic log {#diagnostics}
 
-The conversation lists your messages and developer replies in order, with replies labeled **Developer**. Times use your computer's local time. If no conversation exists, you can start by sending a message.
+For trail, wake or display issues, reproduce the problem first. Choose **Log**, select a time range and review the contents before sending. The log covers up to 2,048 recent events since launch. It excludes pointer coordinates, typed text, clipboard contents and screenshots. The log and message share a 4,000-character limit. Shorten the message if necessary.
 
-The app loads the conversation when you open the page and refreshes it every few seconds. The status appears at the top right.
+### Read replies {#replies}
 
-| Status | Meaning |
-| --- | --- |
-| Syncing | Fetching the conversation |
-| Synced | The conversation is up to date |
-| Sync failed | The request failed. The reason appears below |
+Click a system notification to open the conversation. If notifications are unavailable, check the unread indicator on **Help**. Replies are marked as read only after they appear on screen.
 
-To refresh immediately, click the refresh icon in the conversation header.
+### Data sent {#privacy}
 
-## Reply notifications {#开发者回复的提醒}
+The feedback server receives your nickname, message, any attachments and log you include, the app version and an anonymous ID that groups conversations from this device. Background checks for replies include the ID, version and operating system type.
 
-The app periodically checks for new developer replies in the background. Unread replies cause these indicators to appear.
-
-- A dot on **Help** in the left navigation. Hover to see the number of unread messages.
-- An unread count on **Contact the developer**.
-
-Open the message thread and let it load to mark replies as read and clear the dots.
-
-## Data sent {#发送了哪些数据}
-
-- The nickname and feedback you enter.
-- An anonymous ID generated on your computer. It is a hash of the system's machine identifier and groups messages from the same computer without transmitting the original identifier.
-- The app version and operating system type.
-
-While NextGestures runs, it periodically sends the anonymous ID, version, and platform to the same server in a status check and asks whether any replies are unread.
-
-::: warning Privacy
-Feedback is sent to the developer's server and stored there. Keep passwords, API keys, and other sensitive information out of messages.
+::: warning Review before sending
+Text may sync to the developer’s GitHub and Telegram. Remove passwords and API keys, and check screenshots and recordings for private information.
 :::
 
 ## Troubleshooting {#常见问题}

@@ -13,7 +13,7 @@ const { windows, apple } = useDownload()
 
 NextGestures 是一个常驻后台的鼠标手势工具，支持 Windows 和 macOS。按住鼠标按键画一笔、在屏幕边角滚一下滚轮，或者按一个快捷键，就能打开程序、按下组合键、打开网页、发送 HTTP 请求、截图贴图录屏，或者把选中的文字交给 AI 处理。
 
-**v2.0.1 新功能**：[用 Lua 处理选中文字](./actions/lua) · [控制已打开的窗口](./actions/launch-app#window) · [单独选择轨迹笔刷](./settings/appearance#brush)
+**v2.0.6** · [选择轨迹响应模式](./settings/appearance#response) · [降低后台内存占用](../topics/faq#memory) · [排查第一笔延迟](../topics/faq#first-stroke)
 
 第一次使用？从「帮助 → 新手教程」打开章节选择页，先认识界面，再跟着示范画一个 N。学完一章后可以回到目录继续或重看。
 
@@ -33,7 +33,7 @@ NextGestures 是一个常驻后台的鼠标手势工具，支持 Windows 和 mac
 macOS 版同时支持 Apple 芯片和 Intel 芯片的 Mac，需要 macOS 12 或更新版本，已通过 Apple 签名与公证。
 
 1. <a :href="apple">macOS Universal (.dmg)</a>，打开后把 NextGestures 拖进「应用程序」文件夹。
-2. 从「应用程序」启动 NextGestures。它不在程序坞里显示图标，而是待在屏幕顶部的菜单栏里。单击菜单栏图标打开主窗口，右键图标可以暂停手势和快捷键或退出。
+2. 从「应用程序」启动 NextGestures。点菜单栏图标打开设置，右键可暂停手势和快捷键或退出。想在打开设置时也隐藏程序坞图标，见[仅在菜单栏显示](./settings/toggle#menu-bar)。
 3. 首次运行时，在「系统设置 → 隐私与安全性」中为 NextGestures 打开以下权限：
 
 | 权限 | 用途 |

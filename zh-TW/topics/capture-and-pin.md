@@ -18,7 +18,7 @@ description: "反饋問題時，靜態報錯適合截圖，前後對照適合貼
 
 檢查畫面是否包含私人訊息。Windows 上按需關閉按鍵顯示和系統音訊。macOS 上這兩個選項不可用。
 
-![錄影工具列](/images/ui/record-toolbar.png){.shot .mid}
+在「說明 → 直接聯絡作者」點選「截圖」或「錄影」即可直接加入附件。若想說明操作順序，可用[自動編號](../guide/actions/screenshot#ocr)標出點選位置。傳送前請檢查[附件大小與隱私提示](../guide/settings/feedback#attachments)。
 
 ---
 

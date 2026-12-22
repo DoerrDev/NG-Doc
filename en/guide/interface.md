@@ -22,9 +22,9 @@ The main window has navigation and profiles on the left, the current profile's g
 | Language | Defaults to the system language. Choose Simplified Chinese, Traditional Chinese (Taiwan), or English to change the language of the main window, tray menu, and tools such as screenshot capture |
 | Lua scripts | Enable in **Settings › General** to [test scripts and bind gestures](./actions/lua) |
 | Light or dark | Choose system, light or dark above the language menu |
-| Help | Open the tutorial or mirrored documentation, or read replies to feedback |
-| Settings | Opens the settings window. A dot indicates a developer reply to your feedback |
-| About NextGestures | Shows the installed version, such as `v2.0.1`. Click to view release notes and check for updates. A dot indicates a new version. [Version and updates](./settings/update) |
+| Help | Open the tutorial or mirrored documentation, or read replies to feedback. A dot indicates unread replies |
+| Settings | Opens the settings window |
+| About NextGestures | Shows the installed version, such as `v2.0.6`. Click to view release notes and check for updates. A dot indicates a new version. [Version and updates](./settings/update) |
 
 ![Expanded left navigation](/images/ui/rail.png){.shot .small}
 

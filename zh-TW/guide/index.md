@@ -13,7 +13,7 @@ const { windows, apple } = useDownload()
 
 NextGestures 是一個常駐背景的滑鼠手勢工具，支援 Windows 和 macOS。按住滑鼠按鍵畫一筆、在螢幕邊角滾一下滾輪，或者按一個快速鍵，就能開啟程式、按下組合鍵、開啟網頁、傳送 HTTP 請求、截圖貼圖螢幕錄影，或者把選取的文字交給 AI 處理。
 
-**v2.0.1 新功能**：[用 Lua 處理選取文字](./actions/lua) · [控制已開啟的視窗](./actions/launch-app#window) · [單獨選擇軌跡筆刷](./settings/appearance#brush)
+**v2.0.6** · [選擇軌跡回應模式](./settings/appearance#response) · [降低背景記憶體用量](../topics/faq#memory) · [排查第一筆延遲](../topics/faq#first-stroke)
 
 初次使用？從「說明 → 新手教學」開啟章節選單，先認識介面，再跟著示範畫一個 N。學完一章後可回到選單繼續或重看。
 
@@ -33,7 +33,7 @@ NextGestures 是一個常駐背景的滑鼠手勢工具，支援 Windows 和 mac
 macOS 版同時支援 Apple 晶片和 Intel 處理器的 Mac，需要 macOS 12 或更新版本，已通過 Apple 簽署與公證。
 
 1. <a :href="apple">macOS Universal (.dmg)</a>，開啟後把 NextGestures 拖進「應用程式」檔案夾。
-2. 從「應用程式」啟動 NextGestures。它不會在 Dock 顯示圖示，而是待在螢幕上方的選單列裡。單擊選單列圖示開啟主視窗，右鍵圖示可以暫停手勢和快速鍵或結束。
+2. 從「應用程式」啟動 NextGestures。按一下選單列圖示開啟設定，按右鍵可暫停手勢和快速鍵或結束程式。想在開啟設定時也隱藏 Dock 圖示，請參閱[僅在選單列顯示](./settings/toggle#menu-bar)。
 3. 首次執行時，在「系統設定 → 隱私權與安全性」中為 NextGestures 開啟以下權限：
 
 | 權限 | 用途 |

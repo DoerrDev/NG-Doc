@@ -13,7 +13,7 @@ On first launch, follow the tutorial in the main window. To revisit any chapter,
 
 NextGestures is a mouse gesture tool for Windows and macOS that runs in the background. Hold a mouse button and draw a stroke, scroll at a screen edge or corner, or press a hotkey to launch an app, send keystrokes, open a website, make an HTTP request, capture or record a region, pin an image, or process selected text with AI.
 
-**New in v2.0.1:** [Process text with Lua](./actions/lua) · [Control open windows](./actions/launch-app#window) · [Choose a trail brush](./settings/appearance#brush)
+**v2.0.6** · [Choose a trail response mode](./settings/appearance#response) · [Reduce memory use](../topics/faq#memory) · [Troubleshoot the first stroke](../topics/faq#first-stroke)
 
 New here? Open **Help › Getting started** to explore the interface and follow the example to draw an N. Return to the chapter menu to continue or replay a lesson.
 
@@ -33,7 +33,7 @@ Closing the main window sends it back to the tray while the app keeps running. T
 The macOS version runs on both Apple silicon and Intel Macs, requires macOS 12 or later, and is signed and notarized by Apple.
 
 1. <a :href="apple">macOS Universal (.dmg)</a> — open it, and drag NextGestures into the **Applications** folder.
-2. Open NextGestures from **Applications**. It has no Dock icon and lives in the menu bar at the top of the screen instead. Click the menu bar icon to open the main window, or right-click it to pause gestures and hotkeys or quit.
+2. Open NextGestures from **Applications**. Click its menu bar icon for settings or right-click to pause gestures and hotkeys or quit. To hide the Dock icon even with settings open, see [Show only in the menu bar](./settings/toggle#menu-bar).
 3. On first launch, go to **System Settings → Privacy & Security** and turn on these permissions for NextGestures:
 
 | Permission | Used for |

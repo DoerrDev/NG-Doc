@@ -46,6 +46,7 @@ Up to 20 pins can be open at once.
 The toolbar is hidden by default. Press <Keys k="Space" /> to open it. It includes the following controls.
 
 - Rectangle, ellipse, arrow, line, pen, marker, mosaic, text, eraser, and undo. Their shortcuts and behavior match the [screenshot annotation tools](/en/guide/actions/screenshot#标注工具).
+- [Auto numbering and OCR](./screenshot#ocr) let you label steps or copy text from the pinned image.
 - Opacity adjustment.
 - **Save image**, **Copy image**, and **Done**.
 
