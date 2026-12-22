@@ -28,6 +28,7 @@ Each brush remembers its settings. **Reset current trail** resets only that brus
 | --- | --- |
 | Quiet mode | Hides both the trail and the hint while gestures still run |
 | Show gesture trail | Shows or hides the trail. This option is disabled in quiet mode |
+| Trail response | **Auto** releases the overlay after 60 seconds of mouse inactivity and reloads it when you move the pointer. Choose **Fast response** if you often start a stroke without moving the pointer first. It keeps the overlay ready and uses more memory. **Save memory** releases the overlay after 60 seconds without gestures or hints. Pointer movement alone leaves it unloaded, so the next stroke may appear late. |
 | Preview | Draws an example trail and updates it as you adjust the settings |
 | Trail color | Sets the color of the trail |
 | Unrecognized color | Sets the color shown on release when the stroke has no match |
